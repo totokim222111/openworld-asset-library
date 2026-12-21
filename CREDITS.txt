@@ -1,0 +1,594 @@
+# OpenWorld Asset Library — Master CREDITS.txt
+# Generated: 2026-12-21T13:29:04Z
+# Verified Downloaded Assets: 118
+========================================================================================
+
+[oga_ccbysa_re_laser_rifle] RE Laser Rifle (RE Laser Rifle (OpenGameArt CC BY-SA))
+  Provider : OpenGameArt.org (CC BY-SA Contributors) | License: CC BY-SA 4.0 (cc_by_sa)
+  URL      : https://opengameart.org/content/re-laser-rifle
+  Credit   : 'RE Laser Rifle' by Unnamed (OpenGameArt.org (CC BY-SA Contributors), https://opengameart.org/content/re-laser-rifle) is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. Derivative distributed under the same CC BY-SA 4.0 license.
+
+[babylon_ufo_spacecraft] Sci-Fi Saucer Spacecraft (SF 우주선 비행체)
+  Provider : Babylon.js Official Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/BabylonJS/Assets/tree/master/meshes
+  Credit   : 'Sci-Fi Saucer Spacecraft' by Babylon.js Team (Babylon.js Official Assets, https://github.com/BabylonJS/Assets/tree/master/meshes) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[babylon_aerobatic_plane] Aerobatic Propeller Aircraft (곡예 프로펠러 항공기)
+  Provider : Babylon.js Official Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/BabylonJS/Assets/tree/master/meshes
+  Credit   : 'Aerobatic Propeller Aircraft' by Babylon.js Team (Babylon.js Official Assets, https://github.com/BabylonJS/Assets/tree/master/meshes) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_waterbottle] Water Bottle (금속 물병)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle
+  Credit   : 'Water Bottle' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_potofcoals] PotOfCoals (화로와 숯)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/PotOfCoals
+  Credit   : 'PotOfCoals' by Khronos Group Contributors (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/PotOfCoals) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_mosquitoinamber] Mosquito In Amber (호박 속 모기 표본)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MosquitoInAmber
+  Credit   : 'Mosquito In Amber' by Model by Loïc Norgeot and mosquito scan by Geoffrey Marchal for Sketchfab licensed under C (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MosquitoInAmber) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_lantern] Lantern (빈티지 가로등 랜턴)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern
+  Credit   : 'Lantern' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_iridescencelamp] Iridescence Lamp (유리 장식 스탠드 조명)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescenceLamp
+  Credit   : 'Iridescence Lamp' by Khronos Group Contributors (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/IridescenceLamp) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_dragonattenuation] Dragon Attenuation (유리 용 조각상)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DragonAttenuation
+  Credit   : 'Dragon Attenuation' by and related or neighboring rights to this asset [the cloth backdrop]. via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DragonAttenuation) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_damagedhelmet] Damaged Helmet (손상된 SF 헬멧 (PBR))
+  Provider : Khronos Group glTF Sample Assets | License: CC BY-NC 4.0 (Non-Commercial Only) (red_noncommercial)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet
+  Credit   : 'Damaged Helmet' by Khronos Group Contributors (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet) is licensed under CC BY-NC 4.0 (Non-Commercial Only) (https://creativecommons.org/licenses/by-nc/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_corset] Corset (역사 의복 코르셋)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Corset
+  Credit   : 'Corset' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Corset) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_commercialrefrigerator] Commercial Refrigerator (상업용 냉장 설비)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CommercialRefrigerator
+  Credit   : 'Commercial Refrigerator' by Khronos Group Contributors (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CommercialRefrigerator) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_carconcept] Car Concept (콘셉트 승용차)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+  Credit   : 'Car Concept' by Unity Fan](https://sketchfab.com/3d-models/free-concept-car-004-public-domain-cc0-4cba1246 via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_boombox] Boom Box (빈티지 붐박스 오디오)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox
+  Credit   : 'Boom Box' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_barramundifish] Barramundi Fish (바라문디 어류 3D 모델)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish
+  Credit   : 'Barramundi Fish' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_antiquecamera] Antique Camera (앤티크 카메라)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AntiqueCamera
+  Credit   : 'Antique Camera' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AntiqueCamera) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_anisotropybarnlamp] Anisotropy Barn Lamp (산업용 헛간 조명등)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp
+  Credit   : 'Anisotropy Barn Lamp' by 2023 Wayfair, LLC. [Creative Commons Attribution 4.0 International](https://creativecommon (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/AnisotropyBarnLamp) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nasa_juno_a] NASA Juno (A) (NASA Juno (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Juno%20%28A%29/Juno%20%28A%29.glb
+  Credit   : 'NASA Juno (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Juno%20%28A%29/Juno%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[ph_model_water_manhole_cover] Water Manhole Cover (Water Manhole Cover (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/water_manhole_cover
+  Credit   : 'Water Manhole Cover' by Raunox via Poly Haven (https://polyhaven.com/a/water_manhole_cover) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_vintage_wooden_drawer_01] Vintage Wooden Drawer 01 (Vintage Wooden Drawer 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/vintage_wooden_drawer_01
+  Credit   : 'Vintage Wooden Drawer 01' by James Ray Cock via Poly Haven (https://polyhaven.com/a/vintage_wooden_drawer_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_trashbag] Trashbag (Trashbag (환경소품))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/trashbag
+  Credit   : 'Trashbag' by Benny Weimer via Poly Haven (https://polyhaven.com/a/trashbag) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_street_lamp_02] Street Lamp 02 (Street Lamp 02 (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/street_lamp_02
+  Credit   : 'Street Lamp 02' by Josh Dean via Poly Haven (https://polyhaven.com/a/street_lamp_02) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_street_lamp_01] Street Lamp 01 (Street Lamp 01 (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/street_lamp_01
+  Credit   : 'Street Lamp 01' by Josh Dean via Poly Haven (https://polyhaven.com/a/street_lamp_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_sofa_02] Sofa 02 (Sofa 02 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/sofa_02
+  Credit   : 'Sofa 02' by Kirill Sannikov via Poly Haven (https://polyhaven.com/a/sofa_02) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_searsia_lucida] Searsia Lucida (Searsia Lucida (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/searsia_lucida
+  Credit   : 'Searsia Lucida' by James Ray Cock, Jenelle van Heerden via Poly Haven (https://polyhaven.com/a/searsia_lucida) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_outdoor_table_chair_set_01] Outdoor Table Chair Set 01 (Outdoor Table Chair Set 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/outdoor_table_chair_set_01
+  Credit   : 'Outdoor Table Chair Set 01' by James Ray Cock via Poly Haven (https://polyhaven.com/a/outdoor_table_chair_set_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_othonna_cerarioides] Othonna Cerarioides (Othonna Cerarioides (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/othonna_cerarioides
+  Credit   : 'Othonna Cerarioides' by James Ray Cock, Jenelle van Heerden via Poly Haven (https://polyhaven.com/a/othonna_cerarioides) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_namaqualand_cliff_02] Namaqualand Cliff 02 (Namaqualand Cliff 02 (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/namaqualand_cliff_02
+  Credit   : 'Namaqualand Cliff 02' by Dario Barresi, Rico Cilliers via Poly Haven (https://polyhaven.com/a/namaqualand_cliff_02) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_namaqualand_boulder_03] Namaqualand Boulder 03 (Namaqualand Boulder 03 (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/namaqualand_boulder_03
+  Credit   : 'Namaqualand Boulder 03' by Jenelle van Heerden, Dario Barresi via Poly Haven (https://polyhaven.com/a/namaqualand_boulder_03) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_modular_street_seating] Modular Street Seating (Modular Street Seating (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/modular_street_seating
+  Credit   : 'Modular Street Seating' by Stuart Attenborrow via Poly Haven (https://polyhaven.com/a/modular_street_seating) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_modular_electricity_poles] Modular Electricity Poles (Modular Electricity Poles (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/modular_electricity_poles
+  Credit   : 'Modular Electricity Poles' by James Ray Cock via Poly Haven (https://polyhaven.com/a/modular_electricity_poles) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_modular_chainlink_fence] Modular Chainlink Fence (Modular Chainlink Fence (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/modular_chainlink_fence
+  Credit   : 'Modular Chainlink Fence' by James Ray Cock, Amal Kumar via Poly Haven (https://polyhaven.com/a/modular_chainlink_fence) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_modern_wooden_cabinet] Modern Wooden Cabinet (Modern Wooden Cabinet (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/modern_wooden_cabinet
+  Credit   : 'Modern Wooden Cabinet' by Patrik Pangerl via Poly Haven (https://polyhaven.com/a/modern_wooden_cabinet) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_metal_trash_can] Metal Trash Can (Metal Trash Can (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/metal_trash_can
+  Credit   : 'Metal Trash Can' by GurJas Studios via Poly Haven (https://polyhaven.com/a/metal_trash_can) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_metal_office_desk] Metal Office Desk (Metal Office Desk (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/metal_office_desk
+  Credit   : 'Metal Office Desk' by Ulan Cabanilla via Poly Haven (https://polyhaven.com/a/metal_office_desk) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_marble_bust_01] Marble Bust 01 (Marble Bust 01 (환경소품))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/marble_bust_01
+  Credit   : 'Marble Bust 01' by Rico Cilliers via Poly Haven (https://polyhaven.com/a/marble_bust_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_industrial_caged_sconce] Industrial Caged Sconce (Industrial Caged Sconce (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/industrial_caged_sconce
+  Credit   : 'Industrial Caged Sconce' by Ulan Cabanilla via Poly Haven (https://polyhaven.com/a/industrial_caged_sconce) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_fire_hydrant] Fire Hydrant (Fire Hydrant (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/fire_hydrant
+  Credit   : 'Fire Hydrant' by Gonçalo Felício via Poly Haven (https://polyhaven.com/a/fire_hydrant) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_fern_02] Fern 02 (Fern 02 (자연환경))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/fern_02
+  Credit   : 'Fern 02' by Rob Tuytel, Rico Cilliers via Poly Haven (https://polyhaven.com/a/fern_02) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_desk_lamp_arm_01] Desk Lamp Arm 01 (Desk Lamp Arm 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/desk_lamp_arm_01
+  Credit   : 'Desk Lamp Arm 01' by Yann Kervran, Kuutti Siitonen via Poly Haven (https://polyhaven.com/a/desk_lamp_arm_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_cannon_01] Cannon 01 (Cannon 01 (환경소품))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/cannon_01
+  Credit   : 'Cannon 01' by Yann Kervran, James Ray Cock via Poly Haven (https://polyhaven.com/a/cannon_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_WetFloorSign_01] Wet Floor Sign 01 (Wet Floor Sign 01 (산업시설))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/WetFloorSign_01
+  Credit   : 'Wet Floor Sign 01' by Fran Calvente via Poly Haven (https://polyhaven.com/a/WetFloorSign_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_SchoolDesk_01] School Desk 01 (School Desk 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/SchoolDesk_01
+  Credit   : 'School Desk 01' by Ethan Place via Poly Haven (https://polyhaven.com/a/SchoolDesk_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_Lantern_01] Lantern 01 (Lantern 01 (환경소품))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/Lantern_01
+  Credit   : 'Lantern 01' by Rajil Jose Macatangay via Poly Haven (https://polyhaven.com/a/Lantern_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_GothicCabinet_01] Gothic Cabinet 01 (Gothic Cabinet 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/GothicCabinet_01
+  Credit   : 'Gothic Cabinet 01' by Kirill Sannikov via Poly Haven (https://polyhaven.com/a/GothicCabinet_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_model_CoffeeCart_01] Coffee Cart 01 (Coffee Cart 01 (가구))
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/CoffeeCart_01
+  Credit   : 'Coffee Cart 01' by Joe Seabuhr via Poly Haven (https://polyhaven.com/a/CoffeeCart_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[babylon_solar_system_orbits] Exploding Barrel Industrial Prop (산업용 폭발 드럼통)
+  Provider : Babylon.js Official Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/BabylonJS/Assets/tree/master/meshes
+  Credit   : 'Exploding Barrel Industrial Prop' by Babylon.js Team (Babylon.js Official Assets, https://github.com/BabylonJS/Assets/tree/master/meshes) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_toycar] Toy Car (클래식 모형 자동차)
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar
+  Credit   : 'Toy Car' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_sunglasseskhronos] Sunglasses Khronos (선글라스 소품)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos
+  Credit   : 'Sunglasses Khronos' by metadata was added using [Microsoft Visual Studio Code](https://code.visualstudio.com) wit (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SunglassesKhronos) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khronos_sheenchair] Sheen Chair (패브릭 의자 (Sheen PBR))
+  Provider : Khronos Group glTF Sample Assets | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
+  Credit   : 'Sheen Chair' by Khronos Group Contributors via Khronos Group glTF Sample Assets (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[khronos_glamvelvetsofa] GlamVelvetSofa (벨벳 소파)
+  Provider : Khronos Group glTF Sample Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+  Credit   : 'GlamVelvetSofa' by transforming the view from the mobile device's front camera. It is hoped the addition of a (Khronos Group glTF Sample Assets, https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nasa_voyager_probe_b] NASA Voyager Probe (B) (NASA Voyager Probe (B) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Voyager%20Probe%20%28B%29/Voyager%20Probe%20%28B%29.glb
+  Credit   : 'NASA Voyager Probe (B)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Voyager%20Probe%20%28B%29/Voyager%20Probe%20%28B%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_pioneer_10] NASA Pioneer 10 (NASA Pioneer 10 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Pioneer%2010/Pioneer%2010.glb
+  Credit   : 'NASA Pioneer 10' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Pioneer%2010/Pioneer%2010.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_mars_reconnaissance_orbiter_mro_a] NASA Mars Reconnaissance Orbiter (MRO) (A) (NASA Mars Reconnaissance Orbiter (MRO) (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20%28MRO%29%20%28A%29/Mars%20Reconnaissance%20Orbiter%20%28MRO%29%20%28A%29.glb
+  Credit   : 'NASA Mars Reconnaissance Orbiter (MRO) (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Reconnaissance%20Orbiter%20%28MRO%29%20%28A%29/Mars%20Reconnaissance%20Orbiter%20%28MRO%29%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_mars_odyssey] NASA Mars Odyssey (NASA Mars Odyssey 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Odyssey/Mars%20Odyssey.glb
+  Credit   : 'NASA Mars Odyssey' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Odyssey/Mars%20Odyssey.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_mars_global_surveyor] NASA Mars Global Surveyor (NASA Mars Global Surveyor 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor.glb
+  Credit   : 'NASA Mars Global Surveyor' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_mars_2020_perseverance_rover] NASA Mars 2020 Perseverance Rover (NASA Mars 2020 Perseverance Rover 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb
+  Credit   : 'NASA Mars 2020 Perseverance Rover' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_lunar_reconnaissance_orbiter_b] NASA Lunar Reconnaissance Orbiter (B) (NASA Lunar Reconnaissance Orbiter (B) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20%28B%29/Lunar%20Reconnaissance%20Orbiter%20%28B%29.glb
+  Credit   : 'NASA Lunar Reconnaissance Orbiter (B)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Lunar%20Reconnaissance%20Orbiter%20%28B%29/Lunar%20Reconnaissance%20Orbiter%20%28B%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_ingenuity_mars_helicopter] NASA Ingenuity Mars Helicopter (NASA Ingenuity Mars Helicopter 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb
+  Credit   : 'NASA Ingenuity Mars Helicopter' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Ingenuity%20Mars%20Helicopter/Ingenuity%20Mars%20Helicopter.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_hubble_space_telescope_a] NASA Hubble Space Telescope (A) (NASA Hubble Space Telescope (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb
+  Credit   : 'NASA Hubble Space Telescope (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29/Hubble%20Space%20Telescope%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_cassini_huygens_a] NASA Cassini Huygens (A) (NASA Cassini Huygens (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Cassini-Huygens%20%28A%29/Cassini-Huygens%20%28A%29.glb
+  Credit   : 'NASA Cassini Huygens (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Cassini-Huygens%20%28A%29/Cassini-Huygens%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[oga_ccbysa_low_poly_boat] Low Poly Boat (Low Poly Boat (OpenGameArt CC BY-SA))
+  Provider : OpenGameArt.org (CC BY-SA Contributors) | License: CC BY-SA 4.0 (cc_by_sa)
+  URL      : https://opengameart.org/content/low-poly-boat
+  Credit   : 'Low Poly Boat' by Elegant Crow (OpenGameArt.org (CC BY-SA Contributors), https://opengameart.org/content/low-poly-boat) is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. Derivative distributed under the same CC BY-SA 4.0 license.
+
+[babylon_cannon_medieval] Historic Iron Cannon (고대 철제 성채 대포)
+  Provider : Babylon.js Official Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/BabylonJS/Assets/tree/master/meshes/pirateFort
+  Credit   : 'Historic Iron Cannon' by Babylon.js Team (Babylon.js Official Assets, https://github.com/BabylonJS/Assets/tree/master/meshes/pirateFort) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nasa_space_shuttle_d] NASA Space Shuttle (D) (NASA Space Shuttle (D) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Space%20Shuttle%20%28D%29/Space%20Shuttle%20%28D%29.glb
+  Credit   : 'NASA Space Shuttle (D)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Space%20Shuttle%20%28D%29/Space%20Shuttle%20%28D%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[oga_ccbysa_shipwrecked_boat_model] Shipwrecked boat model (Shipwrecked boat model (OpenGameArt CC BY-SA))
+  Provider : OpenGameArt.org (CC BY-SA Contributors) | License: CC BY-SA 4.0 (cc_by_sa)
+  URL      : https://opengameart.org/content/shipwrecked-boat-model
+  Credit   : 'Shipwrecked boat model' by IllusionOfMana (OpenGameArt.org (CC BY-SA Contributors), https://opengameart.org/content/shipwrecked-boat-model) is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. Derivative distributed under the same CC BY-SA 4.0 license.
+
+[oga_ccbysa_mining_unit] Mining Unit (Mining Unit (OpenGameArt CC BY-SA))
+  Provider : OpenGameArt.org (CC BY-SA Contributors) | License: CC BY-SA 4.0 (cc_by_sa)
+  URL      : https://opengameart.org/content/mining-unit
+  Credit   : 'Mining Unit' by IllusionOfMana (OpenGameArt.org (CC BY-SA Contributors), https://opengameart.org/content/mining-unit) is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. Derivative distributed under the same CC BY-SA 4.0 license.
+
+[gso_razer_taipan_black_ambidextrous_gaming_mou] Razer Taipan Black Ambidextrous Gaming Mouse (Razer Taipan Black Ambidextrous Gaming Mouse (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_Black_Ambidextrous_Gaming_Mouse
+  Credit   : 'Razer Taipan Black Ambidextrous Gaming Mouse' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_Black_Ambidextrous_Gaming_Mouse) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_razer_taipan_white_ambidextrous_gaming_mou] Razer Taipan White Ambidextrous Gaming Mouse (Razer Taipan White Ambidextrous Gaming Mouse (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_White_Ambidextrous_Gaming_Mouse
+  Credit   : 'Razer Taipan White Ambidextrous Gaming Mouse' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_White_Ambidextrous_Gaming_Mouse) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_sapota_threshold_4_ceramic_round_planter_r] Sapota Threshold 4 Ceramic Round Planter Red (Sapota Threshold 4 Ceramic Round Planter Red (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Sapota_Threshold_4_Ceramic_Round_Planter_Red
+  Credit   : 'Sapota Threshold 4 Ceramic Round Planter Red' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Sapota_Threshold_4_Ceramic_Round_Planter_Red) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_sea_to_summit_xl_bowl] Sea to Summit Xl Bowl (Sea to Summit Xl Bowl (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Sea_to_Summit_Xl_Bowl
+  Credit   : 'Sea to Summit Xl Bowl' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Sea_to_Summit_Xl_Bowl) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_threshold_bead_cereal_bowl_white] Threshold Bead Cereal Bowl White (Threshold Bead Cereal Bowl White (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bead_Cereal_Bowl_White
+  Credit   : 'Threshold Bead Cereal Bowl White' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bead_Cereal_Bowl_White) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_threshold_porcelain_coffee_mug_all_over_be] Threshold Porcelain Coffee Mug All Over Bead White (Threshold Porcelain Coffee Mug All Over Bead White (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White
+  Credit   : 'Threshold Porcelain Coffee Mug All Over Bead White' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_threshold_porcelain_serving_bowl_coupe_whi] Threshold Porcelain Serving Bowl Coupe White (Threshold Porcelain Serving Bowl Coupe White (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Serving_Bowl_Coupe_White
+  Credit   : 'Threshold Porcelain Serving Bowl Coupe White' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Serving_Bowl_Coupe_White) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_threshold_porcelain_teapot_white] Threshold Porcelain Teapot White (Threshold Porcelain Teapot White (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Teapot_White
+  Credit   : 'Threshold Porcelain Teapot White' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Teapot_White) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_top_paw_dog_bowl_blue_paw_bone_ceramic_25_] Top Paw Dog Bowl Blue Paw Bone Ceramic 25 fl oz total (Top Paw Dog Bowl Blue Paw Bone Ceramic 25 fl oz total (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Top_Paw_Dog_Bowl_Blue_Paw_Bone_Ceramic_25_fl_oz_total
+  Credit   : 'Top Paw Dog Bowl Blue Paw Bone Ceramic 25 fl oz total' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Top_Paw_Dog_Bowl_Blue_Paw_Bone_Ceramic_25_fl_oz_total) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[gso_ubisoft_rocksmith_real_tone_cable_xbox_360] Ubisoft RockSmith Real Tone Cable Xbox 360 (Ubisoft RockSmith Real Tone Cable Xbox 360 (Google 실측 스캔))
+  Provider : Google Research (Google Scanned Objects) | License: CC BY 4.0 (cc_by)
+  URL      : https://app.gazebosim.org/GoogleResearch/fuel/models/Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360
+  Credit   : 'Ubisoft RockSmith Real Tone Cable Xbox 360' by Google Research (Google Research (Google Scanned Objects), https://app.gazebosim.org/GoogleResearch/fuel/models/Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nasa_james_webb_space_telescope_a] NASA James Webb Space Telescope (A) (NASA James Webb Space Telescope (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28A%29/James%20Webb%20Space%20Telescope%20%28A%29.glb
+  Credit   : 'NASA James Webb Space Telescope (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28A%29/James%20Webb%20Space%20Telescope%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[threejs_robot_expressive] Expressive Industrial Robot (산업용 로봇 캐릭터 모델)
+  Provider : Three.js Official Model Library | License: CC0 1.0 Universal (cc0)
+  URL      : https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive
+  Credit   : 'Expressive Industrial Robot' by Tomás Laulhé (Quaternius) via Three.js Official Model Library (https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[threejs_primary_ion_drive] Primary Ion Drive Industrial Spacecraft Engine (이온 추진 산업용 우주선 엔진)
+  Provider : Three.js Official Model Library | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+  Credit   : 'Primary Ion Drive Industrial Spacecraft Engine' by Mike Murdock (Three.js Official Model Library, https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nasa_cassini_assembly] NASA Cassini Assembly (NASA Cassini Assembly 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Cassini%20Assembly/Cassini%20Assembly.glb
+  Credit   : 'NASA Cassini Assembly' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Cassini%20Assembly/Cassini%20Assembly.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[tds_aion] Aion (Aion (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/aion/
+  Credit   : 'Aion' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/aion/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_pan] Pan (Pan (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/pan/
+  Credit   : 'Pan' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/pan/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_colchester_sphinx] Colchester Sphinx (Colchester Sphinx (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/colchester-sphinx/
+  Credit   : 'Colchester Sphinx' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/colchester-sphinx/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_four_headed_sphinx] Four Headed Sphinx (Four Headed Sphinx (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/kunsthistorisches-museum-wien/four-headed-sphinx/
+  Credit   : 'Four Headed Sphinx' courtesy of Kunsthistorisches Museum Wien / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/kunsthistorisches-museum-wien/four-headed-sphinx/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_seated_sphinx_with_griffin_head] Seated Sphinx With Griffin Head (Seated Sphinx With Griffin Head (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/seated-sphinx-with-griffin-head/
+  Credit   : 'Seated Sphinx With Griffin Head' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/seated-sphinx-with-griffin-head/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_centaur] Centaur (Centaur (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/centaur/
+  Credit   : 'Centaur' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/centaur/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[tds_siren] Siren (Siren (유럽 박물관 3D 조각 스캔))
+  Provider : Three D Scans (Oliver Laric / Public Museums) | License: Public Domain / PDM 1.0 (public_domain)
+  URL      : https://threedscans.com/uncategorized/siren/
+  Credit   : 'Siren' courtesy of Uncategorized / Three D Scans (Oliver Laric / Public Museums) (https://threedscans.com/uncategorized/siren/) — Public Domain / PDM 1.0 (https://creativecommons.org/publicdomain/mark/1.0/). Does not imply endorsement.
+
+[nasa_mars_atmosphere_and_volatile_evolution_mav] NASA Mars Atmosphere and Volatile EvolutioN (MAVEN) (A) (NASA Mars Atmosphere and Volatile EvolutioN (MAVEN) (A) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20%28MAVEN%29%20%28A%29/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20%28MAVEN%29%20%28A%29.glb
+  Credit   : 'NASA Mars Atmosphere and Volatile EvolutioN (MAVEN) (A)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20%28MAVEN%29%20%28A%29/Mars%20Atmosphere%20and%20Volatile%20EvolutioN%20%28MAVEN%29%20%28A%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[nasa_hubble_space_telescope_b] NASA Hubble Space Telescope (B) (NASA Hubble Space Telescope (B) 우주선/탐사선)
+  Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
+  URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28B%29/Hubble%20Space%20Telescope%20%28B%29.glb
+  Credit   : 'NASA Hubble Space Telescope (B)' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Hubble%20Space%20Telescope%20%28B%29/Hubble%20Space%20Telescope%20%28B%29.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
+
+[acg_pavingstones138] PavingStones138 PBR Material (PavingStones138 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=PavingStones138
+  Credit   : 'PavingStones138 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=PavingStones138) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_asphalt031] Asphalt031 PBR Material (Asphalt031 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Asphalt031
+  Credit   : 'Asphalt031 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Asphalt031) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_concrete048] Concrete048 PBR Material (Concrete048 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Concrete048
+  Credit   : 'Concrete048 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Concrete048) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_rock064] Rock064 PBR Material (Rock064 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Rock064
+  Credit   : 'Rock064 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Rock064) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_tiles141] Tiles141 PBR Material (Tiles141 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Tiles141
+  Credit   : 'Tiles141 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Tiles141) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_bricks113a] Bricks113A PBR Material (Bricks113A PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Bricks113A
+  Credit   : 'Bricks113A PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Bricks113A) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_wood099] Wood099 PBR Material (Wood099 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Wood099
+  Credit   : 'Wood099 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Wood099) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_fabric087] Fabric087 PBR Material (Fabric087 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Fabric087
+  Credit   : 'Fabric087 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Fabric087) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_metal064] Metal064 PBR Material (Metal064 PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Metal064
+  Credit   : 'Metal064 PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Metal064) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[acg_facade021a] Facade021A PBR Material (Facade021A PBR 재질 (4K CC0))
+  Provider : ambientCG | License: CC0 1.0 Universal (cc0)
+  URL      : https://ambientcg.com/view?id=Facade021A
+  Credit   : 'Facade021A PBR Material' by Lennart Demes (ambientCG) via ambientCG (https://ambientcg.com/view?id=Facade021A) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_tex_plastered_stone_wall] Plastered Stone Wall PBR Material (Plastered Stone Wall PBR 텍스처)
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/plastered_stone_wall
+  Credit   : 'Plastered Stone Wall PBR Material' by Rob Tuytel via Poly Haven (https://polyhaven.com/a/plastered_stone_wall) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[ph_tex_large_square_pattern_01] Large Square Pattern 01 PBR Material (Large Square Pattern 01 PBR 텍스처)
+  Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
+  URL      : https://polyhaven.com/a/large_square_pattern_01
+  Credit   : 'Large Square Pattern 01 PBR Material' by Rob Tuytel via Poly Haven (https://polyhaven.com/a/large_square_pattern_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[si3d_blue_crab_blue_c] Blue Crab (Blue Crab (스미소니언 3D CC0))
+  Provider : Smithsonian Institution 3D Digitization | License: CC0 1.0 Universal (cc0)
+  URL      : https://3d.si.edu/
+  Credit   : 'Blue Crab' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[si3d_isthminia_panamensis_pyenson_et_al_isthmi] Isthminia panamensis Pyenson et al., 2015: Jaw (Isthminia panamensis Pyenson et al., 2015: Jaw (스미소니언 3D CC0))
+  Provider : Smithsonian Institution 3D Digitization | License: CC0 1.0 Universal (cc0)
+  URL      : https://3d.si.edu/
+  Credit   : 'Isthminia panamensis Pyenson et al., 2015: Jaw' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[threejs_nefertiti_bust] Nefertiti Bust Museum Scan (네페르티티 흉상 박물관 실측 스캔)
+  Provider : Three.js / Egyptian Museum Scan Archive | License: CC BY-SA 4.0 (cc_by_sa)
+  URL      : https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/Nefertiti
+  Credit   : 'Nefertiti Bust Museum Scan' by Nora Al-Badri & Jan Nikolai Nelles / Museum Scan (Three.js / Egyptian Museum Scan Archive, https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/Nefertiti) is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. Derivative distributed under the same CC BY-SA 4.0 license.
+
+[threejs_littlest_tokyo] Littlest Tokyo Urban Diorama (도쿄 도심 전통·근대 복합 상가 (Littlest Tokyo))
+  Provider : Three.js Official Model Library | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf
+  Credit   : 'Littlest Tokyo Urban Diorama' by Glen Fox (artstation.com/glenatron) (Three.js Official Model Library, https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[babylon_pirate_fort] Coastal Stone Fortress (Pirate Fort) (해안 석조 성채 요새)
+  Provider : Babylon.js Official Assets | License: CC BY 4.0 (cc_by)
+  URL      : https://github.com/BabylonJS/Assets/tree/master/meshes/pirateFort
+  Credit   : 'Coastal Stone Fortress (Pirate Fort)' by Babylon.js Team (Babylon.js Official Assets, https://github.com/BabylonJS/Assets/tree/master/meshes/pirateFort) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[khs_gyeongbokgung_yeolsangjinwon] Gyeongbokgung Hyangwonjeong Yeolsangjinwonsaem Royal Spring (경복궁 향원정 열상진원샘)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207326683059018
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Hyangwonjeong Yeolsangjinwonsaem Royal Spring'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207326683059018 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[khs_gyeongbokgung_chwihyang_bridge] Gyeongbokgung Hyangwonjeong Chwihyanggyo Wooden Bridge (경복궁 향원정 취향교)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207325984058733
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Hyangwonjeong Chwihyanggyo Wooden Bridge'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207325984058733 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[khs_gyeongbokgung_gyeonghoeru_island] Gyeongbokgung Gyeonghoeru Pond Island & Stone Bridges (경복궁 경회루 섬 및 석교)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324982057981
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Gyeonghoeru Pond Island & Stone Bridges'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324982057981 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[khs_gyeongbokgung_gyeonghoeru] Gyeongbokgung Palace Gyeonghoeru Pavilion (National Treasure) (국보 경복궁 경회루)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324387057553
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Palace Gyeonghoeru Pavilion (National Treasure)'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324387057553 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[khs_gyeongbokgung_gwanghwamun_woldae] Gyeongbokgung Gwanghwamun Woldae Terrace Complex (경복궁 광화문 월대 일원)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084136100041
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Gwanghwamun Woldae Terrace Complex'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084136100041 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[khs_gyeongbokgung_gwanghwamun] Gyeongbokgung Palace Gwanghwamun Gate (경복궁 광화문)
+  Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084127100040
+  Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Palace Gwanghwamun Gate'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084127100040 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
+
+[si3d_drilonereis_caulleryi_middle_secti_drilon] Drilonereis caulleryi: Middle Section 1 (Drilonereis caulleryi: Middle Section 1 (스미소니언 3D CC0))
+  Provider : Smithsonian Institution 3D Digitization | License: CC0 1.0 Universal (cc0)
+  URL      : https://3d.si.edu/
+  Credit   : 'Drilonereis caulleryi: Middle Section 1' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[si3d_drilonereis_caulleryi_anterior_drilon] Drilonereis caulleryi: Anterior (Drilonereis caulleryi: Anterior (스미소니언 3D CC0))
+  Provider : Smithsonian Institution 3D Digitization | License: CC0 1.0 Universal (cc0)
+  URL      : https://3d.si.edu/
+  Credit   : 'Drilonereis caulleryi: Anterior' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
+
+[nl_3dbag_utrecht_dom] Utrecht Dom Quarter 3DBAG LoD2.2 Tile (네덜란드 위트레흐트 도심 3DBAG 실측 타일)
+  Provider : 3DBAG (TU Delft / 3D Geoinformation) | License: CC BY 4.0 (cc_by)
+  URL      : https://3dbag.nl/en/download
+  Credit   : 'Utrecht Dom Quarter 3DBAG LoD2.2 Tile' by 3D Geoinformation Research Group, TU Delft (3DBAG) (3DBAG (TU Delft / 3D Geoinformation), https://3dbag.nl/en/download) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nl_3dbag_rotterdam_center] Rotterdam City Center 3DBAG LoD2.2 Tile (네덜란드 로테르담 도심 3DBAG 실측 타일)
+  Provider : 3DBAG (TU Delft / 3D Geoinformation) | License: CC BY 4.0 (cc_by)
+  URL      : https://3dbag.nl/en/download
+  Credit   : 'Rotterdam City Center 3DBAG LoD2.2 Tile' by 3D Geoinformation Research Group, TU Delft (3DBAG) (3DBAG (TU Delft / 3D Geoinformation), https://3dbag.nl/en/download) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nl_3dbag_amsterdam_canal] Amsterdam Canal Ring 3DBAG LoD2.2 Tile (네덜란드 암스테르담 운하 지구 3DBAG 실측 타일)
+  Provider : 3DBAG (TU Delft / 3D Geoinformation) | License: CC BY 4.0 (cc_by)
+  URL      : https://3dbag.nl/en/download
+  Credit   : 'Amsterdam Canal Ring 3DBAG LoD2.2 Tile' by 3D Geoinformation Research Group, TU Delft (3DBAG) (3DBAG (TU Delft / 3D Geoinformation), https://3dbag.nl/en/download) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
+
+[nl_3dbag_delft_centrum] Delft Historic Center 3DBAG LoD2.2 Tile (네덜란드 델프트 구도심 3DBAG 실측 타일)
+  Provider : 3DBAG (TU Delft / 3D Geoinformation) | License: CC BY 4.0 (cc_by)
+  URL      : https://3dbag.nl/en/download
+  Credit   : 'Delft Historic Center 3DBAG LoD2.2 Tile' by 3D Geoinformation Research Group, TU Delft (3DBAG) (3DBAG (TU Delft / 3D Geoinformation), https://3dbag.nl/en/download) is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.

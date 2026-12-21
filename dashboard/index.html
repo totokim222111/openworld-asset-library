@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko" data-style="technical" data-palette="okabe" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenWorld Asset Library — 글로벌 오픈 3D 에셋 브라우저</title>
+  <script>(()=>{const r=document.documentElement,q=matchMedia('(prefers-color-scheme: dark)'),f=()=>{const m=r.dataset.mode,t=r.dataset.theme;r.dataset.resolvedMode=m==='light'?'light':(m==='dark'||r.dataset.style==='technical'||(m==='auto'&&(t==='dark'||(t!=='light'&&q.matches)))?'dark':'light')};f();q.addEventListener('change',f);new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-mode','data-theme','data-style']})})();</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/dashboard/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/three/build/three.module.js",
+      "three/addons/": "/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="rail" aria-label="주 탐색">
+      <div class="rail-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <strong class="brand-title">OpenWorld</strong>
+          <span class="brand-sub" data-korean>3D 에셋 라이브러리</span>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="작업 뷰">
+        <button type="button" class="nav-item active" data-view="catalog">
+          <span>에셋 카탈로그</span>
+          <span class="mono-num" id="nav-count-assets">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="verified">
+          <span>검증·최적화 완료</span>
+          <span class="mono-num" id="nav-count-verified">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="sources">
+          <span>글로벌 제공처</span>
+          <span class="mono-num" id="nav-count-sources">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="collections">
+          <span>즐겨찾기·컬렉션</span>
+          <span class="mono-num" id="nav-count-fav">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="queue">
+          <span>수집·변환 대기열</span>
+          <span class="mono-num" id="nav-count-queue">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="demos">
+          <span>실증 데모 월드</span>
+          <span class="mono-num">4</span>
+        </button>
+      </nav>
+
+      <div class="rail-section">
+        <div class="rail-heading" data-korean>카테고리</div>
+        <div class="cat-list" id="category-list"></div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-heading" data-korean>라이선스별 GitHub 저장소</div>
+        <div class="repo-list" id="github-repo-list"></div>
+      </div>
+
+      <div class="rail-footer">
+        <button type="button" class="btn-outline btn-sm" id="btn-toggle-theme" aria-label="화면 테마 전환">밝은 화면</button>
+        <a href="/api/credits" target="_blank" rel="noopener" class="btn-outline btn-sm">CREDITS.txt</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area" id="main-content">
+      <!-- Top Status Line & KPI Strip -->
+      <header class="topbar">
+        <div class="topbar-meta">
+          <span class="mono-label">OPENWORLD ASSET LIBRARY</span>
+          <span class="sep">/</span>
+          <span id="status-nas" class="status-inline">NAS 확인 중</span>
+          <span class="sep">/</span>
+          <span id="status-render-rate" class="mono-num">렌더 검증 —</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-outline btn-sm" id="btn-export-credits">출처 일괄 복사</button>
+          <a href="/docs" target="_blank" rel="noopener" class="btn-outline btn-sm">REST API 문서</a>
+        </div>
+      </header>
+
+      <section class="kpi-strip" aria-label="핵심 지표">
+        <div class="kpi-cell kpi-lead">
+          <span class="kpi-label" data-korean>검증·최적화 에셋</span>
+          <strong class="kpi-val mono-num" id="kpi-verified">0</strong>
+          <span class="kpi-sub" id="kpi-providers">제공처 0곳 실증</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label" data-korean>색인된 전체 에셋</span>
+          <strong class="kpi-val mono-num" id="kpi-indexed">0</strong>
+          <span class="kpi-sub" id="kpi-tiles">도시 타일 0건 포함</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label" data-korean>발굴 글로벌 제공처</span>
+          <strong class="kpi-val mono-num" id="kpi-sources">0</strong>
+          <span class="kpi-sub" id="kpi-sources-sub">다운로드 0 · 상업 0</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label" data-korean>GitHub 공개 배포</span>
+          <strong class="kpi-val mono-num" id="kpi-github">0</strong>
+          <span class="kpi-sub">라이선스별 5개 저장소 분리</span>
+        </div>
+      </section>
+
+      <!-- Search & Filters (Visible in Catalog / Verified / Collections views) -->
+      <section class="toolbar" id="catalog-toolbar" aria-label="검색 및 필터">
+        <form class="search-row" id="search-form">
+          <label for="search-input" class="sr-only">자연어 또는 키워드 검색</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="자연어 검색 예: 상업적으로 사용 가능한 일본 전통 가옥, WebXR 5만 폴리곤 이하 차량, 출처 표시 없는 가구..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">검색</button>
+          <button type="button" class="btn-outline" id="btn-reset-filters">초기화</button>
+        </form>
+
+        <div class="quick-queries" aria-label="예시 자연어 질의">
+          <button type="button" class="chip-btn" data-q="상업적으로 사용 가능한 일본 전통 가옥">일본 전통 가옥</button>
+          <button type="button" class="chip-btn" data-q="포토그래메트리 기반 중세 유럽 성채">중세 유럽 성채</button>
+          <button type="button" class="chip-btn" data-q="백룸 영상에 사용할 폐산업시설">폐산업시설 백룸</button>
+          <button type="button" class="chip-btn" data-q="WebXR에서 사용할 수 있는 5만 폴리곤 이하 차량">WebXR 5만 이하 차량</button>
+          <button type="button" class="chip-btn" data-q="출처 표시가 필요 없는 사무실 가구">출처 불필요 가구</button>
+          <button type="button" class="chip-btn" data-q="경복궁 전통 건축">경복궁 전통 건축</button>
+          <button type="button" class="chip-btn" data-q="우주선 기계장치">우주선·기계장치</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-field">
+            <label for="f-country">국가</label>
+            <select id="f-country">
+              <option value="">전체 국가</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-license">라이선스 분류</label>
+            <select id="f-license">
+              <option value="">전체 라이선스</option>
+              <option value="cc0">CC0 1.0 (출처 불필요)</option>
+              <option value="public_domain">Public Domain / NASA</option>
+              <option value="cc_by">CC BY / Open Gov</option>
+              <option value="kogl1">공공누리 제1유형</option>
+              <option value="cc_by_sa">CC BY-SA (동일조건)</option>
+              <option value="red_noncommercial">비상업·연구용 (RED)</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-format">형식</label>
+            <select id="f-format">
+              <option value="">전체 형식</option>
+              <option value="GLB">GLB</option>
+              <option value="GLTF">GLTF</option>
+              <option value="OBJ">OBJ</option>
+              <option value="FBX">FBX</option>
+              <option value="STL">STL</option>
+              <option value="CityJSON">CityJSON</option>
+              <option value="PBR">PBR 재질</option>
+              <option value="HDR">HDRI</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-poly">최대 폴리곤</label>
+            <select id="f-poly">
+              <option value="">제한 없음</option>
+              <option value="10000">1만 이하 (VR 초경량)</option>
+              <option value="50000">5만 이하 (WebXR)</option>
+              <option value="150000">15만 이하 (Desktop)</option>
+              <option value="500000">50만 이하</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-tex">텍스처 해상도</label>
+            <select id="f-tex">
+              <option value="">전체 해상도</option>
+              <option value="1024">1K 이상</option>
+              <option value="2048">2K 이상</option>
+              <option value="4096">4K 이상</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-status">상태</label>
+            <select id="f-status">
+              <option value="">전체 상태</option>
+              <option value="verified">다운로드·최적화 완료</option>
+              <option value="indexed">메타데이터 색인</option>
+              <option value="manual_login_required">로그인 수동 다운로드</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-sort">정렬</label>
+            <select id="f-sort">
+              <option value="relevance">검증·품질순</option>
+              <option value="quality">품질 점수순</option>
+              <option value="triangles_asc">저폴리곤순</option>
+              <option value="triangles_desc">고폴리곤순</option>
+              <option value="name">이름순</option>
+            </select>
+          </div>
+          <label class="toggle-check">
+            <input type="checkbox" id="f-commercial" />
+            <span>상업적 이용 가능만</span>
+          </label>
+        </div>
+
+        <div class="parsed-bar" id="parsed-bar" hidden></div>
+      </section>
+
+      <!-- View 1: Asset Catalog Grid -->
+      <section class="content-view" id="view-catalog">
+        <div class="result-head">
+          <span id="result-summary" class="mono-num">불러오는 중...</span>
+          <div class="pager" id="pager-top"></div>
+        </div>
+        <div class="asset-grid" id="asset-grid" aria-live="polite"></div>
+        <div class="pager-bottom" id="pager-bottom"></div>
+      </section>
+
+      <!-- View 2: Global Sources Table -->
+      <section class="content-view" id="view-sources" hidden>
+        <div class="section-bar">
+          <div>
+            <h2>전 세계 검증 3D 오픈데이터 제공처</h2>
+            <p class="muted-text">21개 권역 정부·박물관·국토정보기관·디지털 트윈·에셋 라이브러리 실접속 검증 결과</p>
+          </div>
+          <div class="inline-filters">
+            <select id="sf-region" aria-label="권역 필터">
+              <option value="">전체 권역</option>
+              <option value="Asia">아시아</option>
+              <option value="Europe">유럽</option>
+              <option value="North America">북아메리카</option>
+              <option value="South America">남아메리카</option>
+              <option value="Oceania">오세아니아</option>
+              <option value="Africa">아프리카</option>
+              <option value="Middle East">중동</option>
+              <option value="Global">글로벌·국제기관</option>
+            </select>
+            <label class="toggle-check">
+              <input type="checkbox" id="sf-dl-only" />
+              <span>다운로드 검증만</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="sf-comm-only" />
+              <span>상업 가능만</span>
+            </label>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="sources-table">
+            <thead>
+              <tr>
+                <th>제공기관</th>
+                <th>권역·국가</th>
+                <th>분야</th>
+                <th>형식</th>
+                <th>라이선스</th>
+                <th class="num">HTTP</th>
+                <th>다운로드·자동수집</th>
+                <th>원문</th>
+              </tr>
+            </thead>
+            <tbody id="sources-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- View 3: Collections & Favorites -->
+      <section class="content-view" id="view-collections" hidden>
+        <div class="section-bar">
+          <div>
+            <h2>즐겨찾기 및 에셋 컬렉션</h2>
+            <p class="muted-text">데모 월드 또는 프로젝트별로 에셋을 묶어 관리하고 출처 표기를 일괄 추출합니다.</p>
+          </div>
+          <form class="inline-form" id="new-collection-form">
+            <label for="new-col-name" class="sr-only">새 컬렉션 이름</label>
+            <input type="text" id="new-col-name" placeholder="새 컬렉션 이름" required />
+            <button type="submit" class="btn-outline">컬렉션 생성</button>
+          </form>
+        </div>
+        <div class="collections-bar" id="collections-list"></div>
+        <div class="asset-grid" id="collection-asset-grid"></div>
+      </section>
+
+      <!-- View 4: Queue & Pipeline Status -->
+      <section class="content-view" id="view-queue" hidden>
+        <div class="section-bar">
+          <div>
+            <h2>다운로드·최적화·업로드 대기열</h2>
+            <p class="muted-text">최근 처리된 변환·검증 작업과 대기 중인 다운로드 요청 내역</p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="btn-refresh-queue">새로고침</button>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num">ID</th>
+                <th>에셋</th>
+                <th>작업</th>
+                <th>상태</th>
+                <th class="num">진행률</th>
+                <th>내역</th>
+                <th>갱신 시각</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- View 5: 4 Interactive Three.js Demo Worlds -->
+      <section class="content-view" id="view-demos" hidden>
+        <div class="section-bar">
+          <div>
+            <h2>Phase 5 실사용 검증 — 4대 인터랙티브 Three.js 데모 월드</h2>
+            <p class="muted-text">실제 다운로드·최적화한 에셋으로 구성한 이동 가능 3D 공간 (WASD 이동, 조명, 그림자, 충돌, LOD, 자동 라이선스 크레딧)</p>
+          </div>
+        </div>
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="demo-meta"><span class="tag-pill green">CC0 + CC BY</span><span class="mono-num">JAPAN URBAN NIGHT</span></div>
+            <h3>1. 일본 도심 야간 거리</h3>
+            <p>Littlest Tokyo 복합 상가·상업 건축 모듈·거리 랜턴·차량·젖은 아스팔트 PBR과 야간 네온·안개 조명으로 구성한 일본 도심 밤거리.</p>
+            <a href="/demos/world1_tokyo_night.html" target="_blank" rel="noopener" class="btn-primary">월드 실행</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="tag-pill green">CC0 + PD + CC BY</span><span class="mono-num">MEDIEVAL CASTLE</span></div>
+            <h3>2. 유럽 중세 성채와 숲</h3>
+            <p>석조 요새·성채 타워·성문·철제 대포·유럽 박물관 조각 스캔·침엽수·활엽수·암석 모듈을 배치한 중세 성채와 숲.</p>
+            <a href="/demos/world2_medieval_castle.html" target="_blank" rel="noopener" class="btn-primary">월드 실행</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="tag-pill green">CC0 + CC BY</span><span class="mono-num">INDUSTRIAL BACKROOMS</span></div>
+            <h3>3. 폐산업시설 백룸</h3>
+            <p>산업 공장 구조물·이온 추진 기계장치·녹슨 드럼통·빈티지 팬·형광등 깜빡임·콘크리트 PBR로 구성한 폐산업시설 백룸.</p>
+            <a href="/demos/world3_industrial_backrooms.html" target="_blank" rel="noopener" class="btn-primary">월드 실행</a>
+          </article>
+          <article class="demo-card">
+            <div class="demo-meta"><span class="tag-pill green">공공누리 1유형</span><span class="mono-num">KOREAN PALACE</span></div>
+            <h3>4. 대한민국 전통 건축 공간</h3>
+            <p>국가유산청 공공누리 제1유형 실측 데이터(경복궁 광화문·월대·경회루·취향교·열상진원샘)로 구성한 조선 궁궐 공간.</p>
+            <a href="/demos/world4_korean_palace.html" target="_blank" rel="noopener" class="btn-primary">월드 실행</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Asset Detail & Live Three.js 3D Viewer Modal Drawer -->
+  <div class="inspector-backdrop" id="inspector-backdrop" hidden>
+    <div class="inspector-panel" role="dialog" aria-modal="true" aria-labelledby="insp-title">
+      <div class="inspector-header">
+        <div class="insp-head-left">
+          <div class="insp-badges" id="insp-badges"></div>
+          <h2 id="insp-title">에셋 상세</h2>
+          <p id="insp-subtitle" class="muted-text"></p>
+        </div>
+        <div class="insp-head-actions">
+          <button type="button" class="btn-outline btn-sm" id="insp-fav-btn">즐겨찾기</button>
+          <button type="button" class="btn-outline btn-sm" id="insp-close-btn" aria-label="상세 창 닫기">닫기 (Esc)</button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <!-- Left: Live Three.js 3D Viewer + Turntable -->
+        <div class="viewer-col">
+          <div class="viewer-tabs">
+            <button type="button" class="vtab active" data-vtab="3d">실시간 3D 뷰어</button>
+            <button type="button" class="vtab" data-vtab="preview">스튜디오 썸네일</button>
+            <button type="button" class="vtab" data-vtab="turntable">4면 턴테이블</button>
+          </div>
+
+          <div class="viewer-stage" id="viewer-stage">
+            <div id="three-container" class="three-container"></div>
+            <img id="static-preview-img" class="static-preview" alt="에셋 미리보기" hidden />
+            <div class="viewer-overlay-info mono-num" id="viewer-hud">대기 중</div>
+          </div>
+
+          <div class="viewer-controls" id="viewer-controls">
+            <div class="ctrl-group">
+              <span class="ctrl-label">버전</span>
+              <div class="seg-group" id="variant-switcher">
+                <button type="button" class="seg-btn active" data-tier="WEB">WEB</button>
+                <button type="button" class="seg-btn" data-tier="VR">VR</button>
+                <button type="button" class="seg-btn" data-tier="DESKTOP">DESKTOP</button>
+                <button type="button" class="seg-btn" data-tier="COLLISION">COLLISION</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">환경광</span>
+              <div class="seg-group" id="env-switcher">
+                <button type="button" class="seg-btn active" data-env="studio">스튜디오</button>
+                <button type="button" class="seg-btn" data-env="daylight">주간</button>
+                <button type="button" class="seg-btn" data-env="night">야간</button>
+                <button type="button" class="seg-btn" data-env="warm">석양</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <button type="button" class="btn-outline btn-xs" id="btn-wireframe">와이어프레임</button>
+              <button type="button" class="btn-outline btn-xs" id="btn-autorotate">자동회전</button>
+              <button type="button" class="btn-outline btn-xs" id="btn-reset-cam">카메라 초기화</button>
+            </div>
+          </div>
+
+          <!-- Variant Size & Triangle Comparison Table -->
+          <div class="sub-block">
+            <h3>원본 및 최적화 버전 비교</h3>
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th>티어</th>
+                  <th>형식</th>
+                  <th class="num">용량</th>
+                  <th class="num">삼각형</th>
+                  <th class="num">드로우콜</th>
+                  <th class="num">최대 텍스처</th>
+                  <th>압축</th>
+                  <th>다운로드</th>
+                </tr>
+              </thead>
+              <tbody id="insp-variants-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Provenance, 11-Flag License Matrix, Paths & Actions -->
+        <div class="meta-col">
+          <div class="sub-block">
+            <h3>기본 정보 및 지오메트리</h3>
+            <dl class="kv-grid" id="insp-kv"></dl>
+          </div>
+
+          <div class="sub-block">
+            <h3>라이선스 및 11개 권리 검증</h3>
+            <div class="rights-grid" id="insp-rights"></div>
+          </div>
+
+          <div class="sub-block">
+            <h3>출처 표기 문구 (자동 생성)</h3>
+            <pre class="code-box" id="insp-attribution"></pre>
+            <div class="action-row">
+              <button type="button" class="btn-outline btn-sm" id="btn-copy-attr">출처 표기 복사</button>
+              <a href="#" target="_blank" rel="noopener" class="btn-outline btn-sm" id="insp-license-link">라이선스 원문</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-outline btn-sm" id="insp-source-link">원본 제공처</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-outline btn-sm" id="insp-github-link" hidden>GitHub 저장소</a>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <h3>로컬 및 NAS 저장 위치</h3>
+            <div class="path-box mono-num" id="insp-paths"></div>
+          </div>
+
+          <div class="sub-block">
+            <h3>컬렉션 · 대기열 작업</h3>
+            <div class="action-row">
+              <select id="insp-col-select" aria-label="컬렉션 선택"></select>
+              <button type="button" class="btn-outline btn-sm" id="btn-add-col">컬렉션에 추가</button>
+              <button type="button" class="btn-outline btn-sm" id="btn-queue-dl">다운로드 대기열</button>
+              <button type="button" class="btn-primary btn-sm" id="btn-download-web">WEB GLB 받기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/dashboard/app.js"></script>
+</body>
+</html>

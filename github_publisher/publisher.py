@@ -1,0 +1,481 @@
+"""License-Separated Public GitHub Auto-Archiver for OpenWorld Asset Library.
+
+Publishes ONLY verified redistributable assets into license-segregated public GitHub repositories:
+  - openworld-assets-cc0            (CC0 1.0 Universal)
+  - openworld-assets-public-domain  (Public Domain / PDM 1.0 / NASA PD)
+  - openworld-assets-cc-by          (CC BY 4.0 / CC BY 3.0 / Open Gov BY)
+  - openworld-assets-kogl1          (공공누리 제1유형 / KOGL Type 1)
+  - openworld-assets-cc-by-sa       (CC BY-SA 4.0 ShareAlike — strictly isolated)
+  - openworld-asset-library         (Master Hub: Platform Code [MIT] + Verified Sources + Master Catalog)
+
+Never uploads YELLOW-non-redistributable, RED/NC, or Unknown license assets.
+Scrubs all local paths, private NAS IPs, and sensitive strings before committing.
+Splits large files (> 20 MB) into GitHub Releases automatically.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from database.db import get_conn, now_iso
+from licenses.policy import generate_asset_license_md
+from owal_config import CFG, LOCAL_ROOT
+
+GH_OWNER = CFG["github"]["owner"]
+DPAPI_WRAPPER = CFG["github"]["dpapi_wrapper"]
+GIT_MAX_BYTES = 10 * 1024 * 1024  # Keep Git repos lean (<=10 MB inline); >10 MB goes to GitHub Releases
+REPOS_MAP = CFG["github"]["repos"]
+PUBLISH_STAGING_ROOT = LOCAL_ROOT / "github_publisher" / "repos"
+
+SENSITIVE_PATTERNS = [
+    re.compile(r"10\.100\.32\.231"),
+    re.compile(r"[A-Za-z]:\\Users\\Administrator", re.IGNORECASE),
+    re.compile(r"E:\\github_world_asset", re.IGNORECASE),
+    re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+    re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
+    re.compile(r"sk-[A-Za-z0-9]{20,}"),
+]
+
+REPO_META: dict[str, dict[str, str]] = {
+    "cc0": {
+        "name": REPOS_MAP["cc0"],
+        "title": "OpenWorld 3D Assets — CC0 1.0 Universal",
+        "description": "Curated, verified, WebGL/WebXR-optimized public 3D assets under CC0 1.0 Universal with studio previews, provenance, and AI-agent catalog.",
+        "license_summary": "CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset.",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "repo_notice": "Each asset in `assets/` is independently verified as CC0 1.0 Universal. Repository scripts/catalog templates are MIT licensed. See each asset's `LICENSE.md` for full provenance.",
+    },
+    "public_domain": {
+        "name": REPOS_MAP["public_domain"],
+        "title": "OpenWorld 3D Assets — Public Domain",
+        "description": "Curated, verified, WebGL/WebXR-optimized Public Domain 3D assets (NASA, US Gov, Museums PDM 1.0, Three D Scans) with studio previews & catalog.",
+        "license_summary": "Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement.",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "repo_notice": "Each asset in `assets/` is independently verified as Public Domain / PDM 1.0 / US Government work. Individual provenance & non-endorsement terms are stored in each asset's `LICENSE.md`.",
+    },
+    "cc_by": {
+        "name": REPOS_MAP["cc_by"],
+        "title": "OpenWorld 3D Assets — CC BY / Open Gov Attribution",
+        "description": "Curated, verified, WebGL/WebXR-optimized 3D assets under CC BY 4.0 / CC BY 3.0 / Open Government Attribution licenses with mandatory CREDITS.txt & previews.",
+        "license_summary": "CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`).",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_notice": "Each asset retains its original author's CC BY / Open Gov license as recorded in `assets/<category>/<id>/LICENSE.md` and aggregated in `CREDITS.txt`. Do NOT strip attribution.",
+    },
+    "kogl1": {
+        "name": REPOS_MAP["kogl1"],
+        "title": "OpenWorld 3D Assets — 공공누리 제1유형 (KOGL Type 1)",
+        "description": "대한민국 국가유산청·공공데이터포털 등 공공누리 제1유형(출처표시) 3D 실측 에셋 경량화(Web/VR GLB) 및 프리뷰 공개 아카이브.",
+        "license_summary": "대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능.",
+        "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+        "repo_notice": "모든 개별 에셋은 대한민국 공공누리 제1유형(출처표시) 조건을 따르며 각 폴더의 `LICENSE.md`와 루트 `CREDITS.txt`에 원 제공기관·원문 URL·변형 내역이 기록되어 있습니다.",
+    },
+    "cc_by_sa": {
+        "name": REPOS_MAP["cc_by_sa"],
+        "title": "OpenWorld 3D Assets — CC BY-SA (ShareAlike)",
+        "description": "Strictly isolated ShareAlike (CC BY-SA 4.0 / 3.0) verified 3D assets with WebGL/VR optimized GLBs, studio previews, and mandatory ShareAlike attribution.",
+        "license_summary": "CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`).",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "repo_notice": "SHAREALIKE ISOLATION: Every asset in this repository is licensed under CC BY-SA. Any derivative work distributed from these assets must keep the same ShareAlike license and credit original authors.",
+    },
+}
+
+
+def run_gh(args: list[str], cwd: Path | None = None, check: bool = True, retries: int = 3) -> subprocess.CompletedProcess:
+    cmd = ["python", DPAPI_WRAPPER, "--run", "--"] + args
+    last_proc = None
+    for attempt in range(retries):
+        proc = subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        last_proc = proc
+        if proc.returncode == 0:
+            return proc
+        if "rate limit" in (proc.stderr or "").lower() or "secondary rate" in (proc.stderr or "").lower():
+            time.sleep(5 * (attempt + 1))
+            continue
+        break
+    if check and last_proc and last_proc.returncode != 0:
+        raise RuntimeError(f"Command failed ({args}): {last_proc.stderr[-800:]}")
+    return last_proc  # type: ignore[return-value]
+
+
+def scrub_sensitive_check(repo_dir: Path) -> list[str]:
+    """Fail-closed scanner ensuring zero local paths, private NAS IPs, or tokens leak into public GitHub."""
+    violations: list[str] = []
+    for p in repo_dir.rglob("*"):
+        if ".git" in p.parts or not p.is_file():
+            continue
+        if p.suffix.lower() not in (".md", ".json", ".txt", ".py", ".js", ".mjs", ".html", ".css", ".yml", ".yaml"):
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        for pat in SENSITIVE_PATTERNS:
+            if pat.search(txt):
+                violations.append(f"{p.relative_to(repo_dir)} matched {pat.pattern}")
+    return violations
+
+
+def ensure_github_repo(repo_name: str, description: str) -> Path:
+    """Create public GitHub repo if it does not exist yet, and prepare local git working copy."""
+    local_dir = PUBLISH_STAGING_ROOT / repo_name
+    local_dir.mkdir(parents=True, exist_ok=True)
+
+    # Check if repo already exists remotely
+    check = run_gh(["gh", "repo", "view", f"{GH_OWNER}/{repo_name}", "--json", "name"], check=False)
+    if check.returncode != 0:
+        run_gh([
+            "gh", "repo", "create", f"{GH_OWNER}/{repo_name}",
+            "--public",
+            "--description", description[:300],
+        ], check=True)
+
+    if not (local_dir / ".git").exists():
+        run_gh(["git", "init", "-b", "main"], cwd=local_dir)
+        run_gh(["git", "remote", "add", "origin", f"https://github.com/{GH_OWNER}/{repo_name}.git"], cwd=local_dir)
+        # Pull if remote already has commits
+        pull = run_gh(["git", "pull", "origin", "main", "--rebase"], cwd=local_dir, check=False)
+        _ = pull
+    else:
+        run_gh(["git", "remote", "set-url", "origin", f"https://github.com/{GH_OWNER}/{repo_name}.git"], cwd=local_dir, check=False)
+
+    return local_dir
+
+
+def upload_release_asset(repo_name: str, tag: str, file_path: Path, title: str) -> str:
+    """Upload a large (>20 MB) asset tier to GitHub Releases and return its public download URL."""
+    view = run_gh(["gh", "release", "view", tag, "--repo", f"{GH_OWNER}/{repo_name}"], check=False)
+    if view.returncode != 0:
+        run_gh([
+            "gh", "release", "create", tag,
+            "--repo", f"{GH_OWNER}/{repo_name}",
+            "--title", title,
+            "--notes", f"Automated high-resolution 3D asset release archive ({tag}) for OpenWorld Asset Library.",
+        ], check=True)
+    run_gh([
+        "gh", "release", "upload", tag, str(file_path),
+        "--repo", f"{GH_OWNER}/{repo_name}",
+        "--clobber",
+    ], check=True)
+    return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}"
+
+
+def _fmt_bytes(n: int) -> str:
+    if n >= 1024 * 1024:
+        return f"{n / (1024 * 1024):.2f} MB"
+    if n >= 1024:
+        return f"{n / 1024:.1f} KB"
+    return f"{n} B"
+
+
+def _sanitize_asset_record_for_public(asset: dict[str, Any], variants: list[dict[str, Any]], repo_name: str, rel_folder: str, release_urls: dict[str, str]) -> dict[str, Any]:
+    """Build clean public metadata JSON with ZERO local disk or NAS private paths."""
+    pub_variants = {}
+    for v in variants:
+        tier = v["tier"]
+        entry = {
+            "format": v["format"],
+            "file_size": v["file_size"],
+            "vertices": v["vertices"],
+            "triangles": v["triangles"],
+            "draw_calls": v["draw_calls"],
+            "texture_max_res": v["texture_max_res"],
+            "compression": v["compression"],
+            "checksum": v["checksum"],
+        }
+        if tier in release_urls:
+            entry["download_url"] = release_urls[tier]
+        elif tier in ("WEB", "VR", "COLLISION") and v.get("local_path"):
+            fname = Path(v["local_path"]).name
+            if Path(v["local_path"]).exists() and Path(v["local_path"]).stat().st_size <= GIT_MAX_BYTES:
+                entry["repo_file"] = f"{rel_folder}/{fname}"
+                entry["download_url"] = f"https://raw.githubusercontent.com/{GH_OWNER}/{repo_name}/main/{rel_folder}/{fname}"
+        pub_variants[tier] = entry
+
+    tags = asset.get("tags", "[]")
+    if isinstance(tags, str):
+        try:
+            tags = json.loads(tags)
+        except Exception:
+            tags = []
+    bbox = asset.get("bounding_box", "{}")
+    if isinstance(bbox, str):
+        try:
+            bbox = json.loads(bbox)
+        except Exception:
+            bbox = {}
+
+    return {
+        "asset_id": asset["asset_id"],
+        "name": asset["name"],
+        "name_ko": asset.get("name_ko", ""),
+        "description": asset.get("description", ""),
+        "description_ko": asset.get("description_ko", ""),
+        "category": asset["category"],
+        "subcategory": asset.get("subcategory", ""),
+        "asset_tier": asset.get("asset_tier", "A"),
+        "country": asset.get("country", "INTL"),
+        "region": asset.get("region", "Global"),
+        "location": asset.get("location", ""),
+        "provider": asset["provider"],
+        "author": asset.get("author") or asset["provider"],
+        "source_url": asset["source_url"],
+        "original_download_url": asset.get("download_url", ""),
+        "license": asset["license"],
+        "license_bucket": asset["license_bucket"],
+        "license_grade": asset["license_grade"],
+        "license_url": asset.get("license_url", ""),
+        "copyright_notice": asset.get("copyright_notice", ""),
+        "attribution": asset.get("attribution", ""),
+        "rights": {
+            "free_download": asset.get("free_download", "unknown"),
+            "commercial_use": asset.get("commercial_use", "unknown"),
+            "modification": asset.get("modification", "unknown"),
+            "youtube_monetization": asset.get("youtube_monetization", "unknown"),
+            "commercial_game": asset.get("commercial_game", "unknown"),
+            "web_distribution": asset.get("web_distribution", "unknown"),
+            "redistribution": asset.get("redistribution", "unknown"),
+            "derived_redistribution": asset.get("derived_redistribution", "unknown"),
+            "ai_training": asset.get("ai_training", "unknown"),
+            "attribution_required": asset.get("attribution_required", "unknown"),
+            "share_alike_required": asset.get("share_alike_required", "unknown"),
+        },
+        "geometry": {
+            "format": asset.get("format", "GLB"),
+            "vertices": asset.get("vertices", 0),
+            "triangles": asset.get("triangles", 0),
+            "materials": asset.get("materials", 0),
+            "texture_resolution": asset.get("texture_resolution", 0),
+            "has_texture": bool(asset.get("has_texture")),
+            "has_pbr": bool(asset.get("has_pbr")),
+            "has_animation": bool(asset.get("has_animation")),
+            "bounding_box": bbox,
+            "real_world_scale": bool(asset.get("real_world_scale")),
+            "quality_score": asset.get("quality_score", 0),
+            "game_ready_score": asset.get("game_ready_score", 0),
+        },
+        "optimization_notes": asset.get("optimization_notes", ""),
+        "original_checksum_sha256": asset.get("checksum", ""),
+        "downloaded_at": asset.get("downloaded_at", ""),
+        "verified_at": asset.get("verified_at", ""),
+        "tags": tags,
+        "preview_image": f"{rel_folder}/preview.png",
+        "turntable_image": f"{rel_folder}/turntable.png",
+        "variants": pub_variants,
+    }
+
+
+def publish_bucket(bucket: str) -> dict[str, Any]:
+    """Publish all verified, downloaded, redistributable assets of a single license bucket to its dedicated public GitHub repo."""
+    if bucket not in REPO_META:
+        raise ValueError(f"Bucket {bucket} is NOT eligible for public GitHub upload!")
+
+    meta = REPO_META[bucket]
+    repo_name = meta["name"]
+    repo_dir = ensure_github_repo(repo_name, meta["description"])
+
+    with get_conn() as conn:
+        rows = conn.execute(
+            """
+            SELECT * FROM assets
+            WHERE license_bucket = ?
+              AND download_status = 'verified'
+              AND redistribution = 'allowed'
+              AND derived_redistribution = 'allowed'
+            ORDER BY asset_tier ASC, quality_score DESC, asset_id ASC
+            """,
+            (bucket,),
+        ).fetchall()
+        assets = [dict(r) for r in rows]
+
+        if not assets:
+            return {"bucket": bucket, "repo": repo_name, "published": 0, "status": "empty"}
+
+        catalog_items: list[dict[str, Any]] = []
+        credits_lines: list[str] = [
+            f"# CREDITS — {meta['title']}",
+            f"# Generated: {now_iso()}",
+            f"# License Policy: {meta['license_summary']}",
+            "# Include the entries below when using these assets in games, videos, or WebXR worlds.",
+            "=" * 88,
+            "",
+        ]
+        readme_rows: list[str] = []
+        published_count = 0
+
+        pending_releases: list[tuple[str, str, Path, str, str]] = []  # (aid, tier, src_p, rel_folder, release_tag)
+        asset_records_mem: list[tuple[dict[str, Any], list[dict[str, Any]], str, dict[str, str]]] = []
+
+        for asset in assets:
+            aid = asset["asset_id"]
+            cat = re.sub(r"[^a-z0-9_-]", "_", (asset.get("category") or "misc").lower())
+            rel_folder = f"assets/{cat}/{aid}"
+            asset_dir = repo_dir / rel_folder
+            asset_dir.mkdir(parents=True, exist_ok=True)
+
+            vrows = conn.execute("SELECT * FROM asset_variants WHERE asset_id = ?", (aid,)).fetchall()
+            variants = [dict(v) for v in vrows]
+
+            # Copy previews
+            for pfield, dst_name in (("thumbnail_path", "preview.png"), ("turntable_path", "turntable.png")):
+                pstr = asset.get(pfield) or ""
+                if pstr and Path(pstr).exists():
+                    shutil.copy2(pstr, asset_dir / dst_name)
+
+            # Copy lightweight optimized GLBs into Git (<= 20 MB); defer >20 MB Releases until main branch is pushed
+            release_urls: dict[str, str] = {}
+            release_tag = f"assets-{bucket}-v1"
+            for v in variants:
+                tier = v["tier"]
+                if tier not in ("WEB", "VR", "COLLISION", "DESKTOP"):
+                    continue
+                src_p = Path(v["local_path"]) if v.get("local_path") else (Path(v["nas_path"]) if v.get("nas_path") else None)
+                if not src_p or not src_p.exists():
+                    continue
+                sz = src_p.stat().st_size
+                if tier in ("WEB", "VR", "COLLISION") and sz <= GIT_MAX_BYTES:
+                    shutil.copy2(src_p, asset_dir / src_p.name)
+                elif tier in ("WEB", "VR") and sz > GIT_MAX_BYTES:
+                    pending_releases.append((aid, tier, src_p, rel_folder, release_tag))
+                    release_urls[tier] = f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{release_tag}/{src_p.name}"
+
+            # Write LICENSE.md & metadata.json
+            (asset_dir / "LICENSE.md").write_text(generate_asset_license_md(asset), encoding="utf-8")
+            pub_rec = _sanitize_asset_record_for_public(asset, variants, repo_name, rel_folder, release_urls)
+            (asset_dir / "metadata.json").write_text(json.dumps(pub_rec, ensure_ascii=False, indent=2), encoding="utf-8")
+            catalog_items.append(pub_rec)
+            asset_records_mem.append((asset, variants, rel_folder, release_urls))
+
+            # Credits entry
+            credits_lines.append(f"[{aid}] {asset['name']} ({asset.get('name_ko', '')})")
+            credits_lines.append(f"  Provider : {asset['provider']} | Author: {asset.get('author') or asset['provider']}")
+            credits_lines.append(f"  License  : {asset['license']} ({asset.get('license_url', '')})")
+            credits_lines.append(f"  Source   : {asset['source_url']}")
+            credits_lines.append(f"  Credit   : {asset.get('attribution', '')}")
+            credits_lines.append("")
+
+            # README gallery row
+            web_v = pub_rec["variants"].get("WEB") or pub_rec["variants"].get("VR") or {}
+            vr_v = pub_rec["variants"].get("VR") or {}
+            dl_links = []
+            if web_v.get("download_url"):
+                dl_links.append(f"[WEB GLB ({_fmt_bytes(web_v.get('file_size', 0))})]({web_v['download_url']})")
+            if vr_v.get("download_url"):
+                dl_links.append(f"[VR GLB ({_fmt_bytes(vr_v.get('file_size', 0))})]({vr_v['download_url']})")
+            if release_urls.get("DESKTOP"):
+                dl_links.append(f"[DESKTOP Release]({release_urls['DESKTOP']})")
+            dl_str = " · ".join(dl_links) if dl_links else f"[Source]({asset['source_url']})"
+
+            thumb_md = f'<img src="{rel_folder}/preview.png" width="160" alt="{asset["name"]}" />' if (asset_dir / "preview.png").exists() else "—"
+            name_cell = f"**{asset['name']}**<br>{asset.get('name_ko', '')}<br>`{aid}`"
+            spec_cell = f"{asset.get('triangles', 0):,} tris<br>{asset.get('texture_resolution', 0)}px · {asset.get('country', 'INTL')}"
+            prov_cell = f"[{asset['provider']}]({asset['source_url']})<br>[LICENSE.md]({rel_folder}/LICENSE.md)"
+            readme_rows.append(f"| {thumb_md} | {name_cell} | `{asset['category']}` | {spec_cell} | {dl_str} | {prov_cell} |")
+
+            # Update DB github columns
+            gh_folder_url = f"https://github.com/{GH_OWNER}/{repo_name}/tree/main/{rel_folder}"
+            rel_main = release_urls.get("DESKTOP") or release_urls.get("WEB") or ""
+            conn.execute(
+                """
+                UPDATE assets
+                SET github_repo = ?, github_path = ?, github_url = ?, github_release_url = ?,
+                    github_status = 'published', github_published_at = ?
+                WHERE asset_id = ?
+                """,
+                (f"{GH_OWNER}/{repo_name}", rel_folder, gh_folder_url, rel_main, now_iso(), aid),
+            )
+            published_count += 1
+
+    # Write repo root files (README.md, catalog.json, CREDITS.txt, LICENSE_POLICY.md, .gitignore)
+    catalog_doc = {
+        "repository": f"{GH_OWNER}/{repo_name}",
+        "license_bucket": bucket,
+        "license_summary": meta["license_summary"],
+        "license_url": meta["license_url"],
+        "generated_at": now_iso(),
+        "total_assets": len(catalog_items),
+        "assets": catalog_items,
+    }
+    (repo_dir / "catalog.json").write_text(json.dumps(catalog_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    (repo_dir / "CREDITS.txt").write_text("\n".join(credits_lines), encoding="utf-8")
+    (repo_dir / "LICENSE_POLICY.md").write_text(
+        f"# License Separation Notice\n\n{meta['repo_notice']}\n\n- Primary Asset License: {meta['license_summary']}\n- Reference URL: {meta['license_url']}\n- Full Attribution Rollup: [CREDITS.txt](CREDITS.txt)\n",
+        encoding="utf-8",
+    )
+
+    readme_md = f"""# {meta['title']}
+
+> Part of the **[OpenWorld Asset Library](https://github.com/{GH_OWNER}/{REPOS_MAP['hub']})** — curated, verified, real-world open 3D assets optimized for Three.js, WebXR (Quest 2), Blender, and Game Engines.
+
+## License Scope & Compliance
+
+- **Bucket**: `{bucket}`
+- **License**: {meta['license_summary']}
+- **Reference**: {meta['license_url']}
+- **Important**: {meta['repo_notice']}
+- **Ready-to-Use Credits**: See [CREDITS.txt](CREDITS.txt) and machine-readable [catalog.json](catalog.json).
+- **Published Assets**: **{len(catalog_items)}** verified 3D assets with studio previews, 4-angle turntables, Web/VR GLB tiers, and collision meshes.
+
+## Asset Gallery
+
+| Preview | Asset | Category | Specs | Downloads | Source & License |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+{chr(10).join(readme_rows)}
+
+---
+*Auto-generated by OpenWorld Asset Library Pipeline on {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}.*
+"""
+    (repo_dir / "README.md").write_text(readme_md, encoding="utf-8")
+    (repo_dir / ".gitignore").write_text(".DS_Store\nThumbs.db\n*.tmp\n", encoding="utf-8")
+
+    # Mandatory pre-push privacy/path scrub check
+    violations = scrub_sensitive_check(repo_dir)
+    if violations:
+        raise RuntimeError(f"Sensitive content blocked push to {repo_name}: {violations[:5]}")
+
+    # Stage, commit, push main branch first so Releases can attach to a valid commit/tag
+    run_gh(["git", "add", "-A"], cwd=repo_dir)
+    status = run_gh(["git", "status", "--porcelain"], cwd=repo_dir)
+    if status.stdout.strip():
+        run_gh(
+            ["git", "commit", "-m", f"Publish {published_count} verified {bucket} 3D assets with previews and catalog"],
+            cwd=repo_dir,
+        )
+        run_gh(["git", "push", "-u", "origin", "main"], cwd=repo_dir)
+
+    # Now upload any >20MB large binaries to GitHub Releases
+    releases_uploaded = 0
+    for aid, tier, src_p, rel_folder, release_tag in pending_releases:
+        try:
+            upload_release_asset(repo_name, release_tag, src_p, f"{meta['title']} Large Asset Archive")
+            releases_uploaded += 1
+            print(f"[GitHub Release] Uploaded {src_p.name} ({_fmt_bytes(src_p.stat().st_size)}) -> {repo_name}@{release_tag}", flush=True)
+        except Exception as exc:
+            print(f"[GitHub Release] WARN {src_p.name}: {exc}", flush=True)
+
+    return {
+        "bucket": bucket,
+        "repo": f"{GH_OWNER}/{repo_name}",
+        "url": f"https://github.com/{GH_OWNER}/{repo_name}",
+        "published": published_count,
+        "releases_uploaded": releases_uploaded,
+        "status": "pushed",
+    }
+
+
+def publish_all_license_repos() -> list[dict[str, Any]]:
+    results = []
+    for bucket in ("cc0", "public_domain", "cc_by", "kogl1", "cc_by_sa"):
+        try:
+            res = publish_bucket(bucket)
+            results.append(res)
+        except Exception as exc:
+            results.append({"bucket": bucket, "status": "error", "error": str(exc)})
+    return results
+
+
+if __name__ == "__main__":
+    out = publish_all_license_repos()
+    print(json.dumps(out, ensure_ascii=False, indent=2))

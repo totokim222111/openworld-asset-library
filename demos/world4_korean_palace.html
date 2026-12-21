@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo 4 — 대한민국 전통 건축 공간 | OpenWorld Asset Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script type="importmap">
+  { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { DemoWorldEngine, createProceduralSky, createGroundTexture } from '/demos/world_engine.js';
+
+const engine = new DemoWorldEngine({
+  code: 'WORLD-04 / GYEONGBOKGUNG KOGL-1',
+  title: '4. 대한민국 전통 건축 공간 (경복궁)',
+  subtitle: '국가유산청 공공누리 제1유형 실측 데이터(광화문 · 월대 · 경회루 · 취향교 · 열상진원샘)로 구성한 조선 궁궐 공간',
+  fogColor: 0xd9c7ad,
+  fogDensity: 0.0045,
+  exposure: 1.14,
+  envIntensity: 0.85,
+  startPos: [14, 10.5, 44],
+  startTarget: [0, 5.5, -2],
+});
+
+const { scene } = engine;
+scene.add(createProceduralSky(0x285687, 0xd8a87e, 0xf2d7b3));
+
+const courtyard = new THREE.Mesh(
+  new THREE.PlaneGeometry(300, 300),
+  new THREE.MeshStandardMaterial({
+    map: createGroundTexture('#b5aa98', '#8f8474', 0.09),
+    roughness: 0.88,
+    metalness: 0.03,
+  })
+);
+courtyard.rotation.x = -Math.PI / 2;
+courtyard.receiveShadow = true;
+scene.add(courtyard);
+
+const pond = new THREE.Mesh(
+  new THREE.PlaneGeometry(76, 48),
+  new THREE.MeshStandardMaterial({
+    color: 0x244248,
+    roughness: 0.14,
+    metalness: 0.55,
+  })
+);
+pond.rotation.x = -Math.PI / 2;
+pond.position.set(0, 0.04, -34);
+pond.receiveShadow = true;
+scene.add(pond);
+
+scene.add(new THREE.HemisphereLight(0xffe9cc, 0x625a4c, 1.05));
+const sun = new THREE.DirectionalLight(0xffd7a3, 2.6);
+sun.position.set(36, 32, 28);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -65; sun.shadow.camera.right = 65;
+sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -65;
+scene.add(sun);
+
+// Start render loop immediately so sky, courtyard, and models stream in live
+engine.start();
+
+const catalog = await engine.fetchVerifiedCatalog();
+const woldaeComplex = engine.pickAsset(catalog, ['khs_gyeongbokgung_gwanghwamun_woldae'], ['woldae']);
+const gyeonghoeru = engine.pickAsset(catalog, ['khs_gyeongbokgung_gyeonghoeru'], ['gyeonghoeru']);
+const bridge = engine.pickAsset(catalog, ['khs_gyeongbokgung_chwihyang_bridge'], ['chwihyang']);
+const spring = engine.pickAsset(catalog, ['khs_gyeongbokgung_yeolsangjinwon'], ['yeolsangjinwon']);
+const tree = engine.pickAsset(catalog, ['ph_model_searsia_lucida'], ['searsia']);
+const boulder = engine.pickAsset(catalog, ['ph_model_namaqualand_boulder_03'], ['boulder']);
+
+// Use the unified Gwanghwamun + Woldae Royal Terrace Complex (no duplicate gate) + Gyeonghoeru + Bridge + Spring!
+await Promise.all([
+  engine.placeAssetLOD(woldaeComplex, { x: 0, z: 10, rotY: 0, targetHeight: 17.5, collide: false, singleTier: 'VR' }),
+  engine.placeAssetLOD(gyeonghoeru, { x: 0, z: -36, rotY: 0, targetHeight: 17.0, singleTier: 'VR' }),
+  engine.placeAssetLOD(bridge, { x: 26, z: -14, rotY: Math.PI / 6, targetHeight: 4.5, lodDist: 40 }),
+  engine.placeAssetLOD(spring, { x: -24, z: 14, rotY: 0.4, targetHeight: 2.2, lodDist: 35 }),
+  engine.placeAssetLOD(tree, { x: -30, z: 18, rotY: 0.3, targetHeight: 8.5 }),
+  engine.placeAssetLOD(tree, { x: -34, z: -6, rotY: 1.2, targetHeight: 9.2 }),
+  engine.placeAssetLOD(tree, { x: 30, z: 18, rotY: 2.1, targetHeight: 8.8 }),
+  engine.placeAssetLOD(tree, { x: 34, z: -6, rotY: 3.0, targetHeight: 9.2 }),
+  engine.placeAssetLOD(boulder, { x: -24, z: 20, rotY: 0.5, targetHeight: 2.0 }),
+  engine.placeAssetLOD(boulder, { x: 24, z: 20, rotY: 1.5, targetHeight: 2.2 }),
+]);
+
+await engine.renderCreditsPanel();
+window.__worldReady = true;
+</script>
+</body>
+</html>

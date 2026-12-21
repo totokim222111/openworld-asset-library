@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo 1 — 일본 도심 야간 거리 | OpenWorld Asset Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script type="importmap">
+  { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { DemoWorldEngine, createProceduralSky, createGroundTexture } from '/demos/world_engine.js';
+
+const engine = new DemoWorldEngine({
+  code: 'WORLD-01 / TOKYO NIGHT',
+  title: '1. 일본 도심 야간 거리',
+  subtitle: '실제 수집한 도쿄 복합 상가 · 가로등 · 차량 · 커피 카트 · 3DBAG 야간 스카이라인 + 네온 조명·빗줄기·LOD·충돌',
+  fogColor: 0x0a0f1e,
+  fogDensity: 0.013,
+  exposure: 1.28,
+  envIntensity: 0.65,
+  startPos: [1.5, 5.2, 20],
+  startTarget: [0, 4.4, -4],
+});
+
+const { scene } = engine;
+scene.add(createProceduralSky(0x050814, 0x162240, 0x2a1d3d));
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(240, 240),
+  new THREE.MeshStandardMaterial({
+    map: createGroundTexture('#151822', '#262b3c', 0.07),
+    roughness: 0.24,
+    metalness: 0.28,
+  })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Road center markings & raised sidewalks
+const laneMat = new THREE.MeshStandardMaterial({ color: 0xe6c35c, emissive: 0x3a2800, roughness: 0.6 });
+for (let z = -20; z <= 34; z += 5) {
+  const dash = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 2.2), laneMat);
+  dash.position.set(0, 0.01, z);
+  scene.add(dash);
+}
+const curbMat = new THREE.MeshStandardMaterial({ color: 0x262b36, roughness: 0.78 });
+for (const sx of [-9.5, 9.5]) {
+  const walk = new THREE.Mesh(new THREE.BoxGeometry(5, 0.16, 70), curbMat);
+  walk.position.set(sx, 0.08, 4);
+  walk.receiveShadow = true;
+  scene.add(walk);
+}
+
+scene.add(new THREE.HemisphereLight(0x5a7bc8, 0x1b152b, 0.78));
+const moon = new THREE.DirectionalLight(0x9ac2ff, 1.55);
+moon.position.set(-16, 26, 18);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.camera.left = -35; moon.shadow.camera.right = 35;
+moon.shadow.camera.top = 35; moon.shadow.camera.bottom = -35;
+scene.add(moon);
+
+// Warm spotlight highlighting the Littlest Tokyo corner storefront
+const heroWarm = new THREE.PointLight(0xffb870, 55, 32, 1.4);
+heroWarm.position.set(0, 7.5, -1);
+scene.add(heroWarm);
+
+const neonColors = [0xff5e57, 0x00d2d3, 0xffa801, 0xff6b81];
+for (let i = 0; i < 6; i++) {
+  const side = i % 2 === 0 ? -1 : 1;
+  const z = -2 + Math.floor(i / 2) * 10;
+  const pt = new THREE.PointLight(neonColors[i % neonColors.length], 22, 22, 1.7);
+  pt.position.set(side * 7.6, 4.8, z);
+  scene.add(pt);
+  const sign = new THREE.Mesh(
+    new THREE.BoxGeometry(0.22, 2.0, 0.8),
+    new THREE.MeshStandardMaterial({ color: neonColors[i % neonColors.length], emissive: neonColors[i % neonColors.length], emissiveIntensity: 2.2 })
+  );
+  sign.position.set(side * 9.0, 4.8, z);
+  scene.add(sign);
+}
+
+const rainCount = 700;
+const rainPos = new Float32Array(rainCount * 3);
+for (let i = 0; i < rainCount; i++) {
+  rainPos[i * 3] = (Math.random() - 0.5) * 60;
+  rainPos[i * 3 + 1] = Math.random() * 24;
+  rainPos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+}
+const rainGeo = new THREE.BufferGeometry();
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rain = new THREE.Points(rainGeo, new THREE.PointsMaterial({ color: 0x99bbff, size: 0.14, transparent: true, opacity: 0.45 }));
+scene.add(rain);
+
+engine.start((dt) => {
+  const arr = rainGeo.attributes.position.array;
+  for (let i = 0; i < rainCount; i++) {
+    arr[i * 3 + 1] -= 18 * dt;
+    if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 24;
+  }
+  rainGeo.attributes.position.needsUpdate = true;
+});
+
+const catalog = await engine.fetchVerifiedCatalog();
+const tokyoHero = engine.pickAsset(catalog, ['threejs_littlest_tokyo'], ['tokyo']);
+const cityBg = engine.pickAsset(catalog, ['nl_3dbag_rotterdam_center'], ['3dbag']);
+const lamp1 = engine.pickAsset(catalog, ['ph_model_street_lamp_01', 'ph_model_street_lamp_02'], ['street_lamp']);
+const lamp2 = engine.pickAsset(catalog, ['ph_model_street_lamp_02', 'ph_model_street_lamp_01'], ['street_lamp']);
+const car1 = engine.pickAsset(catalog, ['khronos_carconcept'], ['car']);
+const car2 = engine.pickAsset(catalog, ['khronos_toycar'], ['car']);
+const cart = engine.pickAsset(catalog, ['ph_model_CoffeeCart_01'], ['coffee']);
+const hydrant = engine.pickAsset(catalog, ['ph_model_fire_hydrant'], ['hydrant']);
+const seating = engine.pickAsset(catalog, ['ph_model_modular_street_seating'], ['seating']);
+const trash = engine.pickAsset(catalog, ['ph_model_metal_trash_can'], ['trash']);
+const lantern = engine.pickAsset(catalog, ['khronos_lantern', 'ph_model_Lantern_01'], ['lantern']);
+
+await Promise.all([
+  engine.placeAssetLOD(tokyoHero, { x: 0, z: -8, rotY: 0, targetHeight: 14.5 }),
+  engine.placeAssetLOD(cityBg, { x: 0, z: -64, rotY: 0, targetHeight: 22.0, collide: false, tintColor: 0x1d263b }),
+  engine.placeAssetLOD(lamp1, { x: -7.4, z: 4, rotY: Math.PI / 2, targetHeight: 5.5, collide: false }),
+  engine.placeAssetLOD(lamp2, { x: 7.4, z: 4, rotY: -Math.PI / 2, targetHeight: 5.5, collide: false }),
+  engine.placeAssetLOD(lamp1, { x: -7.4, z: 14, rotY: Math.PI / 2, targetHeight: 5.5, collide: false }),
+  engine.placeAssetLOD(lamp2, { x: 7.4, z: 14, rotY: -Math.PI / 2, targetHeight: 5.5, collide: false }),
+  engine.placeAssetLOD(car1, { x: -2.4, z: 7.5, rotY: Math.PI, targetHeight: 1.5 }),
+  engine.placeAssetLOD(car2, { x: 2.7, z: 12.5, rotY: 0.15, targetHeight: 1.35 }),
+  engine.placeAssetLOD(cart, { x: 7.8, z: 8.5, rotY: -Math.PI / 2, targetHeight: 2.2 }),
+  engine.placeAssetLOD(hydrant, { x: -7.2, z: 9.5, rotY: 0, targetHeight: 0.9, collide: false }),
+  engine.placeAssetLOD(seating, { x: -8.6, z: 11.5, rotY: Math.PI / 2, targetHeight: 0.95 }),
+  engine.placeAssetLOD(trash, { x: 7.4, z: 11.5, rotY: 0, targetHeight: 1.0, collide: false }),
+  engine.placeAssetLOD(lantern, { x: -5.8, z: 1.5, rotY: 0, targetHeight: 3.0, collide: false }),
+  engine.placeAssetLOD(lantern, { x: 5.8, z: 1.5, rotY: 0, targetHeight: 3.0, collide: false }),
+]);
+
+await engine.renderCreditsPanel();
+window.__worldReady = true;
+</script>
+</body>
+</html>

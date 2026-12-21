@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo 3 — 폐산업시설 백룸 | OpenWorld Asset Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script type="importmap">
+  { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { DemoWorldEngine, createGroundTexture } from '/demos/world_engine.js';
+
+const engine = new DemoWorldEngine({
+  code: 'WORLD-03 / INDUSTRIAL BACKROOMS',
+  title: '3. 폐산업시설 백룸',
+  subtitle: '실제 수집한 이온 추진 장치 · 철망 펜스 · 상업 냉장고 · 드럼통 · 산업용 조명 · 사무 책상과 깜빡이는 형광등',
+  fogColor: 0x161914,
+  fogDensity: 0.03,
+  exposure: 1.12,
+  envIntensity: 0.4,
+  startPos: [0, 2.7, 16.5],
+  startTarget: [0, 2.3, -5],
+});
+
+const { scene } = engine;
+scene.background = new THREE.Color(0x111410);
+
+const floorMat = new THREE.MeshStandardMaterial({ map: createGroundTexture('#2e312b', '#20221e', 0.12), roughness: 0.68, metalness: 0.16 });
+const wallMat = new THREE.MeshStandardMaterial({ map: createGroundTexture('#47493d', '#33352c', 0.14), roughness: 0.9 });
+const ceilMat = new THREE.MeshStandardMaterial({ map: createGroundTexture('#2b2d26', '#1e201b', 0.1), roughness: 0.95 });
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 60), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(44, 60), ceilMat);
+ceiling.rotation.x = Math.PI / 2;
+ceiling.position.y = 9.5;
+scene.add(ceiling);
+
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(44, 10, 0.8), wallMat);
+backWall.position.set(0, 5, -24);
+backWall.receiveShadow = true;
+scene.add(backWall);
+
+for (const sx of [-16, 16]) {
+  const w = new THREE.Mesh(new THREE.BoxGeometry(0.8, 10, 60), wallMat);
+  w.position.set(sx, 5, 0);
+  w.receiveShadow = true;
+  scene.add(w);
+}
+
+// Concrete mounting plinth under central turbine core
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.7, 5.2), new THREE.MeshStandardMaterial({ color: 0x262824, roughness: 0.88 }));
+plinth.position.set(0, 0.35, -10);
+plinth.receiveShadow = true;
+scene.add(plinth);
+
+const pillarGeo = new THREE.BoxGeometry(1.1, 9.5, 1.1);
+for (let z = -16; z <= 14; z += 10) {
+  for (const sx of [-8.2, 8.2]) {
+    const p = new THREE.Mesh(pillarGeo, wallMat);
+    p.position.set(sx, 4.75, z);
+    p.castShadow = true;
+    p.receiveShadow = true;
+    scene.add(p);
+    engine.colliders.push(new THREE.Box3().setFromObject(p));
+  }
+}
+
+scene.add(new THREE.HemisphereLight(0x6d7760, 0x1a1c17, 0.55));
+const tubes = [];
+const tubeMatOn = new THREE.MeshStandardMaterial({ color: 0xeaffd0, emissive: 0xd9f5b0, emissiveIntensity: 3.0 });
+for (let z = -16; z <= 12; z += 9) {
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.14, 0.35), tubeMatOn.clone());
+  bar.position.set(0, 9.25, z);
+  scene.add(bar);
+  const pl = new THREE.PointLight(0xdff2b8, 26, 24, 1.55);
+  pl.position.set(0, 8.5, z);
+  pl.castShadow = z === -7;
+  scene.add(pl);
+  tubes.push({ bar, pl, z });
+}
+const emer = new THREE.PointLight(0xff3824, 22, 20, 1.5);
+emer.position.set(-11, 4.5, -20);
+scene.add(emer);
+
+let t = 0;
+engine.start((dt) => {
+  t += dt;
+  const flick = (Math.sin(t * 17) * Math.sin(t * 31) > 0.65) ? 0.28 : 1.0;
+  if (tubes[1]) {
+    tubes[1].pl.intensity = 26 * flick;
+    tubes[1].bar.material.emissiveIntensity = 3.0 * flick;
+  }
+});
+
+const catalog = await engine.fetchVerifiedCatalog();
+const ionCore = engine.pickAsset(catalog, ['threejs_primary_ion_drive'], ['ion']);
+const fence = engine.pickAsset(catalog, ['ph_model_modular_chainlink_fence'], ['fence']);
+const fridge = engine.pickAsset(catalog, ['khronos_commercialrefrigerator'], ['refrigerator']);
+const barrel = engine.pickAsset(catalog, ['babylon_solar_system_orbits'], ['barrel']);
+const sconce = engine.pickAsset(catalog, ['ph_model_industrial_caged_sconce', 'khronos_anisotropybarnlamp'], ['sconce', 'lamp']);
+const desk = engine.pickAsset(catalog, ['ph_model_metal_office_desk'], ['office_desk', 'desk']);
+const wetSign = engine.pickAsset(catalog, ['ph_model_WetFloorSign_01'], ['wetfloor']);
+const robot = engine.pickAsset(catalog, ['threejs_robot_expressive'], ['robot']);
+const mining = engine.pickAsset(catalog, ['oga_ccbysa_mining_unit'], ['mining']);
+const trashBag = engine.pickAsset(catalog, ['ph_model_trashbag'], ['trashbag']);
+
+await Promise.all([
+  engine.placeAssetLOD(ionCore, { x: 0, y: 0.7, z: -10, rotY: 0, targetHeight: 5.5 }),
+  engine.placeAssetLOD(fence, { x: -11.5, z: -8, rotY: Math.PI / 2, targetHeight: 3.0 }),
+  engine.placeAssetLOD(fence, { x: 11.5, z: -8, rotY: -Math.PI / 2, targetHeight: 3.0 }),
+  engine.placeAssetLOD(fridge, { x: 11.5, z: 2, rotY: -Math.PI / 2, targetHeight: 2.5 }),
+  engine.placeAssetLOD(desk, { x: -11.2, z: 4, rotY: Math.PI / 2, targetHeight: 1.0 }),
+  engine.placeAssetLOD(mining, { x: 5.5, z: -14, rotY: -0.5, targetHeight: 2.8 }),
+  engine.placeAssetLOD(barrel, { x: -4.2, z: 1.5, rotY: 0.4, targetHeight: 1.15 }),
+  engine.placeAssetLOD(barrel, { x: -5.4, z: 2.6, rotY: 1.2, targetHeight: 1.15 }),
+  engine.placeAssetLOD(barrel, { x: 4.8, z: -2.0, rotY: 0.8, targetHeight: 1.15 }),
+  engine.placeAssetLOD(wetSign, { x: 1.6, z: 6.5, rotY: -0.4, targetHeight: 0.85, collide: false }),
+  engine.placeAssetLOD(robot, { x: -3.2, z: 6.8, rotY: 0.5, targetHeight: 2.1 }),
+  engine.placeAssetLOD(trashBag, { x: 5.2, z: 5.2, rotY: 0.2, targetHeight: 0.8, collide: false }),
+  engine.placeAssetLOD(sconce, { x: -7.5, z: 4, y: 4.5, rotY: Math.PI / 2, targetHeight: 0.65, collide: false }),
+]);
+
+await engine.renderCreditsPanel();
+window.__worldReady = true;
+</script>
+</body>
+</html>

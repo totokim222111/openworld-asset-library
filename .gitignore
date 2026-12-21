@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+database/*.db*
+raw/
+master/
+optimized/
+previews/
+logs/
+config.json

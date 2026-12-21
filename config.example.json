@@ -1,0 +1,122 @@
+{
+  "project_name": "OpenWorldAssetLibrary",
+  "local_root": "./OpenWorldAssetLibrary",
+  "nas_root": "${OWAL_NAS_ROOT}",
+  "existing_korea_heritage_readonly": "${KOREA_HERITAGE_DIR}",
+  "db_path": "./database/openworld_assets.db",
+  "max_local_staging_gb": 15,
+  "max_nas_gb": 600,
+  "github": {
+    "owner": "totokim222111",
+    "dpapi_wrapper": "${GITHUB_AUTH_WRAPPER}",
+    "git_inline_max_mb": 20,
+    "release_max_mb": 1800,
+    "batch_commit_size": 10,
+    "repos": {
+      "hub": "openworld-asset-library",
+      "cc0": "openworld-assets-cc0",
+      "public_domain": "openworld-assets-public-domain",
+      "cc_by": "openworld-assets-cc-by",
+      "kogl1": "openworld-assets-kogl1",
+      "cc_by_sa": "openworld-assets-cc-by-sa"
+    }
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "optimization_policies": {
+    "prop": {
+      "desktop_max_tris": 40000,
+      "web_max_tris": 15000,
+      "vr_max_tris": 5000,
+      "collision_max_tris": 400,
+      "desktop_tex": 2048,
+      "web_tex": 1024,
+      "vr_tex": 512
+    },
+    "furniture": {
+      "desktop_max_tris": 60000,
+      "web_max_tris": 20000,
+      "vr_max_tris": 6000,
+      "collision_max_tris": 500,
+      "desktop_tex": 4096,
+      "web_tex": 1024,
+      "vr_tex": 512
+    },
+    "vehicle": {
+      "desktop_max_tris": 120000,
+      "web_max_tris": 45000,
+      "vr_max_tris": 18000,
+      "collision_max_tris": 800,
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "architecture": {
+      "desktop_max_tris": 250000,
+      "web_max_tris": 80000,
+      "vr_max_tris": 30000,
+      "collision_max_tris": 1500,
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "heritage": {
+      "desktop_max_tris": 300000,
+      "web_max_tris": 90000,
+      "vr_max_tris": 35000,
+      "collision_max_tris": 1500,
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "nature": {
+      "desktop_max_tris": 100000,
+      "web_max_tris": 35000,
+      "vr_max_tris": 12000,
+      "collision_max_tris": 600,
+      "desktop_tex": 2048,
+      "web_tex": 1024,
+      "vr_tex": 512
+    },
+    "industrial": {
+      "desktop_max_tris": 150000,
+      "web_max_tris": 50000,
+      "vr_max_tris": 20000,
+      "collision_max_tris": 1000,
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "environment": {
+      "desktop_max_tris": 400000,
+      "web_max_tris": 120000,
+      "vr_max_tris": 45000,
+      "collision_max_tris": 2500,
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "city_tile": {
+      "tile_streaming": true,
+      "desktop_max_tris": 300000,
+      "web_max_tris": 100000,
+      "vr_max_tris": 40000,
+      "collision_max_tris": 2000,
+      "desktop_tex": 2048,
+      "web_tex": 1024,
+      "vr_tex": 512
+    },
+    "pbr_material": {
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    },
+    "hdri": {
+      "desktop_tex": 4096,
+      "web_tex": 2048,
+      "vr_tex": 1024
+    }
+  }
+}
