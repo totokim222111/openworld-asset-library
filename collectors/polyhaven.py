@@ -193,7 +193,7 @@ def download_polyhaven_models(limit: int = 28) -> list[dict[str, Any]]:
         if len(chosen) >= limit:
             break
         cat, _ = map_ph_category(info.get("categories", []), info.get("name", slug))
-        if cat_counts.get(cat, 0) >= 8:
+        if cat_counts.get(cat, 0) >= 28:
             continue
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
         chosen.append((slug, info))

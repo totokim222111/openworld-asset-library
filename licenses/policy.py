@@ -195,6 +195,28 @@ LICENSE_PROFILES: dict[str, LicenseProfile] = {
         },
         notes="ShareAlike obligation: derivatives MUST be distributed under CC BY-SA 4.0. Isolated in dedicated GitHub repo.",
     ),
+    "CC BY-SA 3.0": LicenseProfile(
+        canonical_name="CC BY-SA 3.0",
+        license_bucket="cc_by_sa",
+        license_grade="YELLOW",
+        default_url="https://creativecommons.org/licenses/by-sa/3.0/",
+        github_eligible=True,
+        github_repo_key="cc_by_sa",
+        flags={
+            "free_download": "allowed",
+            "commercial_use": "allowed",
+            "modification": "allowed",
+            "youtube_monetization": "allowed",
+            "commercial_game": "allowed",
+            "web_distribution": "allowed",
+            "redistribution": "allowed",
+            "derived_redistribution": "allowed",
+            "ai_training": "unknown",
+            "attribution_required": "allowed",
+            "share_alike_required": "allowed",
+        },
+        notes="ShareAlike obligation: derivatives MUST be distributed under CC BY-SA 3.0 (or compatible). Isolated in dedicated GitHub repo.",
+    ),
     "Royalty Free (No Redistribution)": LicenseProfile(
         canonical_name="Royalty Free / Store Standard (No Standalone Redistribution)",
         license_bucket="yellow_restricted",
@@ -307,6 +329,8 @@ def classify_license(raw_license: str) -> LicenseProfile:
         return LICENSE_PROFILES["CC BY-NC"]
     if "nd" in s or "no-deriv" in s or "noderiv" in s:
         return LICENSE_PROFILES["Research / No-Derivs / Restricted"]
+    if ("by-sa" in s or "sharealike" in s or "share-alike" in s) and "3.0" in s:
+        return LICENSE_PROFILES["CC BY-SA 3.0"]
     if "by-sa" in s or "sharealike" in s or "share-alike" in s:
         return LICENSE_PROFILES["CC BY-SA 4.0"]
     if "cc by 3" in s or "cc-by-3" in s:

@@ -90,16 +90,16 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
                     download_candidates.append((score, rec, dl_url))
 
     download_candidates.sort(key=lambda x: x[0], reverse=True)
-    # Pick diverse materials (concrete, rust, asphalt, stone, wood, brick, tiles, metal, moss, plaster)
+    # Pick diverse materials (up to 2 per prefix so 20+ diverse PBR sets download cleanly)
     picked: list[tuple[dict[str, Any], str]] = []
-    seen_prefix: set[str] = set()
+    pref_counts: dict[str, int] = {}
     for _, rec, dl_url in download_candidates:
         if len(picked) >= download_limit:
             break
         pref = rec["asset_id"].split("_")[1][:5]
-        if pref in seen_prefix:
+        if pref_counts.get(pref, 0) >= 2:
             continue
-        seen_prefix.add(pref)
+        pref_counts[pref] = pref_counts.get(pref, 0) + 1
         picked.append((rec, dl_url))
 
     downloaded = 0

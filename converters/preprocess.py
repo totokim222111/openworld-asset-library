@@ -40,7 +40,13 @@ def safe_extract_zip(zip_path: Path, dest_dir: Path) -> dict[str, Any]:
         for info in zf.infolist():
             if info.is_dir():
                 continue
-            name = info.filename.replace("\\", "/")
+            raw_fname = info.filename
+            if not (info.flag_bits & 0x800):
+                try:
+                    raw_fname = raw_fname.encode("cp437").decode("cp949")
+                except Exception:
+                    raw_fname = info.filename
+            name = raw_fname.replace("\\", "/")
             if name.startswith("/") or ".." in Path(name).parts:
                 blocked.append(f"traversal:{name}")
                 continue
@@ -171,11 +177,35 @@ def create_pbr_preview_sphere_glb(
     return out_glb
 
 
+def fbx_to_glb(fbx_path: Path, out_glb: Path) -> Path:
+    """Convert .fbx to .glb using installed node fbx2gltf binary wrapper."""
+    out_glb.parent.mkdir(parents=True, exist_ok=True)
+    # Run via node helper invoking fbx2gltf
+    js_code = (
+        "import convert from 'fbx2gltf';"
+        "const [inp, out] = process.argv.slice(1);"
+        "convert(inp, out, ['--binary']).then(() => process.exit(0)).catch(e => { console.error(e); process.exit(1); });"
+    )
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", js_code, str(fbx_path), str(out_glb)],
+        cwd=str(LOCAL_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=240,
+    )
+    if proc.returncode != 0 or not out_glb.exists():
+        raise RuntimeError(f"fbx2gltf failed on {fbx_path.name}: {proc.stderr[-500:]}")
+    return out_glb
+
+
 def ensure_glb_input(source_path: Path, work_dir: Path) -> Path:
-    """Convert supported 3D input formats (GLB, GLTF, OBJ, PLY, STL, CityJSON, ZIP) to GLB for glTF-Transform."""
+    """Convert supported 3D input formats (GLB, GLTF, FBX, OBJ, DAE, PLY, STL, CityJSON, ZIP) to GLB for glTF-Transform."""
     ext = source_path.suffix.lower()
     if ext in (".glb", ".gltf"):
         return source_path
+
+    if ext == ".fbx":
+        return fbx_to_glb(source_path, work_dir / f"{source_path.stem}.glb")
 
     if ext == ".json" and ".city" in source_path.name.lower():
         return cityjson_to_glb(source_path, work_dir / f"{source_path.stem}.glb")
@@ -184,10 +214,9 @@ def ensure_glb_input(source_path: Path, work_dir: Path) -> Path:
         ex_dir = work_dir / "extracted"
         res = safe_extract_zip(source_path, ex_dir)
         files = [Path(p) for p in res["files"]]
-        for preferred_ext in (".glb", ".gltf", ".obj", ".ply", ".stl"):
+        for preferred_ext in (".glb", ".gltf", ".fbx", ".obj", ".dae", ".ply", ".stl"):
             matches = [f for f in files if f.suffix.lower() == preferred_ext]
             if matches:
-                # Pick largest mesh file
                 best = max(matches, key=lambda p: p.stat().st_size)
                 return ensure_glb_input(best, work_dir)
         city_matches = [f for f in files if f.name.lower().endswith(".city.json")]
@@ -195,7 +224,7 @@ def ensure_glb_input(source_path: Path, work_dir: Path) -> Path:
             return cityjson_to_glb(city_matches[0], work_dir / f"{source_path.stem}.glb")
         raise ValueError(f"No supported 3D geometry found inside {source_path.name}")
 
-    if ext in (".obj", ".ply", ".stl", ".off"):
+    if ext in (".obj", ".dae", ".ply", ".stl", ".off"):
         loaded = trimesh.load(str(source_path), force="scene")
         out_glb = work_dir / f"{source_path.stem}.glb"
         out_glb.parent.mkdir(parents=True, exist_ok=True)

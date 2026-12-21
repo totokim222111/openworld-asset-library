@@ -145,8 +145,8 @@ def ensure_github_repo(repo_name: str, description: str) -> Path:
 
 
 def upload_release_asset(repo_name: str, tag: str, file_path: Path, title: str) -> str:
-    """Upload a large (>20 MB) asset tier to GitHub Releases and return its public download URL."""
-    view = run_gh(["gh", "release", "view", tag, "--repo", f"{GH_OWNER}/{repo_name}"], check=False)
+    """Upload a large (>10 MB) asset tier to GitHub Releases and return its public download URL."""
+    view = run_gh(["gh", "release", "view", tag, "--repo", f"{GH_OWNER}/{repo_name}", "--json", "assets"], check=False)
     if view.returncode != 0:
         run_gh([
             "gh", "release", "create", tag,
@@ -154,6 +154,14 @@ def upload_release_asset(repo_name: str, tag: str, file_path: Path, title: str) 
             "--title", title,
             "--notes", f"Automated high-resolution 3D asset release archive ({tag}) for OpenWorld Asset Library.",
         ], check=True)
+    else:
+        try:
+            assets_info = json.loads(view.stdout).get("assets") or []
+            for a in assets_info:
+                if a.get("name") == file_path.name and int(a.get("size") or 0) == file_path.stat().st_size:
+                    return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}"
+        except Exception:
+            pass
     run_gh([
         "gh", "release", "upload", tag, str(file_path),
         "--repo", f"{GH_OWNER}/{repo_name}",

@@ -1,0 +1,125 @@
+"""Smithsonian 3D Targeted Multi-Topic Collector (28,735+ Open Access CC0 GLB Archive)."""
+from __future__ import annotations
+
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from collectors.common import SESSION, download_file, finalize_downloaded_asset, register_indexed_asset, slugify
+from database.db import get_conn, init_db
+
+PROVIDER = "Smithsonian Institution 3D Digitization"
+SOURCE_ID = "smithsonian_3d_digitization"
+SEARCH_API = "https://3d-api.si.edu/api/v1.0/content/file/search"
+
+TOPIC_QUERIES = [
+    ("apollo glb", "vehicle", "S", "우주선·항공"),
+    ("buddha glb", "heritage", "S", "불교 문화유산"),
+    ("statue glb", "heritage", "S", "조각상·유물"),
+    ("sculpture glb", "heritage", "A", "조각상"),
+    ("mammoth glb", "nature", "S", "자연사 화석"),
+    ("fossil glb", "nature", "A", "화석·표본"),
+    ("skull glb", "nature", "A", "두개골 표본"),
+    ("vase glb", "heritage", "A", "도자기·유물"),
+    ("armor glb", "heritage", "S", "갑옷·무구"),
+    ("aircraft glb", "vehicle", "S", "역사 항공기"),
+    ("coral glb", "nature", "A", "해양 생물"),
+    ("mask glb", "heritage", "A", "전통 가면"),
+]
+
+
+def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
+    init_db()
+    indexed = 0
+    downloaded = 0
+    seen_titles: set[str] = set()
+
+    for query, default_cat, tier, ko_hint in TOPIC_QUERIES:
+        if downloaded >= target_new:
+            break
+        try:
+            r = SESSION.get(SEARCH_API, params={"q": query, "rows": 25, "start": 0}, timeout=25)
+            if not r.ok:
+                continue
+            rows = (r.json() or {}).get("rows") or []
+        except Exception:
+            continue
+
+        topic_dl = 0
+        for row in rows:
+            if topic_dl >= 3 or downloaded >= target_new:
+                break
+            content = row.get("content") or row
+            title = (row.get("title") or content.get("title") or "").strip()
+            url = content.get("url") or content.get("uri") or ""
+            if not url or not url.lower().endswith(".glb"):
+                # Check if document URL returns glb
+                if not url.startswith("http"):
+                    continue
+            if not title or title.lower() in seen_titles:
+                continue
+            seen_titles.add(title.lower())
+
+            rid = str(row.get("id") or slugify(title, 30))
+            aid = f"si3d_{slugify(title, 34)}_{slugify(rid, 6)}"
+
+            rec = register_indexed_asset(
+                asset_id=aid,
+                name=title,
+                name_ko=f"{title} (스미소니언 {ko_hint})",
+                description=f"Smithsonian Institution Open Access CC0 3D scan ({title}).",
+                description_ko=f"미국 스미소니언 박물관 Open Access CC0 3D 실측 스캔 ({title}).",
+                category=default_cat,
+                subcategory="smithsonian_scan",
+                asset_tier=tier,
+                country="US",
+                region="North America",
+                location="Smithsonian Institution, Washington DC, USA",
+                provider=PROVIDER,
+                source_id=SOURCE_ID,
+                author="Smithsonian Institution Digitization Program Office",
+                source_url="https://3d.si.edu/",
+                download_url=url,
+                raw_license="CC0 1.0",
+                fmt="GLB",
+                has_texture=True,
+                has_pbr=True,
+                real_world_scale=True,
+                quality_score=93.0,
+                game_ready_score=84.0,
+                tags=["smithsonian", "cc0", "museum", "photogrammetry", "heritage", "usa", default_cat, ko_hint],
+            )
+            indexed += 1
+
+            with get_conn() as conn:
+                cur = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
+                if cur and cur["download_status"] == "verified":
+                    continue
+
+            try:
+                head = SESSION.head(url, timeout=15, allow_redirects=True)
+                clen = int(head.headers.get("Content-Length", "0") or 0)
+                ctype = (head.headers.get("Content-Type") or "").lower()
+                if clen > 35_000_000 or (clen > 0 and clen < 25_000):
+                    continue
+                if "html" in ctype:
+                    continue
+                with tempfile.TemporaryDirectory(prefix=f"{aid}_") as td:
+                    dst = download_file(url, Path(td) / f"{aid}.glb")
+                    # Verify GLB magic bytes 'glTF'
+                    with open(dst, "rb") as f:
+                        if f.read(4) != b"glTF":
+                            continue
+                    res = finalize_downloaded_asset(rec, dst, "smithsonian_3d")
+                    if res.get("status") == "verified":
+                        downloaded += 1
+                        topic_dl += 1
+                        print(f"[Smithsonian+ CC0] OK {aid}: tris={res.get('tris')} web={res.get('web_bytes')}B", flush=True)
+            except Exception as exc:
+                print(f"[Smithsonian+] SKIP {aid}: {str(exc)[:90]}", flush=True)
+
+    return {"indexed": indexed, "new_downloaded": downloaded}
+
+
+if __name__ == "__main__":
+    print(collect_smithsonian_expanded(20))

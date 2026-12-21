@@ -22,7 +22,10 @@ SOURCE_ID = "intl_opengameart_3d"
 # Search OpenGameArt 3D Art explicitly filtered to CC-BY-SA 4.0 (tid=17982) and CC-BY-SA 3.0 (tid=3)
 SEARCH_URLS = [
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC&page=1",
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=1",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=2",
 ]
 
 
@@ -62,7 +65,7 @@ def parse_oga_page(url: str) -> dict[str, Any] | None:
     if "CC-BY-SA 4.0" in txt or "licenses/by-sa/4.0" in txt:
         lic = "CC BY-SA 4.0"
     elif "CC-BY-SA 3.0" in txt or "licenses/by-sa/3.0" in txt:
-        lic = "CC BY-SA 4.0"
+        lic = "CC BY-SA 3.0"
     if not lic:
         return None
 
@@ -73,19 +76,19 @@ def parse_oga_page(url: str) -> dict[str, Any] | None:
     dl_links: list[str] = []
     for a in soup.select(".field-name-field-art-files a, a[href*='/sites/default/files/']"):
         h = a.get("href") or ""
-        if any(h.lower().endswith(ext) for ext in (".glb", ".obj", ".zip", ".ply", ".stl")):
+        if any(h.lower().endswith(ext) for ext in (".glb", ".obj", ".fbx", ".dae", ".zip", ".ply", ".stl")):
             dl_links.append(urllib.parse.urljoin(url, h))
     if not dl_links:
         return None
 
-    # Prefer glb > obj > zip
-    dl_links.sort(key=lambda u: 0 if u.lower().endswith(".glb") else (1 if u.lower().endswith(".obj") else 2))
+    # Prefer glb > obj > fbx > dae > zip
+    dl_links.sort(key=lambda u: 0 if u.lower().endswith(".glb") else (1 if u.lower().endswith(".obj") else (2 if u.lower().endswith((".fbx", ".dae")) else 3)))
     return {"license": lic, "author": author, "download_url": dl_links[0]}
 
 
 def index_and_collect_oga_ccbysa(download_limit: int = 8) -> dict[str, Any]:
     init_db()
-    pages = discover_oga_ccbysa(limit=32)
+    pages = discover_oga_ccbysa(limit=72)
     indexed = 0
     downloaded = 0
 
