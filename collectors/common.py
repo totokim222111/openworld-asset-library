@@ -148,12 +148,19 @@ def register_indexed_asset(
         "verified_at": now_iso(),
         "tags": tags or [],
     }
+    def _safe_upsert(c):
+        existing = c.execute(
+            "SELECT * FROM assets WHERE asset_id = ?", (asset_id,)
+        ).fetchone()
+        if existing and existing["download_status"] in ("verified", "excluded_render_quality"):
+            return dict(existing)
+        upsert_asset(c, record)
+        return record
+
     if conn is not None:
-        upsert_asset(conn, record)
-    else:
-        with get_conn() as c:
-            upsert_asset(c, record)
-    return record
+        return _safe_upsert(conn)
+    with get_conn() as c:
+        return _safe_upsert(c)
 
 
 def finalize_downloaded_asset(

@@ -79,7 +79,7 @@ def _make_asset_id(pk: str, title: str) -> str:
 
 def _dedup_key(title: str) -> str:
     """Normalize title so FBX & OBJ duplicates of the exact same monument collapse."""
-    t = re.sub(r"\b(fbx|obj|stl|glb|3d)\b", "", title, flags=re.I)
+    t = re.sub(r"(?:_|\b)(fbx|obj|stl|glb|3d)(?:_|\b)", "", title, flags=re.I)
     t = re.sub(r"(국가유산청|문화재청|실측모델링|실측|모델링|_\d{8}|[\s_\-\(\)])+", "", t)
     return t.strip().lower()
 
@@ -277,6 +277,16 @@ def collect_korea_data_go_kr(
         pk = str(it["pk"])
         title_hint = it["title"]
         dkey = _dedup_key(title_hint)
+
+        # Fast-skip already verified PKs without re-fetching detail page
+        with get_conn() as conn:
+            already = conn.execute(
+                "SELECT asset_id FROM assets WHERE asset_id LIKE ? AND download_status = 'verified' LIMIT 1",
+                (f"kr_dgk_%_{pk}",),
+            ).fetchone()
+            if already:
+                seen_monuments.add(dkey)
+                continue
 
         try:
             detail = _parse_detail_page(pk)
