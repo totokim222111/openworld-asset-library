@@ -436,6 +436,9 @@ def collect_korea_data_go_kr(
                     if not mesh_p:
                         print(f"[data.go.kr KOGL1] SKIP NO MESH IN ZIP: {title} ({[f.suffix for f in files[:6]]})", flush=True)
                         continue
+                    if mesh_p.suffix.lower() == ".obj" and mesh_p.stat().st_size > 160 * 1024 * 1024:
+                        print(f"[data.go.kr KOGL1] SKIP HUGE RAW OBJ ({mesh_p.stat().st_size/1e6:.1f} MB): {title}", flush=True)
+                        continue
                     glb_in = _convert_korean_mesh_to_glb(mesh_p, td_p / f"{aid}.glb")
                 elif magic == b"glTF":
                     glb_in = raw_path.rename(td_p / f"{aid}.glb")

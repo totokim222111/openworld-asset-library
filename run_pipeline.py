@@ -57,15 +57,24 @@ def run_collectors() -> dict[str, Any]:
     return summary
 
 
-def render_all_missing_previews() -> dict[str, Any]:
-    """Render hero preview.png + 4-angle turntable.png for every verified asset lacking rendered previews."""
+def render_all_missing_previews(use_bpy: bool = True, shard_idx: int = 0, num_shards: int = 1) -> dict[str, Any]:
+    """Render hero preview.png + 4-angle turntable.png for every verified asset lacking rendered previews.
+
+    Defaults to headless Blender 4.4 Cycles RTX OPTIX/GPU (`render_preview_bpy`) for zero-browser
+    studio ray-traced PBR renders, falling back to isolated Chromium WebGL if `use_bpy=False`.
+    Supports parallel sharding via `shard_idx` / `num_shards`.
+    """
     with get_conn() as conn:
         rows = conn.execute(
             """
             SELECT a.asset_id, a.name, a.local_path, a.thumbnail_path, a.render_verified,
-                   v.local_path AS web_path
+                   vd.local_path AS desktop_path,
+                   vm.local_path AS master_path,
+                   vw.local_path AS web_path
             FROM assets a
-            LEFT JOIN asset_variants v ON v.asset_id = a.asset_id AND v.tier = 'WEB'
+            LEFT JOIN asset_variants vd ON vd.asset_id = a.asset_id AND vd.tier = 'DESKTOP'
+            LEFT JOIN asset_variants vm ON vm.asset_id = a.asset_id AND vm.tier = 'MASTER'
+            LEFT JOIN asset_variants vw ON vw.asset_id = a.asset_id AND vw.tier = 'WEB'
             WHERE a.download_status = 'verified'
             ORDER BY a.asset_id
             """
@@ -74,8 +83,12 @@ def render_all_missing_previews() -> dict[str, Any]:
     jobs = []
     for r in rows:
         aid = r["asset_id"]
-        glb = r["web_path"] or r["local_path"] or ""
-        if not glb or not Path(glb).exists():
+        if use_bpy:
+            cands = [r["desktop_path"], r["master_path"], r["web_path"], r["local_path"]]
+        else:
+            cands = [r["web_path"], r["desktop_path"], r["local_path"]]
+        glb = next((c for c in cands if c and Path(c).exists()), "")
+        if not glb:
             continue
         prev_out = LOCAL_ROOT / "previews" / aid / "preview.png"
         turn_out = LOCAL_ROOT / "previews" / aid / "turntable.png"
@@ -89,13 +102,24 @@ def render_all_missing_previews() -> dict[str, Any]:
             "label": r["name"],
         })
 
-    print(f"\n=== RENDERING {len(jobs)} STUDIO PREVIEWS + TURNTABLES ===", flush=True)
+    if num_shards > 1:
+        jobs = [j for idx, j in enumerate(jobs) if idx % num_shards == shard_idx]
+
+    if use_bpy:
+        from converters.render_preview_bpy import render_batch_bpy
+        batch_fn = render_batch_bpy
+        chunk_sz = 15
+        print(f"\n=== RENDERING {len(jobs)} STUDIO PREVIEWS + TURNTABLES (Blender Cycles OPTIX shard {shard_idx+1}/{num_shards}) ===", flush=True)
+    else:
+        batch_fn = render_batch
+        chunk_sz = 25
+        print(f"\n=== RENDERING {len(jobs)} STUDIO PREVIEWS + TURNTABLES (WebGL Chromium) ===", flush=True)
+
     ok_cnt = 0
     fail_cnt = 0
-    # Batch in chunks of 25 to keep Chromium memory fresh
-    for i in range(0, len(jobs), 25):
-        chunk = jobs[i : i + 25]
-        res_list = render_batch(chunk)
+    for i in range(0, len(jobs), chunk_sz):
+        chunk = jobs[i : i + chunk_sz]
+        res_list = batch_fn(chunk)
         with get_conn() as conn:
             for res in res_list:
                 aid = res["asset_id"]
@@ -107,14 +131,13 @@ def render_all_missing_previews() -> dict[str, Any]:
                     )
                 else:
                     fail_cnt += 1
-                    # Keep preview if file exists even if low non-bg pct
                     if res.get("preview_out") and Path(res["preview_out"]).exists():
                         conn.execute(
                             "UPDATE assets SET thumbnail_path = ?, turntable_path = ?, render_verified = 0 WHERE asset_id = ?",
                             (res["preview_out"], res.get("turntable_out", ""), aid),
                         )
-                    print(f"[Render] WARN {aid}: {res.get('error') or res.get('errors') or res.get('non_bg_pct')}")
-        print(f"[Render] Chunk {i//25 + 1}: ok={ok_cnt}, fail={fail_cnt}", flush=True)
+                    print(f"[Render] WARN {aid}: {res.get('error') or res.get('errors') or res.get('non_bg_pct')}", flush=True)
+        print(f"[Render] Chunk {i//chunk_sz + 1}/{(len(jobs) + chunk_sz - 1)//chunk_sz}: ok={ok_cnt}, fail={fail_cnt}", flush=True)
 
     return {"queued": len(jobs), "render_ok": ok_cnt, "render_fail": fail_cnt}
 

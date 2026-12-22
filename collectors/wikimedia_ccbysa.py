@@ -34,7 +34,12 @@ def _strip_html(s: str) -> str:
     return re.sub(r"<[^>]+>", "", s or "").strip()
 
 
-def collect_wikimedia_ccbysa(target_new: int = 12) -> dict[str, Any]:
+WM_HEADERS = {
+    "User-Agent": "OpenWorldAssetLibrary/1.0 (https://github.com/totokim222111/openworld-asset-library; open-data-archiver)"
+}
+
+
+def collect_wikimedia_ccbysa(target_new: int = 25) -> dict[str, Any]:
     init_db()
     with get_conn() as conn:
         conn.execute(
@@ -63,7 +68,8 @@ def collect_wikimedia_ccbysa(target_new: int = 12) -> dict[str, Any]:
         try:
             r = SESSION.get(
                 "https://commons.wikimedia.org/w/api.php",
-                params={"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 30, "format": "json"},
+                params={"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 35, "format": "json"},
+                headers=WM_HEADERS,
                 timeout=25,
             )
             hits = [x["title"] for x in (r.json().get("query") or {}).get("search") or []]
@@ -72,6 +78,7 @@ def collect_wikimedia_ccbysa(target_new: int = 12) -> dict[str, Any]:
             r2 = SESSION.get(
                 "https://commons.wikimedia.org/w/api.php",
                 params={"action": "query", "titles": "|".join(hits[:25]), "prop": "imageinfo", "iiprop": "url|size|extmetadata", "format": "json"},
+                headers=WM_HEADERS,
                 timeout=25,
             )
             pages = (r2.json().get("query") or {}).get("pages") or {}
@@ -146,7 +153,13 @@ def collect_wikimedia_ccbysa(target_new: int = 12) -> dict[str, Any]:
             try:
                 with tempfile.TemporaryDirectory(prefix=f"{aid}_") as td:
                     td_p = Path(td)
-                    stl_p = download_file(url, td_p / f"{aid}.stl")
+                    stl_p = td_p / f"{aid}.stl"
+                    rd = SESSION.get(url, headers=WM_HEADERS, stream=True, timeout=60)
+                    rd.raise_for_status()
+                    with open(stl_p, "wb") as fout:
+                        for ch in rd.iter_content(262144):
+                            if ch: fout.write(ch)
+                    rd.close()
                     mesh = trimesh.load(str(stl_p), force="mesh")
                     if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) < 100:
                         continue

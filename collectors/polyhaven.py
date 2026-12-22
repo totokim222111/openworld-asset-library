@@ -193,7 +193,7 @@ def download_polyhaven_models(limit: int = 28) -> list[dict[str, Any]]:
         if len(chosen) >= limit:
             break
         cat, _ = map_ph_category(info.get("categories", []), info.get("name", slug))
-        if cat_counts.get(cat, 0) >= 48:
+        if cat_counts.get(cat, 0) >= 120:
             continue
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
         chosen.append((slug, info))
@@ -276,7 +276,31 @@ def download_polyhaven_pbr_materials(limit: int = 8) -> list[dict[str, Any]]:
                     continue
                 asset_rec = dict(row) if row else None
             if not asset_rec:
-                continue
+                asset_rec = register_indexed_asset(
+                    asset_id=aid,
+                    name=f"{info.get('name') or slug} PBR",
+                    name_ko=f"{info.get('name') or slug} PBR 재질",
+                    description=f"Photoscanned CC0 PBR texture set from Poly Haven ({slug}).",
+                    category="pbr_material",
+                    subcategory=(info.get("categories") or ["surface"])[0],
+                    asset_tier="B",
+                    country="INTL",
+                    region="Global",
+                    provider=PROVIDER,
+                    source_id=SOURCE_ID,
+                    author=", ".join(info.get("authors", {}).keys()) or "Poly Haven",
+                    source_url=f"https://polyhaven.com/a/{slug}",
+                    download_url=f"https://api.polyhaven.com/files/{slug}",
+                    raw_license="CC0 1.0",
+                    fmt="GLB+PBR",
+                    texture_resolution=4096,
+                    has_texture=True,
+                    has_pbr=True,
+                    real_world_scale=True,
+                    quality_score=92.0,
+                    game_ready_score=90.0,
+                    tags=list(set((info.get("tags") or []) + ["polyhaven", "cc0", "pbr", "texture", "4k"])),
+                )
 
             files = SESSION.get(f"https://api.polyhaven.com/files/{slug}", timeout=25).json()
             diff_node = files.get("Diffuse", {})

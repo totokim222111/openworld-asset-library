@@ -25,6 +25,26 @@ TOPIC_QUERIES = [
     ("aircraft glb", "vehicle", "S", "역사 항공기"),
     ("coral glb", "nature", "A", "해양 생물"),
     ("mask glb", "heritage", "A", "전통 가면"),
+    ("dinosaur glb", "nature", "S", "공룡 화석"),
+    ("triceratops glb", "nature", "S", "공룡 골격"),
+    ("whale glb", "nature", "S", "고래 표본"),
+    ("ship glb", "vehicle", "S", "역사 선박"),
+    ("locomotive glb", "vehicle", "S", "증기기관차"),
+    ("spacesuit glb", "vehicle", "S", "우주복·우주장비"),
+    ("capsule glb", "vehicle", "S", "우주 캡슐"),
+    ("bust glb", "heritage", "A", "흉상 조각"),
+    ("bowl glb", "heritage", "A", "고대 그릇"),
+    ("jar glb", "heritage", "A", "전통 항아리"),
+    ("bronze glb", "heritage", "A", "청동 유물"),
+    ("jade glb", "heritage", "A", "옥기 유물"),
+    ("temple glb", "architecture", "S", "사원·건축 유물"),
+    ("relief glb", "heritage", "A", "부조 조각"),
+    ("sword glb", "heritage", "A", "역사 도검"),
+    ("helmet glb", "heritage", "A", "투구·갑주"),
+    ("chair glb", "furniture", "A", "역사 가구"),
+    ("clock glb", "prop", "A", "고대 시계"),
+    ("engine glb", "industrial", "S", "역사 엔진·기계"),
+    ("telescope glb", "industrial", "A", "천체 망원경"),
 ]
 
 
@@ -47,7 +67,7 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
 
         topic_dl = 0
         for row in rows:
-            if topic_dl >= 3 or downloaded >= target_new:
+            if topic_dl >= 4 or downloaded >= target_new:
                 break
             content = row.get("content") or row
             title = (row.get("title") or content.get("title") or "").strip()

@@ -8,11 +8,11 @@ To preserve legal clarity and strict compliance (including ShareAlike isolation 
 
 | License Bucket | Public Repository | Published Assets | Policy Summary |
 | :--- | :--- | ---: | :--- |
-| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **180** | CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset. |
-| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **79** | Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement. |
-| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **120** | CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`). |
-| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **231** | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
-| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **11** | CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`). |
+| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **364** | CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset. |
+| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **132** | Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement. |
+| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **169** | CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`). |
+| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **378** | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
+| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **32** | CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`). |
 
 > **Non-Redistributable / Non-Commercial Assets (`YELLOW-restricted`, `RED / CC BY-NC`, `Unknown`)**: Indexed in local metadata with official source links only — **never uploaded to public GitHub repositories**, and excluded from commercial AI-agent search results by default.
 
@@ -20,8 +20,8 @@ To preserve legal clarity and strict compliance (including ShareAlike isolation 
 
 - **Global Data Providers Investigated**: **190** across 21 global regions
 - **Download-Verified Providers**: **159** | **Commercially Usable Providers**: **112**
-- **Total Indexed Individual Assets**: **3,799**
-- **Downloaded, Multi-Tier Optimized & Verified Assets**: **622**
+- **Total Indexed Individual Assets**: **4,329**
+- **Downloaded, Multi-Tier Optimized & Verified Assets**: **1076**
 - **Optimization Tiers**: `SOURCE` (lossless NAS archive) · `MASTER` · `DESKTOP` (up to 4K) · `WEB` (1K–2K Meshopt GLB) · `VR` (Quest 2 WebXR drawcall-joined GLB) · `COLLISION` (low-poly collider)
 
 ## Platform Components
@@ -51,4 +51,4 @@ python -m uvicorn api.server:app --host 127.0.0.1 --port 8787
 
 Platform software code in this repository is licensed under the **MIT License** (`LICENSE`). All individual 3D assets belong to their original creators/institutions and are governed strictly by their individual licenses documented in each sibling repository's `LICENSE.md` and `CREDITS.txt`.
 
-*Updated: 2026-12-21 18:16 UTC*
+*Updated: 2026-12-22 08:23 UTC*

@@ -1,0 +1,199 @@
+"""Japan MLIT Project PLATEAU Official 3D City Model Collector (Tokyo 23 Wards OBJ — CC BY 4.0).
+
+Fetches official Tokyo 23 Wards 4th-mesh OBJ archives from Japan MLIT G-Space Information Center
+(CKAN / gsic-opendata S3), extracts clean neighborhood building blocks, normalizes origin & Y-up,
+optimizes to multi-tier GLBs, indexes into `city_tiles`, and routes into `cc_by`.
+"""
+from __future__ import annotations
+
+import json
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import trimesh
+
+from collectors.common import SESSION, download_file, finalize_downloaded_asset, register_indexed_asset
+from converters.preprocess import safe_extract_zip
+from database.db import get_conn, init_db, now_iso
+
+PROVIDER = "Japan MLIT Project PLATEAU (国土交通省)"
+SOURCE_ID = "jp_plateau"
+
+# Tokyo 23 Wards mesh codes -> neighborhood labels
+TOKYO_MESH_LABELS = {
+    "533925": ("Ota / Kamata / Haneda Area", "도쿄 오타구·가마타 지구"),
+    "533926": ("Haneda Airport / Tokyo Bay", "도쿄 하네다·도쿄만 지구"),
+    "533934": ("Setagaya / Futako-Tamagawa", "도쿄 세타가야구 지구"),
+    "533935": ("Shinagawa / Meguro / Shibuya South", "도쿄 시나가와·메구로 지구"),
+    "533936": ("Minato / Odaiba / Tokyo Bayfront", "도쿄 미나토·오다이바 지구"),
+    "533937": ("Koto / Edogawa Bayfront", "도쿄 고토·에도가와 지구"),
+    "533944": ("Suginami / Nerima West", "도쿄 스기나미·네리마 지구"),
+    "533945": ("Shinjuku / Shibuya / Chiyoda Center", "도쿄 신주쿠·시부야·지요다 도심"),
+    "533946": ("Ginza / Nihonbashi / Asakusa / Sumida", "도쿄 긴자·아사쿠사·스미다 도심"),
+    "533947": ("Katsushika / Edogawa East", "도쿄 가쓰시카·에도가와 지구"),
+    "533954": ("Itabashi / Nerima North", "도쿄 이타바시·네리마 북부"),
+    "533955": ("Ikebukuro / Toshima / Kita", "도쿄 이케부쿠로·도시마 지구"),
+    "533956": ("Adachi / Arakawa / Kita-Senju", "도쿄 아다치·아라카와 지구"),
+    "533957": ("Katsushika / Mizumoto North", "도쿄 가쓰시카 북부 지구"),
+}
+
+
+def collect_japan_plateau_tokyo(max_tiles: int = 12, max_zip_mb: int = 220) -> dict[str, Any]:
+    init_db()
+    ckan = SESSION.get(
+        "https://www.geospatial.jp/ckan/api/3/action/package_search",
+        params={"q": "Project PLATEAU 東京都23区 OBJ 4次メッシュ", "rows": 5},
+        headers={"User-Agent": "OpenWorldAssetLibrary/1.0"},
+        timeout=25,
+    ).json()
+    pkgs = (ckan.get("result") or {}).get("results") or []
+    resources = []
+    for pkg in pkgs:
+        for r in pkg.get("resources") or []:
+            u = r.get("url") or ""
+            if u.lower().endswith(".zip") and "gsic-opendata" in u:
+                resources.append({"name": (r.get("name") or "").strip(), "url": u, "pkg_url": f"https://www.geospatial.jp/ckan/dataset/{pkg.get('name', '')}"})
+        if resources:
+            break
+
+    print(f"[Japan PLATEAU] Found {len(resources)} official Tokyo 23 Wards S3 OBJ ZIPs", flush=True)
+    downloaded = 0
+    for res_item in resources:
+        if downloaded >= max_tiles:
+            break
+        mesh_code = res_item["name"][:6]
+        en_lbl, ko_lbl = TOKYO_MESH_LABELS.get(mesh_code, (f"Tokyo Ward Mesh {mesh_code}", f"도쿄 23구 메쉬 {mesh_code}"))
+        aid = f"jp_plateau_tokyo_{mesh_code}"
+
+        rec = register_indexed_asset(
+            asset_id=aid,
+            name=f"Tokyo PLATEAU 3D City Tile — {en_lbl} ({mesh_code})",
+            name_ko=f"일본 국토교통성 PLATEAU 3D 도시 타일 — {ko_lbl} ({mesh_code})",
+            description=f"Official Japan MLIT Project PLATEAU real-world 3D city model OBJ tile for {en_lbl} (Tokyo 23 Wards, mesh {mesh_code}). Licensed under CC BY 4.0 (PLATEAU Site Policy).",
+            description_ko=f"일본 국토교통성 Project PLATEAU 공식 실측 3D 도시 모델 타일 ({ko_lbl}, 메쉬 {mesh_code}, CC BY 4.0).",
+            category="city_tile",
+            subcategory="japanese_city",
+            asset_tier="S",
+            country="JP",
+            region="Asia",
+            location=f"{en_lbl}, Tokyo, Japan",
+            provider=PROVIDER,
+            source_id=SOURCE_ID,
+            author="Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU)",
+            source_url=res_item["pkg_url"],
+            download_url=res_item["url"],
+            raw_license="CC BY 4.0",
+            license_url="https://www.mlit.go.jp/plateau/site-policy/",
+            fmt="OBJ/GLB",
+            has_texture=False,
+            has_pbr=True,
+            real_world_scale=True,
+            quality_score=92.0,
+            game_ready_score=88.0,
+            tags=["japan", "tokyo", "plateau", "mlit", "city", "digital-twin", "urban", "cc-by", "일본", "도쿄", "도시", "건축"],
+        )
+
+        with get_conn() as conn:
+            cur = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
+            if cur and cur["download_status"] == "verified":
+                downloaded += 1
+                continue
+
+        try:
+            hd = SESSION.head(res_item["url"], timeout=15, allow_redirects=True)
+            clen = int(hd.headers.get("Content-Length") or 0)
+            if clen > max_zip_mb * 1024 * 1024:
+                print(f"[PLATEAU] SKIP BIG ({clen/1e6:.1f} MB): {mesh_code}", flush=True)
+                continue
+            print(f"[PLATEAU] DL {clen/1e6:.1f} MB: {mesh_code} ({ko_lbl})", flush=True)
+            with tempfile.TemporaryDirectory(prefix=f"{aid}_") as td:
+                td_p = Path(td)
+                zp = download_file(res_item["url"], td_p / f"{mesh_code}.zip")
+                ex = safe_extract_zip(zp, td_p / "ex")
+                # Unpack nested LOD2.zip (preferred) / LOD1.zip inside PLATEAU archives
+                inner_zips = [Path(p) for p in ex["files"] if Path(p).suffix.lower() == ".zip"]
+                lod_tier = "LoD1"
+                search_files = [Path(p) for p in ex["files"]]
+                lod2_zips = [z for z in inner_zips if "lod2" in z.name.lower() and "no_texture" not in z.name.lower()]
+                lod1_zips = [z for z in inner_zips if "lod1" in z.name.lower()]
+                chosen_zips = lod2_zips if lod2_zips else lod1_zips
+                if lod2_zips:
+                    lod_tier = "LoD2"
+                for iz in chosen_zips[:1]:
+                    iex = safe_extract_zip(iz, td_p / f"inner_{iz.stem}")
+                    search_files.extend(Path(p) for p in iex["files"])
+
+                objs = sorted(
+                    [p for p in search_files if p.suffix.lower() == ".obj" and 30_000 <= p.stat().st_size <= 45_000_000],
+                    key=lambda p: p.stat().st_size,
+                    reverse=True,
+                )
+                if not objs:
+                    print(f"[PLATEAU] SKIP NO OBJ: {mesh_code}", flush=True)
+                    continue
+                # Pick a rich urban block OBJ in this mesh tile (avoid tiny edge tiles or ultra-huge ones)
+                best_obj = objs[0]
+                loaded = trimesh.load(str(best_obj), force="scene")
+                if isinstance(loaded, trimesh.Trimesh):
+                    scene = trimesh.Scene(loaded)
+                elif isinstance(loaded, trimesh.Scene):
+                    scene = loaded
+                else:
+                    continue
+                total_faces = sum(len(g.faces) for g in scene.geometry.values() if isinstance(g, trimesh.Trimesh))
+                if total_faces < 200:
+                    continue
+                # Compute global centroid across geometries, translate to origin, and rotate Z-up (EPSG:6677) -> glTF Y-up
+                all_bounds = np.array([g.bounds for g in scene.geometry.values() if isinstance(g, trimesh.Trimesh) and len(g.vertices) > 0])
+                gmin = all_bounds[:, 0, :].min(axis=0)
+                gmax = all_bounds[:, 1, :].max(axis=0)
+                center_xy = np.array([(gmin[0] + gmax[0]) * 0.5, (gmin[1] + gmax[1]) * 0.5, gmin[2]], dtype=np.float64)
+                rot_z_to_y = trimesh.transformations.rotation_matrix(-np.pi / 2.0, [1.0, 0.0, 0.0])
+                has_tex = False
+                for g in scene.geometry.values():
+                    if not isinstance(g, trimesh.Trimesh) or len(g.vertices) == 0:
+                        continue
+                    g.vertices = np.asarray(g.vertices, dtype=np.float64) - center_xy
+                    g.apply_transform(rot_z_to_y)
+                    # Preserve existing textured material (LoD2), else apply clean architectural PBR shading
+                    mat = getattr(getattr(g, "visual", None), "material", None)
+                    has_img = mat is not None and (
+                        getattr(mat, "image", None) is not None
+                        or getattr(mat, "baseColorTexture", None) is not None
+                    )
+                    if has_img:
+                        has_tex = True
+                    else:
+                        g.visual = trimesh.visual.TextureVisuals(
+                            material=trimesh.visual.material.PBRMaterial(
+                                baseColorFactor=[204, 212, 222, 255],
+                                metallicFactor=0.06,
+                                roughnessFactor=0.74,
+                            )
+                        )
+                rec["has_texture"] = has_tex
+                glb_out = td_p / f"{aid}.glb"
+                scene.export(str(glb_out))
+                res = finalize_downloaded_asset(rec, glb_out, "japan_plateau", archive_source_path=zp)
+                if res.get("status") == "verified":
+                    downloaded += 1
+                    with get_conn() as conn:
+                        conn.execute(
+                            """
+                            INSERT OR REPLACE INTO city_tiles
+                            (tile_id, asset_id, city, country, provider, lod, format, tile_url, nas_path, file_size, license, verified_at)
+                            VALUES (?, ?, 'Tokyo', 'JP', 'Japan MLIT PLATEAU', ?, 'OBJ/GLB', ?, ?, ?, 'CC BY 4.0', ?)
+                            """,
+                            (aid, aid, lod_tier, res_item["url"], res.get("web_glb", ""), res.get("web_bytes", 0), now_iso()),
+                        )
+                    print(f"[Japan PLATEAU CC-BY] OK ({downloaded}/{max_tiles}) {aid} ({ko_lbl}, {lod_tier}, tex={has_tex}): tris={res.get('tris')} web={res.get('web_bytes')}B", flush=True)
+        except Exception as exc:
+            print(f"[PLATEAU] ERR {mesh_code}: {str(exc)[:110]}", flush=True)
+
+    return {"plateau_downloaded": downloaded}
+
+
+if __name__ == "__main__":
+    print(json.dumps(collect_japan_plateau_tokyo(max_tiles=12), ensure_ascii=False, indent=2))

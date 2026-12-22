@@ -97,7 +97,7 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
         if len(picked) >= download_limit:
             break
         pref = rec["asset_id"].split("_")[1][:5]
-        if pref_counts.get(pref, 0) >= 2:
+        if pref_counts.get(pref, 0) >= 6:
             continue
         pref_counts[pref] = pref_counts.get(pref, 0) + 1
         picked.append((rec, dl_url))
