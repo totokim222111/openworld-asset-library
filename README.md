@@ -51,4 +51,4 @@ python -m uvicorn api.server:app --host 127.0.0.1 --port 8787
 
 Platform software code in this repository is licensed under the **MIT License** (`LICENSE`). All individual 3D assets belong to their original creators/institutions and are governed strictly by their individual licenses documented in each sibling repository's `LICENSE.md` and `CREDITS.txt`.
 
-*Updated: 2026-12-22 08:23 UTC*
+*Updated: 2026-12-22 08:27 UTC*
