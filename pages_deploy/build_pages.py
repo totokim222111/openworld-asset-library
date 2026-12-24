@@ -82,11 +82,12 @@ def _copy_minimal_three(dst_three: Path) -> None:
 
 def _build_public_data() -> dict[str, Any]:
     with get_conn() as conn:
-        # 1. Assets + variants
+        # 1. Assets + variants (strictly exclude quarantined RED/NC and quality-excluded assets)
         asset_rows = conn.execute(
             """
             SELECT * FROM assets
             WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate')
+              AND license_bucket IN ('cc0', 'public_domain', 'cc_by', 'kogl1', 'cc_by_sa')
             ORDER BY CASE download_status WHEN 'verified' THEN 0 ELSE 1 END,
                      quality_score DESC, asset_id ASC
             """
@@ -318,16 +319,20 @@ def build_pages_dist() -> dict[str, Any]:
     (pub_dir / "demos").mkdir(parents=True, exist_ok=True)
     (DIST_DIR / "functions" / "api").mkdir(parents=True, exist_ok=True)
 
-    # Copy dashboard styles & static HTML (both at root / and /dashboard/)
+    # Copy lightweight screenshot & link Gallery to root `/`
+    shutil.copy2(PAGES_SRC / "gallery.html", pub_dir / "index.html")
+    shutil.copy2(PAGES_SRC / "gallery.css", pub_dir / "gallery.css")
+    shutil.copy2(PAGES_SRC / "gallery.js", pub_dir / "gallery.js")
+
+    # Keep full Three.js Web Asset Browser at `/dashboard/`
     shutil.copy2(LOCAL_ROOT / "dashboard" / "styles.css", pub_dir / "dashboard" / "styles.css")
     shutil.copy2(PAGES_SRC / "app_static.js", pub_dir / "dashboard" / "app.js")
 
     html = (LOCAL_ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
-    # Replace local-only links (/api/credits, /docs, local path heading) with live public Pages links
     html = html.replace('href="/api/credits"', 'href="/data/credits.txt"')
     html = html.replace(
         '<a href="/docs" target="_blank" rel="noopener" class="btn-outline btn-sm">REST API 문서</a>',
-        f'<a href="/data/assets.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON 카탈로그</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub 허브</a>',
+        f'<a href="/" class="btn-outline btn-sm">스샷 갤러리</a>\n          <a href="/data/gallery.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON 카탈로그</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub 허브</a>',
     )
     html = html.replace("<h3>로컬 및 NAS 저장 위치</h3>", "<h3>GitHub 공개 저장소 및 원출처</h3>")
     html = html.replace("다운로드 대기열", "GitHub 저장소 열기")
@@ -335,7 +340,6 @@ def build_pages_dist() -> dict[str, Any]:
         'data-q="경복궁 전통 건축">경복궁 전통 건축',
         'data-q="공공누리 대한민국 궁궐 건축">공공누리 대한민국 궁궐',
     )
-    (pub_dir / "index.html").write_text(html, encoding="utf-8")
     (pub_dir / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 
     # Copy Three.js minimal runtime
@@ -349,8 +353,43 @@ def build_pages_dist() -> dict[str, Any]:
     # Copy Cloudflare Pages Function for allowlisted GLB CORS proxy (outside public/!)
     shutil.copy2(PAGES_SRC / "functions" / "api" / "glb.js", DIST_DIR / "functions" / "api" / "glb.js")
 
-    # Export clean static JSON & credits
+    # Export clean static JSON & compact gallery.json (published audited assets ONLY)
     data = _build_public_data()
+    gallery_items = []
+    for a in data["assets"]:
+        if a["download_status"] != "verified" or a["github_status"] != "published" or not a["preview_url"]:
+            continue
+        v_web = next((v for v in a["variants"] if v["tier"] == "WEB" and v.get("download_url")), None)
+        v_vr = next((v for v in a["variants"] if v["tier"] == "VR" and v.get("download_url")), None)
+        gh_repo, gh_path = a["github_repo"], a["github_path"]
+        gallery_items.append({
+            "asset_id": a["asset_id"],
+            "name": a["name"],
+            "name_ko": a["name_ko"],
+            "category": a["category"],
+            "asset_tier": a["asset_tier"],
+            "country": a["country"],
+            "provider": a["provider"],
+            "author": a["author"],
+            "source_url": a["source_url"],
+            "license": a["license"],
+            "license_bucket": a["license_bucket"],
+            "license_url": a["license_url"],
+            "attribution": a["attribution"],
+            "triangles": a["triangles"],
+            "quality_score": a["quality_score"],
+            "tags": a["tags"],
+            "github_url": a["github_url"],
+            "license_md_url": f"https://github.com/{gh_repo}/blob/main/{gh_path}/LICENSE.md" if (gh_repo and gh_path) else "",
+            "preview_url": a["preview_url"],
+            "turntable_url": a["turntable_url"],
+            "web_glb_url": v_web["download_url"] if v_web else "",
+            "web_size": v_web["file_size"] if v_web else 0,
+            "vr_glb_url": v_vr["download_url"] if v_vr else "",
+            "vr_size": v_vr["file_size"] if v_vr else 0,
+        })
+
+    (pub_dir / "data" / "gallery.json").write_text(json.dumps(gallery_items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pub_dir / "data" / "assets.json").write_text(json.dumps(data["assets"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pub_dir / "data" / "sources.json").write_text(json.dumps(data["sources"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pub_dir / "data" / "stats.json").write_text(json.dumps(data["stats"], ensure_ascii=False, indent=2), encoding="utf-8")

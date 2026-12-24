@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenWorld Asset Library — 3D 에셋 갤러리</title>
+  <meta name="description" content="라이선스 검증 완료 전 세계 공공·오픈 3D 에셋 스크린샷 및 다운로드 링크 갤러리" />
+  <link rel="stylesheet" href="/gallery.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="/" class="brand-title">OpenWorld Asset Library</a>
+        <span class="brand-count" id="totalCount">로딩 중…</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary" id="btnCopyAiGuide">AI 에이전트용 프롬프트 복사</button>
+        <a href="https://github.com/totokim222111/openworld-asset-library" target="_blank" rel="noopener" class="btn btn-ghost">GitHub 허브 ↗</a>
+        <a href="/dashboard/" class="btn btn-ghost">3D 뷰어</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="에셋 검색 및 필터">
+    <div class="controls-inner">
+      <div class="license-tabs" id="licenseTabs" role="tablist" aria-label="라이선스 분류">
+        <button type="button" role="tab" class="tab active" data-license="all">전체 <span class="tab-n" data-count="all">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="kogl1"><i class="dot dot-kogl1"></i>공공누리 1유형 <span class="tab-n" data-count="kogl1">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc0"><i class="dot dot-cc0"></i>CC0 <span class="tab-n" data-count="cc0">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc_by"><i class="dot dot-ccby"></i>CC BY <span class="tab-n" data-count="cc_by">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="public_domain"><i class="dot dot-pd"></i>Public Domain <span class="tab-n" data-count="public_domain">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc_by_sa"><i class="dot dot-sa"></i>CC BY-SA <span class="tab-n" data-count="cc_by_sa">0</span></button>
+      </div>
+
+      <div class="filter-row">
+        <label class="search-wrap" aria-label="에셋 검색">
+          <input type="search" id="searchInput" placeholder="이름, 한글명, 기관, 국가, 태그 검색 (예: 경복궁, 도쿄, NASA, 의자…)" autocomplete="off" />
+        </label>
+        <select id="categorySelect" aria-label="카테고리 선택">
+          <option value="all">모든 카테고리</option>
+        </select>
+        <select id="countrySelect" aria-label="국가 선택">
+          <option value="all">모든 국가</option>
+        </select>
+        <select id="sortSelect" aria-label="정렬 기준">
+          <option value="tier">추천·등급순</option>
+          <option value="tris_desc">폴리곤 높은순</option>
+          <option value="tris_asc">폴리곤 낮은순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="status-bar">
+      <span id="resultCount">0개 표시</span>
+      <div class="repo-quicklinks" id="repoQuicklinks"></div>
+    </div>
+
+    <div class="grid" id="assetGrid" aria-live="polite"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button type="button" class="btn btn-ghost btn-wide" id="btnLoadMore">더 보기</button>
+    </div>
+  </main>
+
+  <!-- Asset Detail & 4-Angle Turntable Lightbox -->
+  <div class="modal-backdrop" id="assetModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button type="button" class="icon-close" id="btnModalClose" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modalHero" alt="" />
+          <div class="turntable-box" id="turntableBox">
+            <img id="modalTurntable" alt="4면 턴테이블" />
+          </div>
+        </div>
+        <div class="modal-info">
+          <div class="meta-pills" id="modalPills"></div>
+          <dl class="meta-list" id="modalMeta"></dl>
+          <div class="modal-links" id="modalLinks"></div>
+          <div class="copy-box">
+            <button type="button" class="btn btn-primary" id="btnCopyAssetAi">이 에셋 AI 적용 프롬프트 복사</button>
+            <button type="button" class="btn btn-ghost" id="btnCopyCredit">출처 표기 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/gallery.js" defer></script>
+</body>
+</html>

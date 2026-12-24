@@ -144,30 +144,56 @@ def ensure_github_repo(repo_name: str, description: str) -> Path:
     return local_dir
 
 
-def upload_release_asset(repo_name: str, tag: str, file_path: Path, title: str) -> str:
-    """Upload a large (>10 MB) asset tier to GitHub Releases and return its public download URL."""
-    view = run_gh(["gh", "release", "view", tag, "--repo", f"{GH_OWNER}/{repo_name}", "--json", "assets"], check=False)
-    if view.returncode != 0:
+def _get_existing_release_assets(repo_name: str, tag: str, title: str) -> dict[str, int]:
+    """Fetch ALL existing release asset filenames & sizes (handles >100 assets via pagination)."""
+    rel = run_gh(["gh", "api", f"repos/{GH_OWNER}/{repo_name}/releases/tags/{tag}"], check=False)
+    if rel.returncode != 0:
         run_gh([
             "gh", "release", "create", tag,
             "--repo", f"{GH_OWNER}/{repo_name}",
             "--title", title,
             "--notes", f"Automated high-resolution 3D asset release archive ({tag}) for OpenWorld Asset Library.",
         ], check=True)
-    else:
-        try:
-            assets_info = json.loads(view.stdout).get("assets") or []
-            for a in assets_info:
-                if a.get("name") == file_path.name and int(a.get("size") or 0) == file_path.stat().st_size:
-                    return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}"
-        except Exception:
-            pass
+        return {}
+    try:
+        rel_obj = json.loads(rel.stdout)
+        rel_id = rel_obj.get("id")
+        if not rel_id:
+            return {}
+        pag = run_gh(["gh", "api", "--paginate", f"repos/{GH_OWNER}/{repo_name}/releases/{rel_id}/assets?per_page=100"], check=False)
+        existing: dict[str, int] = {}
+        if pag.returncode == 0 and pag.stdout.strip():
+            # --paginate concatenates JSON arrays when >1 page; parse safely
+            raw = pag.stdout.strip()
+            chunks = re.split(r"\]\s*\[", raw)
+            for idx, ch in enumerate(chunks):
+                if len(chunks) > 1:
+                    if idx == 0:
+                        ch = ch + "]"
+                    elif idx == len(chunks) - 1:
+                        ch = "[" + ch
+                    else:
+                        ch = "[" + ch + "]"
+                for a in json.loads(ch):
+                    existing[str(a.get("name") or "")] = int(a.get("size") or 0)
+        return existing
+    except Exception:
+        return {}
+
+
+def upload_release_asset(repo_name: str, tag: str, file_path: Path, title: str, existing_cache: dict[str, int] | None = None) -> tuple[str, bool]:
+    """Upload a large (>10 MB) asset tier to GitHub Releases; returns (url, uploaded_now)."""
+    sz = file_path.stat().st_size
+    if existing_cache is not None and existing_cache.get(file_path.name) == sz:
+        return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}", False
     run_gh([
         "gh", "release", "upload", tag, str(file_path),
         "--repo", f"{GH_OWNER}/{repo_name}",
         "--clobber",
     ], check=True)
-    return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}"
+    if existing_cache is not None:
+        existing_cache[file_path.name] = sz
+    return f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{tag}/{file_path.name}", True
 
 
 def _fmt_bytes(n: int) -> str:
@@ -315,11 +341,13 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
 
         pending_releases: list[tuple[str, str, Path, str, str]] = []  # (aid, tier, src_p, rel_folder, release_tag)
         asset_records_mem: list[tuple[dict[str, Any], list[dict[str, Any]], str, dict[str, str]]] = []
+        active_rel_folders: set[str] = set()
 
         for asset in assets:
             aid = asset["asset_id"]
             cat = re.sub(r"[^a-z0-9_-]", "_", (asset.get("category") or "misc").lower())
             rel_folder = f"assets/{cat}/{aid}"
+            active_rel_folders.add(rel_folder)
             asset_dir = repo_dir / rel_folder
             asset_dir.mkdir(parents=True, exist_ok=True)
 
@@ -396,7 +424,29 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
             )
             published_count += 1
 
+    # Prune any stale/reclassified/excluded asset folders so removed assets never remain on GitHub!
+    assets_root = repo_dir / "assets"
+    pruned_count = 0
+    if assets_root.exists():
+        for cat_dir in list(assets_root.iterdir()):
+            if not cat_dir.is_dir():
+                continue
+            for item_dir in list(cat_dir.iterdir()):
+                if not item_dir.is_dir():
+                    continue
+                rel_posix = f"assets/{cat_dir.name}/{item_dir.name}"
+                if rel_posix not in active_rel_folders:
+                    shutil.rmtree(item_dir, ignore_errors=True)
+                    pruned_count += 1
+                    print(f"[GitHub Prune] Removed stale/reclassified asset {rel_posix} from {repo_name}", flush=True)
+            if not any(cat_dir.iterdir()):
+                cat_dir.rmdir()
+
     # Write repo root files (README.md, catalog.json, CREDITS.txt, LICENSE_POLICY.md, .gitignore)
+    raw_catalog_url = f"https://raw.githubusercontent.com/{GH_OWNER}/{repo_name}/main/catalog.json"
+    raw_credits_url = f"https://raw.githubusercontent.com/{GH_OWNER}/{repo_name}/main/CREDITS.txt"
+    gallery_url = f"https://openworld-assets.pages.dev/?license={bucket}"
+
     catalog_doc = {
         "repository": f"{GH_OWNER}/{repo_name}",
         "license_bucket": bucket,
@@ -415,18 +465,50 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
 
     readme_md = f"""# {meta['title']}
 
-> Part of the **[OpenWorld Asset Library](https://github.com/{GH_OWNER}/{REPOS_MAP['hub']})** — curated, verified, real-world open 3D assets optimized for Three.js, WebXR (Quest 2), Blender, and Game Engines.
+> **[Visual Gallery (pages.dev)]({gallery_url})** · **[Master Hub](https://github.com/{GH_OWNER}/{REPOS_MAP['hub']})** · **[catalog.json]({raw_catalog_url})** · **[CREDITS.txt]({raw_credits_url})**
 
-## License Scope & Compliance
+## Use This Repository Through Your AI Agent
 
-- **Bucket**: `{bucket}`
+You do **not** need to browse or download files manually. Give your AI coding agent (Claude Code, Antigravity, Cursor, Codex, Windsurf, ChatGPT, etc.) the `catalog.json` URL below and treat this repository as a live 3D asset library.
+
+### 1. Copy-Paste Prompt (Korean)
+
+```text
+아래 오픈월드 3D 에셋 카탈로그(JSON)를 읽고 내 프로젝트에 맞는 3D 모델을 찾아 바로 적용해 줘.
+- 카탈로그 URL: {raw_catalog_url}
+- 조건: [예: 한국 전통 건축 / 5만 폴리곤 이하 / WebXR VR GLB 우선]
+- 작업:
+  1. 조건에 맞는 에셋의 preview_image와 variants.WEB.download_url(또는 variants.VR.download_url)을 확인해 다운로드
+  2. 프로젝트 assets/ 폴더에 배치하고 Three.js / 게임 씬에 연결
+  3. 사용한 에셋의 attribution, license, source_url을 프로젝트 CREDITS.txt에 자동 기록
+```
+
+### 2. Copy-Paste Prompt (English)
+
+```text
+Use this 3D asset catalog as an external asset library for my project:
+- Catalog JSON: {raw_catalog_url}
+Find assets matching "[your scene / category / triangle budget]", download `variants.WEB.download_url` (or `variants.VR.download_url` for Quest/WebXR), wire them into my scene, and append each used asset's `attribution`, `license`, and `source_url` into our project's `CREDITS.txt`.
+```
+
+### 3. Direct Machine Access (`catalog.json`)
+
+- **Machine-Readable Catalog**: `{raw_catalog_url}`
+- **Visual Screenshot Gallery**: {gallery_url}
+- **Attribution Rollup**: `{raw_credits_url}`
+- Every entry in `catalog.json` exposes `name`, `name_ko`, `category`, `country`, `tags`, `geometry.triangles`, `preview_image`, `turntable_image`, `variants.WEB.download_url`, `variants.VR.download_url`, `license`, `license_url`, `attribution`, and `source_url`.
+
+---
+
+## License Scope & Verification
+
+- **Bucket**: `{bucket}` ({len(catalog_items)} verified assets)
 - **License**: {meta['license_summary']}
-- **Reference**: {meta['license_url']}
-- **Important**: {meta['repo_notice']}
-- **Ready-to-Use Credits**: See [CREDITS.txt](CREDITS.txt) and machine-readable [catalog.json](catalog.json).
-- **Published Assets**: **{len(catalog_items)}** verified 3D assets with studio previews, 4-angle turntables, Web/VR GLB tiers, and collision meshes.
+- **Official License URL**: {meta['license_url']}
+- **Compliance Rule**: {meta['repo_notice']}
+- **Audit Guarantee**: Every asset is audited against its original upstream license before publishing. Non-commercial (`CC BY-NC`), proprietary EULAs, and unclear-license models are excluded from public repositories.
 
-## Asset Gallery
+## Asset Gallery ({len(catalog_items)} Assets)
 
 | Preview | Asset | Category | Specs | Downloads | Source & License |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -448,27 +530,36 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
     status = run_gh(["git", "status", "--porcelain"], cwd=repo_dir)
     if status.stdout.strip():
         run_gh(
-            ["git", "commit", "-m", f"Publish {published_count} verified {bucket} 3D assets with previews and catalog"],
+            ["git", "commit", "-m", f"Sync {published_count} audited {bucket} 3D assets (pruned {pruned_count}, AI quickstart README)"],
             cwd=repo_dir,
         )
         run_gh(["git", "push", "-u", "origin", "main"], cwd=repo_dir)
 
-    # Now upload any >20MB large binaries to GitHub Releases
+    # Now upload only NEW/changed >10MB binaries to GitHub Releases using paginated cache
     releases_uploaded = 0
-    for aid, tier, src_p, rel_folder, release_tag in pending_releases:
-        try:
-            upload_release_asset(repo_name, release_tag, src_p, f"{meta['title']} Large Asset Archive")
-            releases_uploaded += 1
-            print(f"[GitHub Release] Uploaded {src_p.name} ({_fmt_bytes(src_p.stat().st_size)}) -> {repo_name}@{release_tag}", flush=True)
-        except Exception as exc:
-            print(f"[GitHub Release] WARN {src_p.name}: {exc}", flush=True)
+    releases_skipped = 0
+    if pending_releases:
+        release_tag = f"assets-{bucket}-v1"
+        existing_cache = _get_existing_release_assets(repo_name, release_tag, f"{meta['title']} Large Asset Archive")
+        for aid, tier, src_p, rel_folder, rtag in pending_releases:
+            try:
+                _, did_up = upload_release_asset(repo_name, rtag, src_p, f"{meta['title']} Large Asset Archive", existing_cache=existing_cache)
+                if did_up:
+                    releases_uploaded += 1
+                    print(f"[GitHub Release] Uploaded {src_p.name} ({_fmt_bytes(src_p.stat().st_size)}) -> {repo_name}@{rtag}", flush=True)
+                else:
+                    releases_skipped += 1
+            except Exception as exc:
+                print(f"[GitHub Release] WARN {src_p.name}: {exc}", flush=True)
 
     return {
         "bucket": bucket,
         "repo": f"{GH_OWNER}/{repo_name}",
         "url": f"https://github.com/{GH_OWNER}/{repo_name}",
         "published": published_count,
+        "pruned": pruned_count,
         "releases_uploaded": releases_uploaded,
+        "releases_skipped": releases_skipped,
         "status": "pushed",
     }
 

@@ -46,31 +46,33 @@ CURATED_MODELS = [
 
 
 def parse_readme_license(model_name: str) -> tuple[str, str]:
-    """Read official README.md from Khronos repo to get exact per-model license and author."""
+    """Read official README.md Legal section from Khronos repo using strict most-restrictive precedence."""
     try:
         r = SESSION.get(f"{RAW_MODELS}{urllib.parse.quote(model_name)}/README.md", timeout=15)
         if not r.ok:
-            return "CC BY 4.0", "Khronos Group Contributors"
+            return "Unknown", "Khronos Group Contributors"
         txt = r.text
-        tl = txt.lower()
-        # Extract license cleanly
-        lic = "CC BY 4.0"
-        if "cc0" in tl or "public domain" in tl or "zero/1.0" in tl:
-            lic = "CC0 1.0"
-        elif "by-nc" in tl or "noncommercial" in tl:
+        sec = re.split(r"^##\s*(?:Legal|License)", txt, flags=re.M | re.I)
+        legal_txt = sec[-1] if len(sec) > 1 else txt
+        tl = legal_txt.lower()
+        # Most-restrictive license wins: NC / proprietary EULA / Stanford academic > BY-SA > CC BY > CC0
+        if any(k in tl for k in ("by-nc", "non-commercial", "noncommercial", "poser-eula", "stanford-graphics", "proprietary", "all rights reserved")):
             lic = "CC BY-NC"
         elif "by-sa" in tl or "sharealike" in tl:
             lic = "CC BY-SA 4.0"
-        elif "cc by 4" in tl or "cc-by-4" in tl or "by/4.0" in tl or "cc-by" in tl or "cc by" in tl:
+        elif any(k in tl for k in ("attribution 4.0", "by/4.0", "cc-by-4", "cc by 4", "cc-by", "cc by")):
             lic = "CC BY 4.0"
+        elif any(k in tl for k in ("zero v1.0", "zero/1.0", "cc0", "public domain")):
+            lic = "CC0 1.0"
         elif "apache" in tl or "mit license" in tl:
             lic = "Open Gov BY"
-        # Extract copyright/author line
-        m = re.search(r"(?:copyright|author|created by|donated by)[:\s]+([^\n]{3,90})", txt, re.IGNORECASE)
+        else:
+            lic = "Unknown"
+        m = re.search(r"(?:copyright|&copy;|author|created by|donated by)[:\s]+([^\n]{3,90})", legal_txt, re.IGNORECASE)
         author = m.group(1).strip(" *[]()") if m else "Khronos Group Contributors"
         return lic, author
     except Exception:
-        return "CC BY 4.0", "Khronos Group Contributors"
+        return "Unknown", "Khronos Group Contributors"
 
 
 def index_and_collect_khronos(download_limit: int = 20) -> dict[str, Any]:
