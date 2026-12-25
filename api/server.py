@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from api.nl_search import search_assets_db
+from api.scene_planner import plan_scene_from_prompt
 from database.db import get_conn, init_db, now_iso
 from licenses.policy import generate_asset_license_md
 from owal_config import CFG, LOCAL_ROOT, NAS_ROOT, nas_available
@@ -39,6 +40,13 @@ class CollectionCreate(BaseModel):
 
 class CollectionItemAdd(BaseModel):
     asset_id: str
+
+
+class ScenePlanRequest(BaseModel):
+    prompt: str
+    commercial_only: bool = True
+    target: str = "web"
+    max_assets: int = 16
 
 
 @app.get("/")
@@ -77,9 +85,9 @@ def get_stats():
             ).fetchall()
         ]
 
-        asset_total = conn.execute("SELECT COUNT(*) FROM assets").fetchone()[0]
+        asset_total = conn.execute("SELECT COUNT(*) FROM assets WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate')").fetchone()[0]
         asset_verified = conn.execute("SELECT COUNT(*) FROM assets WHERE download_status = 'verified'").fetchone()[0]
-        asset_rendered = conn.execute("SELECT COUNT(*) FROM assets WHERE render_verified = 1").fetchone()[0]
+        asset_rendered = conn.execute("SELECT COUNT(*) FROM assets WHERE download_status = 'verified' AND render_verified = 1").fetchone()[0]
         asset_github = conn.execute("SELECT COUNT(*) FROM assets WHERE github_status = 'published'").fetchone()[0]
         distinct_verified_providers = conn.execute(
             "SELECT COUNT(DISTINCT provider) FROM assets WHERE download_status = 'verified'"
@@ -526,6 +534,19 @@ def generate_credits(asset_ids: str | None = None):
         lines.append(f"  Credit   : {r['attribution']}")
         lines.append("")
     return "\n".join(lines)
+
+
+@app.post("/api/scene/plan")
+def plan_scene(payload: ScenePlanRequest):
+    """Decompose a natural-language scene description into matched verified GLBs + missing gap assets + CREDITS.txt."""
+    with get_conn() as conn:
+        return plan_scene_from_prompt(
+            conn,
+            prompt=payload.prompt,
+            commercial_only=payload.commercial_only,
+            target=payload.target,
+            max_assets=payload.max_assets,
+        )
 
 
 @app.get("/api/city-tiles")

@@ -28,6 +28,30 @@ CF_WRAPPER = Path("D:/CodexData/Home/credentials/cloudflare_dpapi.py")
 CF_ACCOUNT_ID = "b1d321ac1cbf215e528bf480467baac2"
 PAGES_PROJECT = "openworld-assets"
 
+# Hand-curated showcase heroes shown on Row 1-3 in default "Featured" sort
+CURATED_HERO_IDS = [
+    "kr_dgk_changdeokgung_injeongjeon_jeongj_15114624",  # 1. Changdeokgung Injeongjeon (UNESCO)
+    "kr_culture_00104084",                               # 2. Empress Sunjong's 1919 Imperial Daimler
+    "si3d_command_module_apollo_11_comman",              # 3. Apollo 11 Command Module (Smithsonian CC0)
+    "kr_dgk_heunginjimun_15114594",                      # 4. Heunginjimun (Dongdaemun) Fortress Gate
+    "jp_plateau_tokyo_533945",                           # 5. Tokyo Shinjuku & Shibuya LoD2 3D City
+    "khs_gyeongbokgung_gyeonghoeru",                     # 6. Gyeongbokgung Gyeonghoeru Pavilion
+    "nasa_mars_2020_perseverance_rover",                 # 7. NASA Mars 2020 Perseverance Rover
+    "kr_culture_00015477",                               # 8. Jeju Mokgwana Gyullimdang Pavilion
+    "kr_culture_00104151",                               # 9. M4A3E8 Sherman Medium Tank
+    "kr_dgk_sajikdan_15115297",                          # 10. Sajikdan Royal Altar Main Gate
+    "kr_culture_00104150",                               # 11. Culture Station Seoul 284
+    "ph_model_korean_public_payphone_01",                # 12. Korean Public Payphone (1990s Retro)
+    "kr_culture_00104148",                               # 13. Mika3-161 Steam Locomotive
+    "kr_culture_00104083",                               # 14. Emperor Sunjong's 1918 Imperial Cadillac
+    "khs_gyeongbokgung_gwanghwamun_woldae",              # 15. Gyeongbokgung Gwanghwamun & Woldae
+    "kr_culture_00020962",                               # 16. Suwon Hwaseong Geojunggi Crane
+    "kr_dgk_gyeongbokgung_west_wing_15115254",           # 17. Gyeongbokgung Hamhwadang West Corridor
+    "kr_dgk_jongmyo_yeongnyeongjeon_15114584",           # 18. Jongmyo Yeongnyeongjeon Hall
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 19. Marble Bust of Emperor Augustus (CC BY-SA)
+]
+CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
+
 SENSITIVE_PATTERNS = [
     r"10\.100\.32\.231",
     r"\\\\10\.100\.",
@@ -187,6 +211,8 @@ def _build_public_data() -> dict[str, Any]:
                 "bounding_box": bbox,
                 "quality_score": float(a.get("quality_score") or 0),
                 "game_ready_score": float(a.get("game_ready_score") or 0),
+                "featured_rank": CURATED_HERO_RANK.get(aid, 9999),
+                "render_verified": bool(a.get("render_verified")),
                 "download_status": a.get("download_status", "indexed"),
                 "checksum": a.get("checksum", ""),
                 "tags": tags,
@@ -228,24 +254,40 @@ def _build_public_data() -> dict[str, Any]:
                 "auto_collect_allowed": bool(s.get("auto_collect_allowed")),
             })
 
-        # 3. Stats
+        # 3. Stats (strictly scoped to publishable public assets — never includes quarantined RED items)
         total_indexed = len(pub_assets)
         dl_verified = sum(1 for a in pub_assets if a["download_status"] == "verified")
-        render_verified = conn.execute(
-            "SELECT COUNT(*) FROM assets WHERE download_status = 'verified' AND render_verified = 1"
-        ).fetchone()[0]
+        render_verified = sum(
+            1 for a in pub_assets
+            if a["download_status"] == "verified" and a.get("render_verified")
+        )
         gh_pub = sum(1 for a in pub_assets if a["github_status"] == "published")
         dist_provs = len({a["provider"] for a in pub_assets if a["download_status"] == "verified"})
         city_tiles = conn.execute("SELECT COUNT(*) FROM city_tiles").fetchone()[0]
 
         by_cat = [dict(r) for r in conn.execute(
-            "SELECT category, COUNT(*) AS total FROM assets WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate') GROUP BY category ORDER BY total DESC"
+            """
+            SELECT category, COUNT(*) AS total FROM assets
+            WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate')
+              AND license_bucket IN ('cc0', 'public_domain', 'cc_by', 'kogl1', 'cc_by_sa')
+            GROUP BY category ORDER BY total DESC
+            """
         ).fetchall()]
         by_country = [dict(r) for r in conn.execute(
-            "SELECT country, COUNT(*) AS total FROM assets WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate') GROUP BY country ORDER BY total DESC"
+            """
+            SELECT country, COUNT(*) AS total FROM assets
+            WHERE download_status NOT IN ('excluded_render_quality', 'excluded_duplicate')
+              AND license_bucket IN ('cc0', 'public_domain', 'cc_by', 'kogl1', 'cc_by_sa')
+            GROUP BY country ORDER BY total DESC
+            """
         ).fetchall()]
         gh_repos = [dict(r) for r in conn.execute(
-            "SELECT github_repo, license_bucket, COUNT(*) AS asset_count FROM assets WHERE github_status = 'published' GROUP BY github_repo ORDER BY asset_count DESC"
+            """
+            SELECT github_repo, license_bucket, COUNT(*) AS asset_count FROM assets
+            WHERE github_status = 'published'
+              AND license_bucket IN ('cc0', 'public_domain', 'cc_by', 'kogl1', 'cc_by_sa')
+            GROUP BY github_repo ORDER BY asset_count DESC
+            """
         ).fetchall()]
 
         stats = {
@@ -332,7 +374,7 @@ def build_pages_dist() -> dict[str, Any]:
     html = html.replace('href="/api/credits"', 'href="/data/credits.txt"')
     html = html.replace(
         '<a href="/docs" target="_blank" rel="noopener" class="btn-outline btn-sm">REST API 문서</a>',
-        f'<a href="/" class="btn-outline btn-sm">스샷 갤러리</a>\n          <a href="/data/gallery.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON 카탈로그</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub 허브</a>',
+        f'<button type="button" class="btn-outline btn-sm" id="btn-lang-toggle" aria-label="Language">EN / KO</button>\n          <a href="/" class="btn-outline btn-sm" data-i18n="nav_gallery">스샷 갤러리</a>\n          <a href="/data/gallery.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub</a>',
     )
     html = html.replace("<h3>로컬 및 NAS 저장 위치</h3>", "<h3>GitHub 공개 저장소 및 원출처</h3>")
     html = html.replace("다운로드 대기열", "GitHub 저장소 열기")
@@ -378,6 +420,7 @@ def build_pages_dist() -> dict[str, Any]:
             "attribution": a["attribution"],
             "triangles": a["triangles"],
             "quality_score": a["quality_score"],
+            "featured_rank": a.get("featured_rank", 9999),
             "tags": a["tags"],
             "github_url": a["github_url"],
             "license_md_url": f"https://github.com/{gh_repo}/blob/main/{gh_path}/LICENSE.md" if (gh_repo and gh_path) else "",

@@ -10,6 +10,7 @@ except ImportError:
     from mcp.server.fastmcp import FastMCP as _MCPServer
 
 from api.nl_search import search_assets_db
+from api.scene_planner import plan_scene_from_prompt
 from database.db import get_conn, init_db, now_iso
 
 init_db()
@@ -88,6 +89,25 @@ def generate_credits_txt(asset_ids: list[str]) -> str:
     for r in rows:
         lines.append(f"- {r['name']} ({r['asset_id']}): {r['attribution']} [{r['license']} | {r['license_url']}]")
     return "\n".join(lines)
+
+
+@mcp.tool()
+def plan_3d_scene(
+    prompt: str,
+    commercial_only: bool = True,
+    target: str = "web",
+    max_assets: int = 16,
+) -> str:
+    """Turn a natural-language 3D world description (Korean or English) into a playable scene assembly plan: matches verified catalog GLB assets first, identifies missing gap assets to generate, and produces auto CREDITS.txt."""
+    with get_conn() as conn:
+        plan = plan_scene_from_prompt(
+            conn,
+            prompt=prompt,
+            commercial_only=commercial_only,
+            target=target,
+            max_assets=max_assets,
+        )
+    return json.dumps(plan, ensure_ascii=False, indent=2)
 
 
 @mcp.tool()

@@ -1,5 +1,5 @@
 # OpenWorld Asset Library — Master CREDITS.txt
-# Generated: 2026-12-25T05:56:32Z
+# Generated: 2026-12-25T06:18:08Z
 # Verified Downloaded Assets: 1415
 ========================================================================================
 
@@ -223,7 +223,7 @@
   URL      : https://3d.si.edu/
   Credit   : 'Figure of a Dancer' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
 
-[kr_culture_00015477] Korea Culture 3D Asset (00015477) - 제주목관아 - 귤림당 (제주목관아 - 귤림당)
+[kr_culture_00015477] Jeju Mokgwana — Gyullimdang Pavilion (Joseon Heritage) (제주목관아 귤림당 (조선 전통 누정))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000015477&pageNo=1&category=D01
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D Asset (00015477) - 제주목관아 - 귤림당'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000015477&pageNo=1&category=D01 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -233,7 +233,7 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000021033&pageNo=1&category=D01
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D Asset (00021033) - 수원화성행궁-관목'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000021033&pageNo=1&category=D01 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00020962] Korea Culture 3D Asset (00020962) - 수원화성행궁-거중기 (수원화성행궁-거중기)
+[kr_culture_00020962] Suwon Hwaseong Geojunggi (Joseon Pulley Crane) (수원화성행궁 거중기 (정약용 설계))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000020962&pageNo=1&category=D01
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D Asset (00020962) - 수원화성행궁-거중기'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000020962&pageNo=1&category=D01 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -1968,7 +1968,7 @@
   URL      : https://polyhaven.com/a/ladder_sectioned_01
   Credit   : 'Ladder Sectioned 01' by MP via Poly Haven (https://polyhaven.com/a/ladder_sectioned_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
 
-[ph_model_korean_public_payphone_01] Korean Public Payphone 01 (Korean Public Payphone 01 (환경소품))
+[ph_model_korean_public_payphone_01] Korean Public Payphone (1990s Retro PBR Scan) (한국 공중전화기 (1990년대 레트로 PBR))
   Provider : Poly Haven | License: CC0 1.0 Universal (cc0)
   URL      : https://polyhaven.com/a/korean_public_payphone_01
   Credit   : 'Korean Public Payphone 01' by UM JOORIN via Poly Haven (https://polyhaven.com/a/korean_public_payphone_01) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
@@ -2828,7 +2828,7 @@
   URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor.glb
   Credit   : 'NASA Mars Global Surveyor' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%20Global%20Surveyor/Mars%20Global%20Surveyor.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
 
-[nasa_mars_2020_perseverance_rover] NASA Mars 2020 Perseverance Rover (NASA Mars 2020 Perseverance Rover 우주선/탐사선)
+[nasa_mars_2020_perseverance_rover] NASA Mars 2020 Perseverance Rover (NASA 화성 퍼서비어런스 로버)
   Provider : NASA 3D Resources | License: NASA Public Domain (Media Usage Guidelines) (public_domain)
   URL      : https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb
   Credit   : 'NASA Mars 2020 Perseverance Rover' courtesy of NASA / JPL / Goddard Space Flight Center / NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources/blob/master/3D%20Models/Mars%202020%20Perseverance%20Rover/Mars%202020%20Perseverance%20Rover.glb) — NASA Public Domain (Media Usage Guidelines) (https://www.nasa.gov/nasa-brand-center/images-and-media/). Does not imply endorsement.
@@ -4473,7 +4473,7 @@
   URL      : https://commons.wikimedia.org/wiki/File:Bust_of_Marcus_Aurelus-MAHG_19050-High_poly-001.stl
   Credit   : Bust of Marcus Aurelius (MAHG 19050) by Rama via Wikimedia Commons, licensed under CC BY-SA 3.0 FR (https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en).
 
-[wiki_sa_bust_of_augustus_mahg_009164_high_po] Bust of Augustus-MAHG 009164-High poly (Bust of Augustus-MAHG 009164-High poly (Wikimedia CC BY-SA 박물관 조각상))
+[wiki_sa_bust_of_augustus_mahg_009164_high_po] Marble Bust of Emperor Augustus (MAHG Museum Scan) (아우구스투스 황제 대리석 흉상 (제네바 박물관))
   Provider : Wikimedia Commons 3D Archive | License: CC BY-SA 3.0 FR (cc_by_sa)
   URL      : https://commons.wikimedia.org/wiki/File:Bust_of_Augustus-MAHG_009164-High_poly.stl
   Credit   : Bust of Augustus (MAHG 009164) by Rama via Wikimedia Commons, licensed under CC BY-SA 3.0 FR (https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en).
@@ -5323,7 +5323,7 @@
   URL      : https://3d.si.edu/
   Credit   : 'Supernova 1987A' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
 
-[si3d_command_module_apollo_11_comman] Command Module, Apollo 11 (Command Module, Apollo 11 (스미소니언 우주 캡슐))
+[si3d_command_module_apollo_11_comman] Apollo 11 Command Module "Columbia" (Smithsonian 3D) (아폴로 11호 사령선 컬럼비아 (스미소니언))
   Provider : Smithsonian Institution 3D Digitization | License: CC0 1.0 Universal (cc0)
   URL      : https://3d.si.edu/
   Credit   : 'Command Module, Apollo 11' by Smithsonian Institution Digitization Program Office via Smithsonian Institution 3D Digitization (https://3d.si.edu/) — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). No attribution required; credited for provenance.
@@ -5363,7 +5363,7 @@
   URL      : https://www.data.go.kr/data/15115252/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Gyeongbokgung East Wing 15115252 (15115252)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15115252/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_gyeongbokgung_west_wing_15115254] Korea Heritage Gyeongbokgung West Wing 15115254 (15115254) (국가유산청_경복궁 함화당서행각 실측모델링)
+[kr_dgk_gyeongbokgung_west_wing_15115254] Gyeongbokgung Palace — Hamhwadang West Corridor (3D Scan) (경복궁 함화당 서행각 실측모델링)
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15115254/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Gyeongbokgung West Wing 15115254 (15115254)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15115254/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5433,7 +5433,7 @@
   URL      : https://www.data.go.kr/data/15115299/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Sajikdan 15115299 (15115299)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15115299/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_sajikdan_15115297] Korea Heritage Sajikdan 15115297 (15115297) (국가유산청_사직단 대문 실측모델링)
+[kr_dgk_sajikdan_15115297] Sajikdan Royal Altar — Main Gate (3D Measured Scan) (사직단 대문 실측모델링 (사적))
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15115297/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Sajikdan 15115297 (15115297)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15115297/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5668,13 +5668,13 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104080&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104080) - 장삼'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104080&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104084] Korea Culture 3D (00104084) - 국가등록문화재 순종황후어차(純宗皇后御車) (국가등록문화재 순종황후어차(純宗皇后御車))
+[kr_culture_00104084] Empress Sunjong's 1919 Imperial Daimler Motorcar (국가등록문화재 순종황후어차 (1919 다임러))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104084&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104084) - 국가등록문화재 순종황후어차(純宗皇后御車)'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104084&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
 [kr_culture_00104123] Korea Culture 3D (00104123) - 강철비 정우성 의상 (강철비 정우성 의상)
-  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: Quarantined — Third-Party Film/Actor Rights Risk (Portal KOGL Review Required) (red_noncommercial)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104123&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104123) - 강철비 정우성 의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104123&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
@@ -5689,26 +5689,26 @@
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104125) - 묘덕의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104125&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
 [kr_culture_00104127] Korea Culture 3D (00104127) - 사도 송강호 의상 (사도 송강호 의상)
-  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: Quarantined — Third-Party Film/Actor Rights Risk (Portal KOGL Review Required) (red_noncommercial)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104127&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104127) - 사도 송강호 의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104127&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
 [kr_culture_00104131] Korea Culture 3D (00104131) - 스캔들 이미숙 의상 (스캔들 이미숙 의상)
-  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: Quarantined — Third-Party Film/Actor Rights Risk (Portal KOGL Review Required) (red_noncommercial)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104131&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104131) - 스캔들 이미숙 의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104131&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
 [kr_culture_00104141] Korea Culture 3D (00104141) - 친구 장동건 의상 (친구 장동건 의상)
-  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: Quarantined — Third-Party Film/Actor Rights Risk (Portal KOGL Review Required) (red_noncommercial)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104141&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104141) - 친구 장동건 의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104141&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
 [kr_culture_00104146] Korea Culture 3D (00104146) - 만추 현빈 의상 (만추 현빈 의상)
-  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
+  Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: Quarantined — Third-Party Film/Actor Rights Risk (Portal KOGL Review Required) (red_noncommercial)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104146&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104146) - 만추 현빈 의상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104146&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104151] Korea Culture 3D (00104151) - M4A3E8 셔먼 (M4A3E8 셔먼)
+[kr_culture_00104151] M4A3E8 Sherman Medium Tank (3D Measured Scan) (M4A3E8 셔먼 전차 (실측 3D 스캔))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104151&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104151) - M4A3E8 셔먼'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104151&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5918,7 +5918,7 @@
   URL      : https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/AVIFTest/forest_house.glb
   Credit   : Forest House by peachyroyalty — Non-Commercial Only (CC BY-NC 4.0)
 
-[kr_culture_00104148] Korea Culture 3D (00104148) - 미카3 증기기관차 161호 (미카3 증기기관차 161호)
+[kr_culture_00104148] Mika3-161 Steam Locomotive (Registered Heritage) (미카3 증기기관차 161호 (국가등록문화재))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104148&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104148) - 미카3 증기기관차 161호'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104148&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5928,7 +5928,7 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104149&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104149) - 대통령 전용객차'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104149&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104150] Korea Culture 3D (00104150) - 문화역서울284 (문화역서울284)
+[kr_culture_00104150] Culture Station Seoul 284 (Historic Seoul Station) (문화역서울284 (구 서울역사))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104150&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104150) - 문화역서울284'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104150&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5953,12 +5953,12 @@
   URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324982057981
   Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Gyeonghoeru Pond Island & Stone Bridges'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324982057981 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[khs_gyeongbokgung_gyeonghoeru] Gyeongbokgung Palace Gyeonghoeru Pavilion (National Treasure) (국보 경복궁 경회루)
+[khs_gyeongbokgung_gyeonghoeru] Gyeongbokgung Palace — Gyeonghoeru Pavilion (National Treasure) (국보 경복궁 경회루)
   Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324387057553
   Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Palace Gyeonghoeru Pavilion (National Treasure)'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13984207324387057553 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[khs_gyeongbokgung_gwanghwamun_woldae] Gyeongbokgung Gwanghwamun Woldae Terrace Complex (경복궁 광화문 월대 일원)
+[khs_gyeongbokgung_gwanghwamun_woldae] Gyeongbokgung Palace — Gwanghwamun Gate & Woldae Terrace (경복궁 광화문 및 월대 일원)
   Provider : 대한민국 국가유산청 (Korea Heritage Service) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084136100041
   Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Gwanghwamun Woldae Terrace Complex'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084136100041 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -5968,7 +5968,7 @@
   URL      : https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084127100040
   Credit   : 본 저작물은 '대한민국 국가유산청 (Korea Heritage Service)'에서 작성하여 공공누리 제1유형으로 개방한 'Gyeongbokgung Palace Gwanghwamun Gate'(국가유산청 (Korea Heritage Service))을(를) 이용하였으며, 원본은 https://digital.khs.go.kr/record/recordDetail3D.do?ichDataUid=13928228084127100040 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[jp_plateau_tokyo_533945] Tokyo PLATEAU 3D City Tile — Shinjuku / Shibuya / Chiyoda Center (533945) (일본 국토교통성 PLATEAU 3D 도시 타일 — 도쿄 신주쿠·시부야·지요다 도심 (533945))
+[jp_plateau_tokyo_533945] Tokyo Shinjuku & Shibuya 3D City Tile (MLIT PLATEAU LoD2) (도쿄 신주쿠·시부야 실사 3D 도시 (일본 국토교통성 PLATEAU))
   Provider : Japan MLIT Project PLATEAU (国土交通省) | License: CC BY 4.0 (cc_by)
   URL      : https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020
   Credit   : 'Tokyo PLATEAU 3D City Tile — Shinjuku / Shibuya / Chiyoda Center (533945)' by Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU) (Japan MLIT Project PLATEAU (国土交通省), https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020) is licensed under CC BY 4.0 (https://www.mlit.go.jp/plateau/site-policy/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
@@ -6128,7 +6128,7 @@
   URL      : https://www.data.go.kr/data/15114574/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Jongmyo 15114574 (15114574)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114574/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_jongmyo_yeongnyeongjeon_15114584] Korea Heritage Jongmyo Yeongnyeongjeon 15114584 (15114584) (국가유산청_종묘 영녕전 실측모델링)
+[kr_dgk_jongmyo_yeongnyeongjeon_15114584] Jongmyo Royal Shrine — Yeongnyeongjeon Hall (UNESCO 3D Scan) (종묘 영녕전 실측모델링 (유네스코 세계유산))
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15114584/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Jongmyo Yeongnyeongjeon 15114584 (15114584)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114584/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -6403,7 +6403,7 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000103998&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00103998) - 직지심체요절'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000103998&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104083] Korea Culture 3D (00104083) - 국가등록문화재 순종어차(純宗御車) (국가등록문화재 순종어차(純宗御車))
+[kr_culture_00104083] Emperor Sunjong's 1918 Imperial Cadillac Motorcar (국가등록문화재 순종어차 (1918 캐딜락))
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104083&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104083) - 국가등록문화재 순종어차(純宗御車)'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104083&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -6448,7 +6448,7 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104126&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104126) - 제18회 국제영화예술상 트로피(1976년)'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104126&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104129] Korea Culture 3D (00104129) - 1973년 10회 조선일보영화상 여우조연상 최정민 (1973년 10회 조선일보영화상 여우조연상 최정민)
+[kr_culture_00104129] 1973 10th Chosun Ilbo Film Award Trophy (Best Supporting Actress) (1973년 제10회 조선일보영화상 여우조연상 트로피)
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104129&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104129) - 1973년 10회 조선일보영화상 여우조연상 최정민'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104129&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -6518,7 +6518,7 @@
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104145&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104145) - 1991년 제11회 영평상'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104145&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_culture_00104147] Korea Culture 3D (00104147) - 제3회 핑크리봉상 트로피(1968년) 편곡상 이철혁 (제3회 핑크리봉상 트로피(1968년) 편곡상 이철혁)
+[kr_culture_00104147] 1968 3rd Pink Ribbon Film Award Trophy (Best Arrangement) (1968년 제3회 핑크리봉상 편곡상 트로피)
   Provider : 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104147&pageNo=1&category=0000007656
   Credit   : 본 저작물은 '한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Culture 3D (00104147) - 제3회 핑크리봉상 트로피(1968년) 편곡상 이철혁'(한국문화정보원 (KCISA) / 문화체육관광부)을(를) 이용하였으며, 원본은 https://www.culture.go.kr/data/rlstdat/rlstdatDtlView.do?clrcsId=DCM00000000000104147&pageNo=1&category=0000007656 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -6858,7 +6858,7 @@
   URL      : https://www.data.go.kr/data/15114638/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Changdeokgung Injeongjeon West C 15114638 (15114638)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114638/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_changdeokgung_injeongjeon_jeongj_15114624] Korea Heritage Changdeokgung Injeongjeon Jeongj 15114624 (15114624) (국가유산청_창덕궁 인정전 실측모델링)
+[kr_dgk_changdeokgung_injeongjeon_jeongj_15114624] Changdeokgung Palace — Injeongjeon Hall (UNESCO 3D Scan) (창덕궁 인정전 실측모델링 (국보))
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15114624/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Changdeokgung Injeongjeon Jeongj 15114624 (15114624)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114624/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -6873,7 +6873,7 @@
   URL      : https://www.data.go.kr/data/15114683/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Changuimun 15114683 (15114683)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114683/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_heunginjimun_15114594] Korea Heritage Heunginjimun 15114594 (15114594) (국가유산청_흥인지문 실측모델링)
+[kr_dgk_heunginjimun_15114594] Heunginjimun (Dongdaemun) Fortress Gate & Wall (3D Scan) (흥인지문(동대문) 실측모델링 (보물 제1호))
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15114594/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Heunginjimun 15114594 (15114594)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15114594/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)

@@ -50,10 +50,9 @@ Workflow:
 When you need real-world 3D models (architecture, heritage, cities, vehicles, furniture, props, PBR materials), first query the OpenWorld Asset Library catalogs (`https://raw.githubusercontent.com/totokim222111/openworld-asset-library/main/catalog/master_catalog.json` and its license-bucket `catalog.json` files). Prefer `cc0`, `public_domain`, `kogl1`, or `cc_by` for commercial projects; keep `cc_by_sa` only in ShareAlike-compatible projects. Always append used assets' `attribution` and `license_url` to `CREDITS.txt`.
 ```
 
-### 4. Visual Asset Gallery (`pages.dev`)
+### 4. Visual Asset Gallery & ✨ AI World Builder (`pages.dev` — KO / EN Bilingual)
 
-Prefer browsing thumbnails visually before asking your AI to pull specific `asset_id`s?
-Open **[https://openworld-assets.pages.dev](https://openworld-assets.pages.dev)** to browse all **1405** audited assets with studio screenshots, 4-angle turntables, license filters, direct GitHub/GLB download links, and one-click AI prompt copy.
+Open **[https://openworld-assets.pages.dev](https://openworld-assets.pages.dev)** (`KO | EN` auto-detected) to browse all **1400** curated, license-audited assets with studio screenshots, 4-angle turntables, direct GitHub/GLB download links, and the **✨ AI World Builder** (describe any scene in plain Korean/English → matches verified catalog GLBs at $0 cost → isolates missing gap assets → copies a playable Three.js/WebXR assembly prompt + `CREDITS.txt`).
 
 ---
 
@@ -66,7 +65,7 @@ Every published asset is individually verified against its upstream license. Non
 | `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **463** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc0/main/catalog.json) | CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset. |
 | `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **217** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-public-domain/main/catalog.json) | Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement. |
 | `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **179** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by/main/catalog.json) | CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`). |
-| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **490** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-kogl1/main/catalog.json) | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
+| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **485** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-kogl1/main/catalog.json) | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
 | `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **56** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by-sa/main/catalog.json) | CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`). |
 
 > **Strict Quarantine Policy (`RED / Non-Commercial / Proprietary EULA / Unknown`)**: Excluded from all public GitHub asset repositories and excluded from commercial AI API search by default.
@@ -76,7 +75,7 @@ Every published asset is individually verified against its upstream license. Non
 - **Global Data Providers Investigated**: **190** across 21 global regions
 - **Download-Verified Providers**: **159** | **Commercially Usable Providers**: **112**
 - **Total Indexed Individual Assets**: **4,508**
-- **Publicly Published & License-Audited Assets**: **1405** (all 100% studio-render verified)
+- **Publicly Published & License-Audited Assets**: **1400** (all 100% studio-render verified)
 - **Optimization Tiers**: `SOURCE` (lossless archive) · `MASTER` · `DESKTOP` (up to 4K) · `WEB` (1K–2K Meshopt GLB) · `VR` (Quest 2 WebXR drawcall-joined GLB) · `COLLISION` (low-poly collider)
 
 ## Platform Components (Self-Host / Local API & MCP)
@@ -84,11 +83,11 @@ Every published asset is individually verified against its upstream license. Non
 1. **Global Source Discovery (`sources/`)**: 21-region native-language verified provider registry (`catalog/global_sources_verified.json`).
 2. **Modular Collectors (`collectors/`)**: Korea Heritage (`data.go.kr`, `culture.go.kr`, KHS — KOGL Type 1), Japan MLIT Project PLATEAU, Smithsonian 3D Open Access, NASA 3D Resources, Poly Haven, ambientCG, Google Scanned Objects, Three D Scans, Netherlands 3DBAG, Khronos glTF Samples (strict legal parser), Babylon.js/Three.js verified assets, Wikimedia Commons & OpenGameArt (CC BY-SA).
 3. **Multi-Tier Optimizer & RTX Studio Renderer (`converters/`)**: `glTF-Transform` + `Meshoptimizer` + `Sharp` + `trimesh` + headless Blender 4.4 Cycles RTX OPTIX (`render_preview_bpy.py`) 800×600 hero & 4-angle turntable renderer.
-4. **AI Agent REST API & MCP Server (`api/`)**: Bilingual Korean/English natural-language query parser (`GET /api/assets/search?q=...`) + Model Context Protocol server (`api/mcp_server.py`).
-5. **Cloudflare Pages Visual Gallery (`pages_deploy/`)**: Fast static screenshot + link + AI-prompt gallery deployed to https://openworld-assets.pages.dev.
+4. **AI Agent REST API, Scene Planner & MCP Server (`api/`)**: Bilingual Korean/English natural-language search (`GET /api/assets/search?q=...`), natural-language 3D scene assembly planner (`POST /api/scene/plan`), and Model Context Protocol server (`api/mcp_server.py` with `search_3d_assets`, `plan_3d_scene`, `generate_credits_txt`).
+5. **Cloudflare Pages Bilingual Gallery & AI World Builder (`pages_deploy/`)**: Fast `KO | EN` static screenshot gallery + interactive scene-matching prompt builder deployed to https://openworld-assets.pages.dev.
 
 ## License Separation Notice
 
 Platform software code in this repository is licensed under the **MIT License** (`LICENSE`). All individual 3D assets belong to their original creators/institutions and are governed strictly by their individual licenses documented in each sibling repository's `LICENSE.md` and `CREDITS.txt`.
 
-*Updated: 2026-12-25 06:09 UTC*
+*Updated: 2026-12-25 06:28 UTC*

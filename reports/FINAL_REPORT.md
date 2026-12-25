@@ -1,6 +1,6 @@
 # OpenWorld Asset Library — 최종 구축 및 검증 보고서
 
-- **생성 시각**: 2026-12-25T06:09:43Z
+- **생성 시각**: 2026-12-25T06:28:18Z
 - **로컬 프로젝트 루트**: `./OpenWorldAssetLibrary`
 - **NAS 아카이브 루트**: `\\<NAS_HOST>\3d_assets\OpenWorldAssetLibrary` (가용 600 GB / 연결: `정상`)
 - **허브 GitHub 저장소**: https://github.com/totokim222111/openworld-asset-library
@@ -18,7 +18,7 @@
 | 실증 다운로드·최적화 제공처 수 | 10곳 이상 | **19곳** | 초과 달성 |
 | 실제 고품질 에셋 확보·검증 | 100개 목표 | **1415개** | 달성 |
 | 실제 WebGL 렌더링 성공률 | 실렌더 검증 | **1415/1415 (100.0%)** | 검증 완료 |
-| 라이선스별 공개 GitHub 저장소 분리 | 분리 업로드 | **5개 라이선스 저장소 + 1개 허브 (1405개 게시)** | 완료 |
+| 라이선스별 공개 GitHub 저장소 분리 | 분리 업로드 | **5개 라이선스 저장소 + 1개 허브 (1400개 게시)** | 완료 |
 | Phase 5 실사용 4대 Three.js 데모 월드 | 4종 실구축 | **4종 전체 구현·WebGL 시각 검수 완료** | 완료 |
 
 ---
@@ -306,25 +306,25 @@
 ### 등급별 분포
 | 등급 | 전체 색인 | 다운로드·최적화 완료 |
 | :--- | ---: | ---: |
-| **GREEN** | 4,144 | 1,349 |
-| **RED** | 277 | 10 |
+| **GREEN** | 4,139 | 1,344 |
+| **RED** | 282 | 15 |
 | **YELLOW** | 87 | 56 |
 
 ### 라이선스 버킷별 분류 및 공개 저장소 업로드 현황
 | 라이선스 버킷 | 전체 색인 | 검증 완료 | GitHub 공개 게시 |
 | :--- | ---: | ---: | ---: |
-| `kogl1` | 1,251 | 490 | 490 |
+| `kogl1` | 1,246 | 485 | 485 |
 | `cc0` | 1,197 | 463 | 463 |
 | `public_domain` | 624 | 217 | 217 |
 | `cc_by` | 1,072 | 179 | 179 |
 | `cc_by_sa` | 87 | 56 | 56 |
-| `red_noncommercial` | 10 | 10 | 0 |
+| `red_noncommercial` | 15 | 15 | 0 |
 | `unknown` | 267 | 0 | 0 |
 
 ### 라이선스별 공개 GitHub 저장소
 | 라이선스 버킷 | 공개 저장소 | 게시된 에셋 수 |
 | :--- | :--- | ---: |
-| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **490** |
+| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **485** |
 | `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **463** |
 | `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **217** |
 | `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **179** |

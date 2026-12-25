@@ -449,9 +449,16 @@ function renderStats() {
   document.getElementById('nav-count-sources').textContent = fmtNum(stats.sources.total);
 
   const nasEl = document.getElementById('status-nas');
-  nasEl.innerHTML = `<span class="dot green"></span> Cloudflare Pages 라이브 공개`;
-  const rate = stats.assets.downloaded_verified > 0 ? Math.round((stats.assets.render_verified / stats.assets.downloaded_verified) * 100) : 0;
-  document.getElementById('status-render-rate').textContent = `WebGL 렌더 검증 ${stats.assets.render_verified}/${stats.assets.downloaded_verified} (${rate}%)`;
+  const isEn = state.lang === 'en';
+  nasEl.innerHTML = isEn
+    ? `<span class="dot green"></span> Cloudflare Pages Live`
+    : `<span class="dot green"></span> Cloudflare Pages 라이브 공개`;
+  const rate = stats.assets.downloaded_verified > 0
+    ? Math.min(100, Math.round((stats.assets.render_verified / stats.assets.downloaded_verified) * 100))
+    : 0;
+  document.getElementById('status-render-rate').textContent = isEn
+    ? `Studio Render Verified ${stats.assets.render_verified}/${stats.assets.downloaded_verified} (${rate}%)`
+    : `스튜디오 렌더 검증 ${stats.assets.render_verified}/${stats.assets.downloaded_verified} (${rate}%)`;
 
   // Category sidebar
   const catEl = document.getElementById('category-list');
@@ -523,7 +530,9 @@ function filterAndRankAssets() {
       if (kwScore === 0) continue;
     }
 
-    const base = (a.download_status === 'verified' ? 1000 : 0) + (a.github_status === 'published' ? 200 : 0) + (a.quality_score || 0) + kwScore;
+    const featBoost = (a.featured_rank && a.featured_rank < 100) ? (5000 - a.featured_rank * 50) : 0;
+    const lowPolyPenalty = (a.triangles > 0 && a.triangles < 300 && a.category !== 'pbr_material') ? -300 : 0;
+    const base = featBoost + lowPolyPenalty + (a.download_status === 'verified' ? 1000 : 0) + (a.github_status === 'published' ? 200 : 0) + (a.quality_score || 0) + kwScore;
     scored.push({ a, score: base });
   }
 
@@ -1033,11 +1042,58 @@ function bindEvents() {
     const u = getVariantUrl(state.currentAsset, 'WEB') || getVariantUrl(state.currentAsset, 'VR') || state.currentAsset.source_url;
     if (u) window.open(u, '_blank', 'noopener');
   });
+
+  const langBtn = document.getElementById('btn-lang-toggle');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'ko' : 'en';
+      try { localStorage.setItem('owal_lang', state.lang); } catch (_) {}
+      applyDashboardLang();
+      renderStats();
+      loadAssets();
+    });
+  }
+}
+
+function applyDashboardLang() {
+  const isEn = state.lang === 'en';
+  document.documentElement.lang = state.lang;
+  const langBtn = document.getElementById('btn-lang-toggle');
+  if (langBtn) langBtn.textContent = isEn ? 'KO 한국어' : 'EN English';
+  const navMap = {
+    catalog: isEn ? 'Asset Catalog' : '에셋 카탈로그',
+    verified: isEn ? 'Verified & Optimized' : '검증·최적화 완료',
+    sources: isEn ? 'Global Providers' : '글로벌 제공처',
+    collections: isEn ? 'Favorites & Collections' : '즐겨찾기·컬렉션',
+    queue: isEn ? 'Pipeline Log' : '수집·변환 대기열',
+    demos: isEn ? 'Demo Worlds' : '실증 데모 월드',
+  };
+  document.querySelectorAll('.rail-nav .nav-item').forEach((btn) => {
+    const span = btn.querySelector('span:first-child');
+    if (span && navMap[btn.dataset.view]) span.textContent = navMap[btn.dataset.view];
+  });
+  const si = document.getElementById('search-input');
+  if (si) {
+    si.placeholder = isEn
+      ? 'Natural language search: commercial Japanese traditional house, WebXR vehicle under 50K polys, attribution-free furniture...'
+      : '자연어 검색 예: 상업적으로 사용 가능한 일본 전통 가옥, WebXR 5만 폴리곤 이하 차량, 출처 표시 없는 가구...';
+  }
+  const galLink = document.querySelector('[data-i18n="nav_gallery"]');
+  if (galLink) galLink.textContent = isEn ? 'Gallery' : '스샷 갤러리';
+  const crBtn = document.getElementById('btn-export-credits');
+  if (crBtn) crBtn.textContent = isEn ? 'Copy Credits' : '출처 일괄 복사';
 }
 
 async function boot() {
+  const pLang = new URLSearchParams(location.search).get('lang');
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('owal_lang'); } catch (_) {}
+  state.lang = (pLang === 'en' || pLang === 'ko')
+    ? pLang
+    : ((savedLang === 'en' || savedLang === 'ko') ? savedLang : ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en'));
   loadLocalCollections();
   bindEvents();
+  applyDashboardLang();
 
   const [stats, assets, sources, queue, creditsText] = await Promise.all([
     fetch('/data/stats.json').then((r) => r.json()),

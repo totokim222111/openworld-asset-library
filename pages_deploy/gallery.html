@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OpenWorld Asset Library — 3D 에셋 갤러리</title>
-  <meta name="description" content="라이선스 검증 완료 전 세계 공공·오픈 3D 에셋 스크린샷 및 다운로드 링크 갤러리" />
+  <title>OpenWorld Asset Library — Global Open 3D Asset Gallery</title>
+  <meta name="description" content="License-verified public-institution, museum, digital-twin & CC0 3D asset screenshot gallery and AI World Builder." />
   <link rel="stylesheet" href="/gallery.css" />
 </head>
 <body>
@@ -12,50 +12,46 @@
     <div class="topbar-inner">
       <div class="brand">
         <a href="/" class="brand-title">OpenWorld Asset Library</a>
-        <span class="brand-count" id="totalCount">로딩 중…</span>
+        <span class="brand-count" id="totalCount">Loading…</span>
       </div>
       <div class="topbar-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn-scene" id="btnOpenSceneBuilder">✨ AI 월드 조립</button>
         <button type="button" class="btn btn-primary" id="btnCopyAiGuide">AI 에이전트용 프롬프트 복사</button>
-        <a href="https://github.com/totokim222111/openworld-asset-library" target="_blank" rel="noopener" class="btn btn-ghost">GitHub 허브 ↗</a>
-        <a href="/dashboard/" class="btn btn-ghost">3D 뷰어</a>
+        <a href="https://github.com/totokim222111/openworld-asset-library" target="_blank" rel="noopener" class="btn btn-ghost" id="linkGithubHub">GitHub 허브 ↗</a>
+        <a href="/dashboard/" class="btn btn-ghost" id="linkViewer3d">3D 뷰어</a>
       </div>
     </div>
   </header>
 
-  <section class="controls" aria-label="에셋 검색 및 필터">
+  <section class="controls" aria-label="Asset search and filters">
     <div class="controls-inner">
-      <div class="license-tabs" id="licenseTabs" role="tablist" aria-label="라이선스 분류">
-        <button type="button" role="tab" class="tab active" data-license="all">전체 <span class="tab-n" data-count="all">0</span></button>
-        <button type="button" role="tab" class="tab" data-license="kogl1"><i class="dot dot-kogl1"></i>공공누리 1유형 <span class="tab-n" data-count="kogl1">0</span></button>
-        <button type="button" role="tab" class="tab" data-license="cc0"><i class="dot dot-cc0"></i>CC0 <span class="tab-n" data-count="cc0">0</span></button>
-        <button type="button" role="tab" class="tab" data-license="cc_by"><i class="dot dot-ccby"></i>CC BY <span class="tab-n" data-count="cc_by">0</span></button>
-        <button type="button" role="tab" class="tab" data-license="public_domain"><i class="dot dot-pd"></i>Public Domain <span class="tab-n" data-count="public_domain">0</span></button>
-        <button type="button" role="tab" class="tab" data-license="cc_by_sa"><i class="dot dot-sa"></i>CC BY-SA <span class="tab-n" data-count="cc_by_sa">0</span></button>
+      <div class="license-tabs" id="licenseTabs" role="tablist" aria-label="License filter">
+        <button type="button" role="tab" class="tab active" data-license="all"><span class="tab-label" data-tab-label="all">전체</span> <span class="tab-n" data-count="all">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="kogl1"><i class="dot dot-kogl1"></i><span class="tab-label" data-tab-label="kogl1">공공누리 1유형</span> <span class="tab-n" data-count="kogl1">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc0"><i class="dot dot-cc0"></i><span class="tab-label" data-tab-label="cc0">CC0</span> <span class="tab-n" data-count="cc0">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc_by"><i class="dot dot-ccby"></i><span class="tab-label" data-tab-label="cc_by">CC BY</span> <span class="tab-n" data-count="cc_by">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="public_domain"><i class="dot dot-pd"></i><span class="tab-label" data-tab-label="public_domain">Public Domain</span> <span class="tab-n" data-count="public_domain">0</span></button>
+        <button type="button" role="tab" class="tab" data-license="cc_by_sa"><i class="dot dot-sa"></i><span class="tab-label" data-tab-label="cc_by_sa">CC BY-SA</span> <span class="tab-n" data-count="cc_by_sa">0</span></button>
       </div>
 
       <div class="filter-row">
-        <label class="search-wrap" aria-label="에셋 검색">
-          <input type="search" id="searchInput" placeholder="이름, 한글명, 기관, 국가, 태그 검색 (예: 경복궁, 도쿄, NASA, 의자…)" autocomplete="off" />
+        <label class="search-wrap" aria-label="Search assets">
+          <input type="search" id="searchInput" placeholder="이름, 한글명, 기관, 국가, 태그 검색 (예: 경복궁, 어차, 도쿄, Apollo, NASA…)" autocomplete="off" />
         </label>
-        <select id="categorySelect" aria-label="카테고리 선택">
-          <option value="all">모든 카테고리</option>
-        </select>
-        <select id="countrySelect" aria-label="국가 선택">
-          <option value="all">모든 국가</option>
-        </select>
-        <select id="sortSelect" aria-label="정렬 기준">
-          <option value="tier">추천·등급순</option>
-          <option value="tris_desc">폴리곤 높은순</option>
-          <option value="tris_asc">폴리곤 낮은순</option>
-          <option value="name">이름순</option>
-        </select>
+        <select id="categorySelect" aria-label="Category"></select>
+        <select id="countrySelect" aria-label="Country"></select>
+        <select id="sortSelect" aria-label="Sort"></select>
       </div>
     </div>
   </section>
 
   <main class="main">
     <div class="status-bar">
-      <span id="resultCount">0개 표시</span>
+      <span id="resultCount">0</span>
       <div class="repo-quicklinks" id="repoQuicklinks"></div>
     </div>
 
@@ -74,13 +70,13 @@
           <h2 id="modalTitle"></h2>
           <p class="modal-sub" id="modalSub"></p>
         </div>
-        <button type="button" class="icon-close" id="btnModalClose" aria-label="닫기">×</button>
+        <button type="button" class="icon-close" id="btnModalClose" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
         <div class="modal-media">
           <img id="modalHero" alt="" />
           <div class="turntable-box" id="turntableBox">
-            <img id="modalTurntable" alt="4면 턴테이블" />
+            <img id="modalTurntable" alt="4-angle turntable" />
           </div>
         </div>
         <div class="modal-info">
@@ -90,6 +86,46 @@
           <div class="copy-box">
             <button type="button" class="btn btn-primary" id="btnCopyAssetAi">이 에셋 AI 적용 프롬프트 복사</button>
             <button type="button" class="btn btn-ghost" id="btnCopyCredit">출처 표기 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Natural Language -> Playable 3D World Scene Builder Modal -->
+  <div class="modal-backdrop" id="sceneModal" hidden role="dialog" aria-modal="true" aria-labelledby="sceneModalTitle">
+    <div class="modal modal-scene">
+      <div class="modal-head">
+        <div>
+          <h2 id="sceneModalTitle">✨ AI 월드 조립 빌더 (자연어 → 3D 씬 매칭)</h2>
+          <p class="modal-sub" id="sceneModalSub">자연어로 장면을 적으면 1,400개 검증 카탈로그에서 재사용할 GLB를 먼저 매칭하고, 부족한 에셋만 생성 목록으로 분리합니다.</p>
+        </div>
+        <button type="button" class="icon-close" id="btnSceneClose" aria-label="Close">×</button>
+      </div>
+      <div class="scene-body">
+        <div class="scene-presets" id="scenePresets"></div>
+        <div class="scene-input-row">
+          <textarea id="scenePromptInput" rows="3" placeholder="예: 1992년 서울 변두리의 폐쇄된 비디오 대여점. 비가 내리는 밤. 낡은 선풍기와 브라운관 TV, VHS 진열대를 배치하고 뒤쪽에는 끝없이 이어지는 복도를 만들어줘."></textarea>
+          <div class="scene-controls">
+            <select id="sceneTargetSelect" aria-label="Target runtime">
+              <option value="web">Three.js Web (WEB GLB)</option>
+              <option value="vr">Quest 2 WebXR (VR GLB)</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="btnRunScenePlan">씬 에셋 매칭</button>
+          </div>
+        </div>
+
+        <div id="sceneResults" class="scene-results" hidden>
+          <div class="scene-summary-bar" id="sceneSummaryBar"></div>
+          <h3 class="scene-sec-title" id="sceneMatchedHeading">카탈로그 즉시 재사용 에셋 (생성 비용 0원)</h3>
+          <div class="scene-matched-grid" id="sceneMatchedGrid"></div>
+
+          <h3 class="scene-sec-title" id="sceneGapHeading">부족한 에셋 (AI 3D 생성 권장 대상)</h3>
+          <ul class="scene-gap-list" id="sceneGapList"></ul>
+
+          <div class="scene-actions">
+            <button type="button" class="btn btn-primary" id="btnCopyScenePrompt">플레이 가능 월드 조립 AI 프롬프트 복사</button>
+            <button type="button" class="btn btn-ghost" id="btnCopySceneJson">씬 매니페스트 JSON 복사</button>
           </div>
         </div>
       </div>
