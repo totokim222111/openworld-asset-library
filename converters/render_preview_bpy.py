@@ -33,22 +33,43 @@ def _check_non_blank(img: Image.Image) -> tuple[bool, float]:
     return non_bg_pct > 0.6, round(non_bg_pct, 2)
 
 
+def _gpu_free_vram_mib() -> int:
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=5,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        return int(out.splitlines()[0].strip())
+    except Exception:
+        return 0
+
+
 def _configure_cycles_device(scene: Any) -> str:
     scene.render.engine = "CYCLES"
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    for backend in ("OPTIX", "CUDA"):
-        try:
-            prefs.compute_device_type = backend
-            prefs.get_devices()
-            gpu_devs = [d for d in prefs.devices if d.type == backend]
-            if gpu_devs:
-                for d in prefs.devices:
-                    d.use = (d.type == backend)
-                scene.cycles.device = "GPU"
-                return backend
-        except Exception:
-            continue
+    forced = (os.environ.get("OWAL_CYCLES_DEVICE") or "AUTO").upper()
+    if forced != "CPU":
+        free_mib = _gpu_free_vram_mib() if forced == "AUTO" else 8192
+        if free_mib >= 3200:
+            prefs = bpy.context.preferences.addons["cycles"].preferences
+            for backend in ("OPTIX", "CUDA"):
+                try:
+                    prefs.compute_device_type = backend
+                    prefs.get_devices()
+                    gpu_devs = [d for d in prefs.devices if d.type == backend]
+                    if gpu_devs:
+                        for d in prefs.devices:
+                            d.use = (d.type == backend)
+                        scene.cycles.device = "GPU"
+                        return backend
+                except Exception:
+                    continue
     scene.cycles.device = "CPU"
+    cpu_threads = int(os.environ.get("OWAL_CPU_THREADS") or 0)
+    if cpu_threads > 0:
+        scene.render.threads_mode = "FIXED"
+        scene.render.threads = cpu_threads
     return "CPU"
 
 
@@ -103,9 +124,17 @@ def render_single_asset_bpy(
     scene = bpy.context.scene
     backend = _configure_cycles_device(scene)
     scene.render.use_persistent_data = True
-    scene.cycles.use_denoising = True
     if backend == "OPTIX":
+        scene.cycles.use_denoising = True
         scene.cycles.denoiser = "OPTIX"
+    elif backend == "CUDA":
+        scene.cycles.use_denoising = True
+        scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    else:
+        # Pure multi-core CPU Cycles: 16/8 samples without slow CPU neural OIDN is 8x faster and crisp
+        scene.cycles.use_denoising = False
+        hero_samples = max(hero_samples, 16)
+        turn_samples = max(turn_samples, 8)
     scene.cycles.max_bounces = 2
     scene.cycles.diffuse_bounces = 1
     scene.cycles.glossy_bounces = 1

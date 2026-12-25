@@ -28,32 +28,39 @@ CF_WRAPPER = Path("D:/CodexData/Home/credentials/cloudflare_dpapi.py")
 CF_ACCOUNT_ID = "b1d321ac1cbf215e528bf480467baac2"
 PAGES_PROJECT = "openworld-assets"
 
-# Hand-curated showcase heroes shown on Row 1-3 in default "Featured" sort
+# Hand-curated showcase heroes shown on Row 1-4 in default "Featured" sort
 CURATED_HERO_IDS = [
     "kr_dgk_changdeokgung_injeongjeon_jeongj_15114624",  # 1. Changdeokgung Injeongjeon (UNESCO)
     "kr_culture_00104084",                               # 2. Empress Sunjong's 1919 Imperial Daimler
     "si3d_command_module_apollo_11_comman",              # 3. Apollo 11 Command Module (Smithsonian CC0)
     "kr_dgk_heunginjimun_15114594",                      # 4. Heunginjimun (Dongdaemun) Fortress Gate
     "jp_plateau_tokyo_533945",                           # 5. Tokyo Shinjuku & Shibuya LoD2 3D City
-    "khs_gyeongbokgung_gyeonghoeru",                     # 6. Gyeongbokgung Gyeonghoeru Pavilion
-    "nasa_mars_2020_perseverance_rover",                 # 7. NASA Mars 2020 Perseverance Rover
-    "kr_culture_00015477",                               # 8. Jeju Mokgwana Gyullimdang Pavilion
-    "kr_culture_00104151",                               # 9. M4A3E8 Sherman Medium Tank
-    "kr_dgk_sajikdan_15115297",                          # 10. Sajikdan Royal Altar Main Gate
-    "ph_model_dutch_ship_large_01",                      # 11. 17th-Century Dutch Galleon Ship (CC0)
-    "kr_dgk_15115310",                                   # 12. Jongchinbu Gyeonggeundang Royal Hall
-    "kr_culture_00104150",                               # 13. Culture Station Seoul 284
-    "ph_model_Television_01",                            # 14. 1980s-90s Retro CRT Television (CC0)
-    "ph_model_korean_public_payphone_01",                # 15. Korean Public Payphone (1990s Retro)
-    "kr_dgk_oryukdo_15107643",                           # 16. Busan Oryukdo Coastal Islands 3D Scan
-    "kr_culture_00104148",                               # 17. Mika3-161 Steam Locomotive
-    "kr_culture_00104083",                               # 18. Emperor Sunjong's 1918 Imperial Cadillac
-    "khs_gyeongbokgung_gwanghwamun_woldae",              # 19. Gyeongbokgung Gwanghwamun & Woldae
-    "kr_culture_00020962",                               # 20. Suwon Hwaseong Geojunggi Crane
-    "ph_model_CashRegister_01",                          # 21. Vintage Mechanical Cash Register (CC0)
-    "kr_dgk_gyeongbokgung_15115286",                     # 22. Gyeongbokgung Taewonjeon Hall
-    "kr_dgk_jongmyo_yeongnyeongjeon_15114584",           # 23. Jongmyo Yeongnyeongjeon Hall
-    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 24. Marble Bust of Emperor Augustus (CC BY-SA)
+    "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 6. Space Shuttle Discovery OV-103 (Smithsonian CC0)
+    "kr_dgk_gyeongbokgung_pilseongmun_15092147",         # 7. Gyeongbokgung Pilseongmun Archway Gate (KOGL1)
+    "nasa_international_space_station_iss",              # 8. International Space Station ISS (NASA Public Domain)
+    "kr_dgk_15157602",                                   # 9. Suwon Hwaseong Haenggung Uhwagan Royal Hall (KOGL1)
+    "khs_gyeongbokgung_gyeonghoeru",                     # 10. Gyeongbokgung Gyeonghoeru Pavilion
+    "nasa_mars_2020_perseverance_rover",                 # 11. NASA Mars 2020 Perseverance Rover
+    "kr_dgk_15143559",                                   # 12. Suwon Hwaseong Haenggung Byeolchu Hanok (KOGL1)
+    "kr_culture_00015477",                               # 13. Jeju Mokgwana Gyullimdang Pavilion
+    "kr_culture_00104151",                               # 14. M4A3E8 Sherman Medium Tank
+    "kr_dgk_sajikdan_15115297",                          # 15. Sajikdan Royal Altar Main Gate
+    "ph_model_dutch_ship_large_01",                      # 16. 17th-Century Dutch Galleon Ship (CC0)
+    "kr_dgk_15115310",                                   # 17. Jongchinbu Gyeonggeundang Royal Hall
+    "kr_culture_00104150",                               # 18. Culture Station Seoul 284
+    "ph_model_Television_01",                            # 19. 1980s-90s Retro CRT Television (CC0)
+    "ph_model_korean_public_payphone_01",                # 20. Korean Public Payphone (1990s Retro)
+    "kr_dgk_oryukdo_15107643",                           # 21. Busan Oryukdo Coastal Islands 3D Scan
+    "kr_culture_00104148",                               # 22. Mika3-161 Steam Locomotive
+    "kr_culture_00104083",                               # 23. Emperor Sunjong's 1918 Imperial Cadillac
+    "khs_gyeongbokgung_gwanghwamun_woldae",              # 24. Gyeongbokgung Gwanghwamun & Woldae
+    "kr_dgk_sajikdan_sinsil_15092145",                   # 25. Sajikdan Royal Shrine Sinsil (KOGL1)
+    "kr_dgk_gyeongbokgung_15115269",                     # 26. Gyeongbokgung Daejeon Naesojubang Royal Kitchen (KOGL1)
+    "kr_culture_00020962",                               # 27. Suwon Hwaseong Geojunggi Crane
+    "ph_model_CashRegister_01",                          # 28. Vintage Mechanical Cash Register (CC0)
+    "kr_dgk_gyeongbokgung_15115286",                     # 29. Gyeongbokgung Taewonjeon Hall
+    "kr_dgk_jongmyo_yeongnyeongjeon_15114584",           # 30. Jongmyo Yeongnyeongjeon Hall
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 31. Marble Bust of Emperor Augustus (CC BY-SA)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 

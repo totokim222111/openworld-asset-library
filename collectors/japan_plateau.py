@@ -211,6 +211,11 @@ MAJOR_JAPAN_CITIES = [
         "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/national-gov/mlit/city-bureau/3d-city-model/2020/plateau-23100-nagoya-shi-2020/23100_nagoya-shi_2020_obj_2_op.zip",
         "https://www.geospatial.jp/ckan/dataset/plateau-23100-nagoya-shi-2020",
     ),
+    (
+        "sapporo", "Sapporo", "삿포로",
+        "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/national-gov/mlit/city-bureau/3d-city-model/2020/plateau-01100-sapporo-shi-2020/01100_sapporo-shi_2020_obj_3_op.zip",
+        "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020",
+    ),
 ]
 
 

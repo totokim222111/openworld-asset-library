@@ -213,7 +213,8 @@ def now_iso() -> str:
 def init_db(db_path: Path | None = None) -> Path:
     path = Path(db_path or DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(str(path)) as conn:
+    with sqlite3.connect(str(path), timeout=90.0) as conn:
+        conn.execute("PRAGMA busy_timeout = 90000;")
         conn.executescript(SCHEMA_SQL)
         # Seed default collections
         for col_name, col_desc in [
@@ -233,8 +234,9 @@ def init_db(db_path: Path | None = None) -> Path:
 @contextmanager
 def get_conn(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:
     path = Path(db_path or DB_PATH)
-    conn = sqlite3.connect(str(path), timeout=30.0)
+    conn = sqlite3.connect(str(path), timeout=90.0)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout = 90000;")
     conn.execute("PRAGMA foreign_keys = ON;")
     try:
         yield conn

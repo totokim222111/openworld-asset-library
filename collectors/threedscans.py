@@ -51,7 +51,7 @@ def find_zip_download(page_url: str) -> str:
 
 def index_and_collect_threedscans(download_limit: int = 8) -> dict[str, Any]:
     init_db()
-    pages = discover_threedscans(max_items=45)
+    pages = discover_threedscans(max_items=100)
     indexed = 0
     recs: list[dict[str, Any]] = []
 

@@ -175,7 +175,7 @@ def index_all_polyhaven() -> dict[str, Any]:
     return {"models": indexed_models, "textures": indexed_tex, "hdris": indexed_hdri}
 
 
-def download_polyhaven_models(limit: int = 28) -> list[dict[str, Any]]:
+def download_polyhaven_models(limit: int = 28, max_per_cat: int = 500) -> list[dict[str, Any]]:
     """Download & optimize top diverse CC0 3D models from Poly Haven via official glTF API."""
     models = SESSION.get("https://api.polyhaven.com/assets?t=models", timeout=30).json()
     # Rank models: prioritize preferred demo/world categories + high download count
@@ -193,7 +193,7 @@ def download_polyhaven_models(limit: int = 28) -> list[dict[str, Any]]:
         if len(chosen) >= limit:
             break
         cat, _ = map_ph_category(info.get("categories", []), info.get("name", slug))
-        if cat_counts.get(cat, 0) >= 120:
+        if cat_counts.get(cat, 0) >= max_per_cat:
             continue
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
         chosen.append((slug, info))

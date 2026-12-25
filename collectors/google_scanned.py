@@ -20,6 +20,8 @@ PREFERRED_GSO = [
 ]
 
 
+GSO_SKIP_WORDS = ("tampon", "stool_softener", "laxative", "diaper", "sanitary", "kotex", "suppositor", "feminine")
+
 def index_and_collect_gso(pages: int = 4, download_limit: int = 12) -> dict[str, Any]:
     init_db()
     all_models: list[dict[str, Any]] = []
@@ -81,10 +83,12 @@ def index_and_collect_gso(pages: int = 4, download_limit: int = 12) -> dict[str,
     downloaded = 0
     for _, rec in scored[:download_limit]:
         aid = rec["asset_id"]
+        if any(bad in aid.lower() for bad in GSO_SKIP_WORDS):
+            continue
         try:
             with get_conn() as conn:
                 row = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-                if row and row["download_status"] == "verified":
+                if row and row["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
                     downloaded += 1
                     continue
             with tempfile.TemporaryDirectory(prefix=f"{aid}_") as td:

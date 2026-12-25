@@ -239,4 +239,15 @@ def finalize_downloaded_asset(
             (aid, notes[:240], now_iso(), now_iso()),
         )
 
+    # Lean-local policy: once DESKTOP/VR/COLLISION are safely verified on NAS, immediately free local DESKTOP (largest tier!)
+    for tier_prune in ("DESKTOP", "COLLISION"):
+        vd = opt["final_variants"].get(tier_prune) or {}
+        lp = Path(vd.get("local_path") or "") if vd.get("local_path") else None
+        np_p = Path(vd.get("nas_path") or "") if vd.get("nas_path") else None
+        if lp and np_p and lp.exists() and np_p.exists() and lp.stat().st_size == np_p.stat().st_size:
+            try:
+                lp.unlink()
+            except Exception:
+                pass
+
     return {"asset_id": aid, "status": "verified", "web_glb": web_v["local_path"], "tris": sm["triangles"], "web_bytes": web_v["file_size"]}

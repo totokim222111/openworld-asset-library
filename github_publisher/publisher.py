@@ -354,21 +354,28 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
             vrows = conn.execute("SELECT * FROM asset_variants WHERE asset_id = ?", (aid,)).fetchall()
             variants = [dict(v) for v in vrows]
 
-            # Copy previews
+            # Copy previews (local or NAS fallback)
             for pfield, dst_name in (("thumbnail_path", "preview.png"), ("turntable_path", "turntable.png")):
                 pstr = asset.get(pfield) or ""
-                if pstr and Path(pstr).exists():
-                    shutil.copy2(pstr, asset_dir / dst_name)
+                p_src = Path(pstr) if pstr else None
+                if not (p_src and p_src.exists()):
+                    from owal_config import NAS_ROOT
+                    nas_p = NAS_ROOT / "previews" / aid / dst_name
+                    p_src = nas_p if nas_p.exists() else None
+                if p_src and p_src.exists():
+                    shutil.copy2(p_src, asset_dir / dst_name)
 
-            # Copy lightweight optimized GLBs into Git (<= 20 MB); defer >20 MB Releases until main branch is pushed
+            # Copy lightweight optimized GLBs into Git (<= 10 MB); defer >10 MB Releases until main branch is pushed
             release_urls: dict[str, str] = {}
             release_tag = f"assets-{bucket}-v1"
             for v in variants:
                 tier = v["tier"]
                 if tier not in ("WEB", "VR", "COLLISION", "DESKTOP"):
                     continue
-                src_p = Path(v["local_path"]) if v.get("local_path") else (Path(v["nas_path"]) if v.get("nas_path") else None)
-                if not src_p or not src_p.exists():
+                cand_local = Path(v["local_path"]) if v.get("local_path") else None
+                cand_nas = Path(v["nas_path"]) if v.get("nas_path") else None
+                src_p = cand_local if (cand_local and cand_local.exists()) else (cand_nas if (cand_nas and cand_nas.exists()) else None)
+                if not src_p:
                     continue
                 sz = src_p.stat().st_size
                 if tier in ("WEB", "VR", "COLLISION") and sz <= GIT_MAX_BYTES:

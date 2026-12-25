@@ -104,7 +104,13 @@ TOPIC_QUERIES = [
 ]
 
 
-def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
+SI_IP_SKIP_WORDS = (
+    "worn by", "starfleet", "star trek", "costume", "sneakers", "chest binder",
+    "flight suit", "uniform", "jersey", "swimsuit", "dress worn", "jacket worn",
+)
+
+
+def collect_smithsonian_expanded(target_new: int = 20, pages_per_topic: int = 2, max_per_topic: int = 16) -> dict[str, Any]:
     init_db()
     indexed = 0
     downloaded = 0
@@ -113,20 +119,28 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
     for query, default_cat, tier, ko_hint in TOPIC_QUERIES:
         if downloaded >= target_new:
             break
-        try:
-            r = SESSION.get(SEARCH_API, params={"q": query, "rows": 50, "start": 0}, timeout=25)
-            if not r.ok:
-                continue
-            rows = (r.json() or {}).get("rows") or []
-        except Exception:
-            continue
+        rows = []
+        for pg in range(pages_per_topic):
+            try:
+                r = SESSION.get(SEARCH_API, params={"q": query, "rows": 50, "start": pg * 50}, timeout=25)
+                if not r.ok:
+                    break
+                batch = (r.json() or {}).get("rows") or []
+                if not batch:
+                    break
+                rows.extend(batch)
+            except Exception:
+                break
 
         topic_dl = 0
         for row in rows:
-            if topic_dl >= 8 or downloaded >= target_new:
+            if topic_dl >= max_per_topic or downloaded >= target_new:
                 break
             content = row.get("content") or row
             title = (row.get("title") or content.get("title") or "").strip()
+            tl = title.lower()
+            if any(bad in tl for bad in SI_IP_SKIP_WORDS):
+                continue
             url = content.get("url") or content.get("uri") or ""
             if not url or not url.lower().endswith(".glb"):
                 # Check if document URL returns glb
@@ -168,8 +182,8 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
             indexed += 1
 
             with get_conn() as conn:
-                cur = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-                if cur and cur["download_status"] == "verified":
+                cur = conn.execute("SELECT download_status, license_bucket FROM assets WHERE asset_id = ?", (aid,)).fetchone()
+                if cur and (cur["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate") or cur["license_bucket"] == "red_noncommercial"):
                     continue
 
             try:

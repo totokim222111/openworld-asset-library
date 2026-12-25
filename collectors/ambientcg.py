@@ -14,7 +14,9 @@ PROVIDER = "ambientCG"
 SOURCE_ID = "intl_ambientcg"
 
 TARGET_TAGS = [
-    "concrete", "rust", "asphalt", "brick", "stone", "metal", "wood", "tiles", "moss", "grunge", "plaster", "fabric", "paving"
+    "concrete", "rust", "asphalt", "brick", "stone", "metal", "wood", "tiles", "moss", "grunge", "plaster", "fabric", "paving",
+    "marble", "ground", "rock", "roof", "carpet", "leather", "sand", "snow", "grass", "bark", "soil", "ceramic", "painted",
+    "terrazzo", "granite", "clay", "plastic", "corrugated", "wall", "floor", "slate", "plank", "stucco", "copper", "steel",
 ]
 
 

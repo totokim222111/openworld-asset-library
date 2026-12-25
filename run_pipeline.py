@@ -69,8 +69,10 @@ def render_all_missing_previews(use_bpy: bool = True, shard_idx: int = 0, num_sh
             """
             SELECT a.asset_id, a.name, a.local_path, a.thumbnail_path, a.render_verified,
                    vd.local_path AS desktop_path,
+                   vd.nas_path AS desktop_nas_path,
                    vm.local_path AS master_path,
-                   vw.local_path AS web_path
+                   vw.local_path AS web_path,
+                   vw.nas_path AS web_nas_path
             FROM assets a
             LEFT JOIN asset_variants vd ON vd.asset_id = a.asset_id AND vd.tier = 'DESKTOP'
             LEFT JOIN asset_variants vm ON vm.asset_id = a.asset_id AND vm.tier = 'MASTER'
@@ -84,13 +86,13 @@ def render_all_missing_previews(use_bpy: bool = True, shard_idx: int = 0, num_sh
     for r in rows:
         aid = r["asset_id"]
         if use_bpy:
-            # Prefer lean DESKTOP (<=22 MB) for instant load; for ultra-huge multi-million-poly scans use WEB tier
+            # Prefer lean WEB/DESKTOP (<=22 MB) locally, falling back to NAS seamlessly
             cands = []
             if r["desktop_path"] and Path(r["desktop_path"]).exists() and Path(r["desktop_path"]).stat().st_size <= 22 * 1024 * 1024:
                 cands.append(r["desktop_path"])
-            cands.extend([r["web_path"], r["desktop_path"], r["master_path"], r["local_path"]])
+            cands.extend([r["web_path"], r["web_nas_path"], r["desktop_path"], r["desktop_nas_path"], r["master_path"], r["local_path"]])
         else:
-            cands = [r["web_path"], r["desktop_path"], r["local_path"]]
+            cands = [r["web_path"], r["web_nas_path"], r["desktop_path"], r["local_path"]]
         glb = next((c for c in cands if c and Path(c).exists()), "")
         if not glb:
             continue

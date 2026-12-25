@@ -29,6 +29,18 @@ DUTCH_DISTRICTS = [
     ("gouda_markt", "Gouda Market Square 3DBAG LoD2.2 Tile", "네덜란드 하우다 광장 3DBAG 실측 타일", "Gouda, Netherlands", "108300,447200,108700,447600"),
     ("middelburg_abdij", "Middelburg Abbey Quarter 3DBAG LoD2.2 Tile", "네덜란드 미델뷔르흐 수도원 지구 3DBAG 실측 타일", "Middelburg, Netherlands", "31300,391400,31700,391800"),
     ("amersfoort_koppelpoort", "Amersfoort Old Town 3DBAG LoD2.2 Tile", "네덜란드 아메르스포르트 구도심 3DBAG 실측 타일", "Amersfoort, Netherlands", "154800,463000,155200,463400"),
+    ("amsterdam_dam", "Amsterdam Dam Square 3DBAG LoD2.2 Tile", "네덜란드 암스테르담 담 광장 3DBAG 실측 타일", "Amsterdam, Netherlands", "121150,487150,121550,487550"),
+    ("amsterdam_museumplein", "Amsterdam Museum Quarter 3DBAG LoD2.2 Tile", "네덜란드 암스테르담 박물관 지구 3DBAG 실측 타일", "Amsterdam, Netherlands", "120200,485400,120600,485800"),
+    ("rotterdam_kopvanzuid", "Rotterdam Kop van Zuid 3DBAG LoD2.2 Tile", "네덜란드 로테르담 콥 판 자위트 3DBAG 실측 타일", "Rotterdam, Netherlands", "92600,435400,93050,435850"),
+    ("deventer_brink", "Deventer Historic Brink 3DBAG LoD2.2 Tile", "네덜란드 데벤터르 구도심 3DBAG 실측 타일", "Deventer, Netherlands", "207800,473800,208200,474200"),
+    ("kampen_ijssel", "Kampen Hanseatic Quarter 3DBAG LoD2.2 Tile", "네덜란드 캄펀 한자동맹 구도심 3DBAG 실측 타일", "Kampen, Netherlands", "190500,507400,190900,507800"),
+    ("zutphen_oldtown", "Zutphen Medieval Old Town 3DBAG LoD2.2 Tile", "네덜란드 쥣펀 중세 구도심 3DBAG 실측 타일", "Zutphen, Netherlands", "210100,461500,210500,461900"),
+    ("denbosch_markt", "s-Hertogenbosch Historic Center 3DBAG LoD2.2 Tile", "네덜란드 스헤르토헨보스 구도심 3DBAG 실측 타일", "'s-Hertogenbosch, Netherlands", "149100,410800,149500,411200"),
+    ("leeuwarden_center", "Leeuwarden Historic Center 3DBAG LoD2.2 Tile", "네덜란드 레이우아르던 구도심 3DBAG 실측 타일", "Leeuwarden, Netherlands", "182100,579300,182500,579700"),
+    ("dordrecht_harbor", "Dordrecht Old Harbor 3DBAG LoD2.2 Tile", "네덜란드 도르드레흐트 구항구 3DBAG 실측 타일", "Dordrecht, Netherlands", "105300,425200,105700,425600"),
+    ("hoorn_harbor", "Hoorn Historic Port 3DBAG LoD2.2 Tile", "네덜란드 호른 역사 항구 3DBAG 실측 타일", "Hoorn, Netherlands", "132500,516700,132900,517100"),
+    ("harlingen_port", "Harlingen Historic Port 3DBAG LoD2.2 Tile", "네덜란드 하를링언 역사 항구 3DBAG 실측 타일", "Harlingen, Netherlands", "156700,576300,157100,576700"),
+    ("enschede_center", "Enschede City Center 3DBAG LoD2.2 Tile", "네덜란드 엔스헤데 도심 3DBAG 실측 타일", "Enschede, Netherlands", "257600,471100,258000,471500"),
 ]
 
 
