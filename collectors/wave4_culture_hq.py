@@ -24,7 +24,11 @@ from database.db import get_conn, init_db
 
 # Sample 60 evenly distributed pages across D01 (pages 1..322)
 D01_STRATA = list(range(2, 322, 5))
-SKIP_WORDS = ["영화상", "대종상", "청룡", "백상", "영평상", "트로피", "상패", "수상", "영화제", "촬영상"]
+SKIP_WORDS = [
+    "영화상", "대종상", "청룡", "백상", "영평상", "트로피", "상패", "수상", "영화제", "촬영상",
+    "의상", "정우성", "송강호", "이미숙", "장동건", "현빈", "강철비", "스캔들", "만추",
+    "안전표지", "종이배", "전시", "포스터", "현수막",
+]
 PART_SKIP_WORDS = [
     "부품형", "_SM_", "SM_", "주춧돌", "부품", "wall", "floor", "door",
     "lintel", "crossbeam", "rafter", "column", "기와요소", "패턴", "문양",
@@ -109,7 +113,7 @@ def collect_culture_d01_hq(
 
         with get_conn() as conn:
             cur = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-            if cur and cur["download_status"] in ("verified", "excluded_render_quality"):
+            if cur and cur["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
                 prefix_counts[pref] = prefix_counts.get(pref, 0) + 1
                 continue
 

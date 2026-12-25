@@ -165,15 +165,15 @@ const SCENE_CONCEPTS = [
   },
   {
     id: 'retro_90s', zone: 'hero_prop',
-    ko: '1990년대 공중전화기·레트로 가전', en: '1990s Payphone & Retro Audio',
-    triggers: ['1992', '1990', '서울', '변두리', '비디오', '공중전화', '레트로', '카세트', 'seoul', '1992', '90s', 'payphone', 'video', 'retro', 'cassette'],
-    kws: ['korean_public_payphone_01', 'cassette_player', 'boombox', 'classic_laptop'],
+    ko: '1990년대 공중전화·금전등록기·카세트', en: '1990s Payphone, Cash Register & Cassette',
+    triggers: ['1992', '1990', '서울', '변두리', '비디오', '공중전화', '레트로', '카세트', '대여점', 'seoul', '90s', 'payphone', 'video', 'retro', 'cassette', 'shop'],
+    kws: ['korean_public_payphone_01', 'cashregister_01', 'portable_cassette_player', 'cassette_player', 'boombox'],
   },
   {
     id: 'crt_tv', zone: 'interior_hero_prop',
-    ko: '브라운관 TV / CRT 모니터', en: 'CRT Television / Monitor',
+    ko: '브라운관 TV (CRT)', en: 'Retro CRT Television',
     triggers: ['브라운관', 'tv', '티비', '텔레비전', 'crt', 'television'],
-    kws: ['crt_tv', 'television', 'vintage_tv'],
+    kws: ['television_01', 'crt_tv', 'television'],
   },
   {
     id: 'vintage_fan', zone: 'interior_prop',
@@ -183,9 +183,9 @@ const SCENE_CONCEPTS = [
   },
   {
     id: 'shelves_racks', zone: 'interior_furniture',
-    ko: '진열대 / 메탈 랙 / 캐비닛', en: 'Display Rack / Metal Shelf / Cabinet',
+    ko: '진열대 / 철제 선반 / 데스크', en: 'Display Shelves / Metal Rack / Counter',
     triggers: ['vhs', '진열대', '선반', '책장', '캐비닛', 'shelf', 'shelves', 'rack', 'cabinet', 'bookcase'],
-    kws: ['worn_metal_rack', 'drawer_cabinet', 'schooldesk_01', 'metal_office_desk'],
+    kws: ['steel_frame_shelves_03', 'worn_metal_rack', 'wooden_bookshelf_worn', 'drawer_cabinet', 'metal_office_desk'],
   },
   {
     id: 'street_lights', zone: 'lighting_prop',
@@ -207,9 +207,9 @@ const SCENE_CONCEPTS = [
   },
   {
     id: 'pbr_surfaces', zone: 'pbr_material',
-    ko: '젖은 아스팔트·벽돌·콘크리트 PBR', en: 'Wet Asphalt / Brick / Concrete PBR',
-    triggers: ['비', '젖은', '아스팔트', '바닥', '벽돌', '콘크리트', 'rain', 'wet', 'asphalt', 'brick', 'concrete', 'road'],
-    kws: ['acg_asphalt031', 'acg_road012a', 'acg_bricks113a', 'plastered_stone_wall'],
+    ko: '젖은 아스팔트·백룸 카펫·균열 콘크리트 PBR', en: 'Wet Asphalt / Backrooms Carpet / Cracked Concrete PBR',
+    triggers: ['비', '젖은', '아스팔트', '바닥', '벽돌', '콘크리트', '복도', '백룸', 'rain', 'wet', 'asphalt', 'brick', 'concrete', 'road', 'backrooms'],
+    kws: ['acg_carpet016', 'ph_tex_cracked_concrete_wall', 'acg_asphalt031', 'acg_road012a', 'acg_bricks113a'],
   },
 ];
 

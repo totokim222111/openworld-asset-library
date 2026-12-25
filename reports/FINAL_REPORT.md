@@ -1,6 +1,6 @@
 # OpenWorld Asset Library — 최종 구축 및 검증 보고서
 
-- **생성 시각**: 2026-12-25T06:28:18Z
+- **생성 시각**: 2026-12-25T11:40:09Z
 - **로컬 프로젝트 루트**: `./OpenWorldAssetLibrary`
 - **NAS 아카이브 루트**: `\\<NAS_HOST>\3d_assets\OpenWorldAssetLibrary` (가용 600 GB / 연결: `정상`)
 - **허브 GitHub 저장소**: https://github.com/totokim222111/openworld-asset-library
@@ -14,11 +14,11 @@
 | 발굴 글로벌 데이터 제공처 | 100곳 이상 | **190곳** (21개 권역 전원 커버) | 초과 달성 |
 | 실제 다운로드 가능 제공처 검증 | 50곳 이상 | **159곳** (HTTP 실접속 검증) | 초과 달성 |
 | 상업적 활용 가능 제공처 검증 | 30곳 이상 | **112곳** (GREEN 라이선스) | 초과 달성 |
-| 다운로드 가능 개별 에셋 색인 | 1,000개 이상 | **4,508개** (도시 타일 114건 포함) | 초과 달성 |
-| 실증 다운로드·최적화 제공처 수 | 10곳 이상 | **19곳** | 초과 달성 |
-| 실제 고품질 에셋 확보·검증 | 100개 목표 | **1415개** | 달성 |
-| 실제 WebGL 렌더링 성공률 | 실렌더 검증 | **1415/1415 (100.0%)** | 검증 완료 |
-| 라이선스별 공개 GitHub 저장소 분리 | 분리 업로드 | **5개 라이선스 저장소 + 1개 허브 (1400개 게시)** | 완료 |
+| 다운로드 가능 개별 에셋 색인 | 1,000개 이상 | **4,627개** (도시 타일 114건 포함) | 초과 달성 |
+| 실증 다운로드·최적화 제공처 수 | 10곳 이상 | **20곳** | 초과 달성 |
+| 실제 고품질 에셋 확보·검증 | 100개 목표 | **1776개** | 달성 |
+| 실제 WebGL 렌더링 성공률 | 실렌더 검증 | **1776/1776 (100.0%)** | 검증 완료 |
+| 라이선스별 공개 GitHub 저장소 분리 | 분리 업로드 | **5개 라이선스 저장소 + 1개 허브 (1756개 게시)** | 완료 |
 | Phase 5 실사용 4대 Three.js 데모 월드 | 4종 실구축 | **4종 전체 구현·WebGL 시각 검수 완료** | 완료 |
 
 ---
@@ -222,45 +222,46 @@
 ### 카테고리별 분포
 | 카테고리 | 전체 색인 | 다운로드·최적화 완료 |
 | :--- | ---: | ---: |
-| `nature` | 528 | 361 |
-| `vehicle` | 600 | 214 |
-| `prop` | 1,411 | 210 |
-| `heritage` | 710 | 181 |
-| `architecture` | 292 | 150 |
-| `industrial` | 167 | 109 |
-| `furniture` | 104 | 83 |
-| `pbr_material` | 522 | 74 |
-| `city_tile` | 114 | 33 |
+| `nature` | 547 | 426 |
+| `prop` | 1,418 | 303 |
+| `vehicle` | 605 | 256 |
+| `architecture` | 350 | 208 |
+| `heritage` | 725 | 195 |
+| `pbr_material` | 528 | 130 |
+| `industrial` | 167 | 128 |
+| `furniture` | 112 | 97 |
+| `city_tile` | 115 | 33 |
 | `hdri` | 60 | 0 |
 
 ### 수집 등급(S/A/B) 분포
 | 등급 | 전체 색인 | 다운로드·최적화 완료 |
 | :--- | ---: | ---: |
-| A등급 | 2,480 | 986 |
-| B등급 | 1,033 | 76 |
-| S등급 | 995 | 353 |
+| A등급 | 2,589 | 1,256 |
+| B등급 | 1,039 | 132 |
+| S등급 | 999 | 388 |
 
 ### 주요 제공처별 확보 현황
 | 제공기관 | 국가 | 라이선스 버킷 | 색인 수 | 검증·최적화 완료 | WebGL 렌더 통과 |
 | :--- | :---: | :--- | ---: | ---: | ---: |
-| Poly Haven | `INTL` | `cc0` | 754 | **330** | 330 |
-| 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | `KR` | `kogl1` | 483 | **264** | 264 |
-| 국가유산청 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 287 | **217** | 217 |
-| NASA 3D Resources | `US` | `public_domain` | 574 | **170** | 170 |
-| Google Research (Google Scanned Objects) | `US` | `cc_by` | 780 | **98** | 98 |
-| Smithsonian Institution 3D Digitization | `US` | `cc0` | 79 | **71** | 71 |
-| ambientCG | `DE` | `cc0` | 350 | **50** | 50 |
+| Poly Haven | `INTL` | `cc0` | 755 | **441** | 441 |
+| 한국문화정보원 / 문화체육관광부 (문화포털 공공누리 제1유형) | `KR` | `kogl1` | 538 | **316** | 316 |
+| 국가유산청 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 287 | **245** | 245 |
+| NASA 3D Resources | `US` | `public_domain` | 574 | **207** | 207 |
+| Google Research (Google Scanned Objects) | `US` | `cc_by` | 780 | **139** | 139 |
+| Smithsonian Institution 3D Digitization | `US` | `cc0` | 111 | **101** | 101 |
+| ambientCG | `DE` | `cc0` | 355 | **85** | 85 |
+| Wikimedia Commons 3D Archive | `INTL` | `cc_by_sa` | 71 | **71** | 71 |
 | Three D Scans (Oliver Laric / Public Museums) | `EU` | `public_domain` | 50 | **47** | 47 |
-| Wikimedia Commons 3D Archive | `INTL` | `cc_by_sa` | 46 | **46** | 46 |
 | Khronos Group glTF Sample Assets | `INTL` | `cc_by` | 157 | **29** | 29 |
 | Babylon.js Official Assets | `INTL` | `cc_by` | 32 | **29** | 29 |
 | 3DBAG (TU Delft / 3D Geoinformation) | `NL` | `cc_by` | 20 | **19** | 19 |
-| Japan MLIT Project PLATEAU (国土交通省) | `JP` | `cc_by` | 14 | **14** | 14 |
+| Japan MLIT Project PLATEAU (国土交通省) | `JP` | `cc_by` | 15 | **14** | 14 |
 | Three.js Official Model Library | `JP` | `cc_by` | 12 | **11** | 11 |
 | OpenGameArt.org (CC BY-SA Contributors) | `INTL` | `cc_by_sa` | 41 | **10** | 10 |
 | 대한민국 국가유산청 (Korea Heritage Service) | `KR` | `kogl1` | 406 | **6** | 6 |
 | 대한민국 국가유산청 / 공공데이터포털 (KOGL Type 1) | `KR` | `kogl1` | 2 | **2** | 2 |
-| 한국수목원정원관리원 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 2 | **1** | 1 |
+| 한국수목원정원관리원 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 2 | **2** | 2 |
+| (주)에스알 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 1 | **1** | 1 |
 | Three.js / Egyptian Museum Scan Archive | `EG` | `red_noncommercial` | 1 | **1** | 1 |
 | MLIT Project PLATEAU (Japan) | `JP` | `cc_by` | 80 | **0** | 0 |
 | 문화체육관광부 / 공공데이터포털 (data.go.kr) | `KR` | `kogl1` | 60 | **0** | 0 |
@@ -280,24 +281,24 @@
 
 ## 5. 최적화 티어별 용량 및 저장 공간 실측
 
-- **로컬 워크스페이스 경량 캐시 (`optimized/` + `previews/` + `database/`)**: **12.80 GB** (초기 30GB 한도 대비 대폭 절감 — 원본은 NAS에 분리 보관!)
-  - `optimized/` (WEB·VR·COLLISION·경량 DESKTOP): 12.20 GB
-  - `previews/` (800×600 스튜디오 썸네일 + 4면 턴테이블): 588.4 MB
-  - `database/` (SQLite + FTS5): 26.2 MB
-- **NAS 무손실 아카이브 (`\\<NAS_HOST>\3d_assets\OpenWorldAssetLibrary`)**: **80.30 GB / 600 GB**
-  - `raw/` (원본 무손실 ZIP/GLB/OBJ/CityJSON): 33.25 GB
-  - `master/` (정규화 고해상도 마스터): 27.09 GB
-  - `optimized/` (DESKTOP/WEB/VR/COLLISION 백업): 19.36 GB
+- **로컬 워크스페이스 경량 캐시 (`optimized/` + `previews/` + `database/`)**: **15.12 GB** (초기 30GB 한도 대비 대폭 절감 — 원본은 NAS에 분리 보관!)
+  - `optimized/` (WEB·VR·COLLISION·경량 DESKTOP): 14.31 GB
+  - `previews/` (800×600 스튜디오 썸네일 + 4면 턴테이블): 795.8 MB
+  - `database/` (SQLite + FTS5): 28.0 MB
+- **NAS 무손실 아카이브 (`\\<NAS_HOST>\3d_assets\OpenWorldAssetLibrary`)**: **95.67 GB / 600 GB**
+  - `raw/` (원본 무손실 ZIP/GLB/OBJ/CityJSON): 40.39 GB
+  - `master/` (정규화 고해상도 마스터): 32.06 GB
+  - `optimized/` (DESKTOP/WEB/VR/COLLISION 백업): 22.41 GB
 
 ### 변환 티어별 평균 폴리곤·누적 용량 비교
 | 티어 | 생성 수 | 누적 용량 | 평균 삼각형 수 |
 | :--- | ---: | ---: | ---: |
-| `COLLISION` | 1,496 | 772.8 MB | 17,471 |
-| `DESKTOP` | 1,496 | 11.15 GB | 91,354 |
-| `MASTER` | 1,496 | 27.09 GB | 207,216 |
-| `SOURCE` | 1,496 | 33.25 GB | 208,482 |
-| `VR` | 1,496 | 3.41 GB | 78,445 |
-| `WEB` | 1,496 | 4.04 GB | 83,009 |
+| `COLLISION` | 1,862 | 1.45 GB | 19,278 |
+| `DESKTOP` | 1,862 | 12.57 GB | 82,106 |
+| `MASTER` | 1,862 | 32.06 GB | 185,144 |
+| `SOURCE` | 1,862 | 40.39 GB | 186,179 |
+| `VR` | 1,862 | 3.84 GB | 70,192 |
+| `WEB` | 1,862 | 4.55 GB | 74,666 |
 
 ---
 
@@ -306,29 +307,29 @@
 ### 등급별 분포
 | 등급 | 전체 색인 | 다운로드·최적화 완료 |
 | :--- | ---: | ---: |
-| **GREEN** | 4,139 | 1,344 |
-| **RED** | 282 | 15 |
-| **YELLOW** | 87 | 56 |
+| **GREEN** | 4,228 | 1,675 |
+| **RED** | 287 | 20 |
+| **YELLOW** | 112 | 81 |
 
 ### 라이선스 버킷별 분류 및 공개 저장소 업로드 현황
 | 라이선스 버킷 | 전체 색인 | 검증 완료 | GitHub 공개 게시 |
 | :--- | ---: | ---: | ---: |
-| `kogl1` | 1,246 | 485 | 485 |
-| `cc0` | 1,197 | 463 | 463 |
-| `public_domain` | 624 | 217 | 217 |
-| `cc_by` | 1,072 | 179 | 179 |
-| `cc_by_sa` | 87 | 56 | 56 |
-| `red_noncommercial` | 15 | 15 | 0 |
+| `cc0` | 1,230 | 634 | 634 |
+| `kogl1` | 1,301 | 567 | 567 |
+| `public_domain` | 624 | 254 | 254 |
+| `cc_by` | 1,073 | 220 | 220 |
+| `cc_by_sa` | 112 | 81 | 81 |
+| `red_noncommercial` | 20 | 20 | 0 |
 | `unknown` | 267 | 0 | 0 |
 
 ### 라이선스별 공개 GitHub 저장소
 | 라이선스 버킷 | 공개 저장소 | 게시된 에셋 수 |
 | :--- | :--- | ---: |
-| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **485** |
-| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **463** |
-| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **217** |
-| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **179** |
-| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **56** |
+| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **634** |
+| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **567** |
+| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **254** |
+| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **220** |
+| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **81** |
 
 > **재배포 제한(`yellow_restricted`) · 비상업(`red_noncommercial`) · 미확인(`unknown`) 자료**는 공개 GitHub 저장소에 일절 업로드하지 않으며, 상업용 AI 에이전트 검색(`/api/assets/search`)에서도 기본 제외됩니다.
 
@@ -381,7 +382,7 @@ curl "http://127.0.0.1:8787/api/credits"
 
 | 확장 단계 | 대상 규모 | NAS 원본+마스터 추정 | 로컬 경량 WEB/VR 캐시 | GitHub / Releases 전략 |
 | :--- | :--- | ---: | ---: | :--- |
-| 현재 실증 (Phase 3) | 1415개 에셋 | 80.30 GB | 12.77 GB | 5개 라이선스 저장소 (20MB 초과 시 Releases 자동 분리) |
+| 현재 실증 (Phase 3) | 1776개 에셋 | 95.67 GB | 15.09 GB | 5개 라이선스 저장소 (20MB 초과 시 Releases 자동 분리) |
 | 1차 확장 (1,000개) | 1,000개 실측·게임 에셋 | ~80–150 GB (600 GB NAS 수용 가능) | ~4–8 GB | 라이선스별 저장소 + 월별 Releases |
 | 2차 확장 (5,000개 + 도시 타일) | 5,000개 + 주요 20개 도시 LoD2 | ~450–580 GB (현 NAS 600 GB 상한 근접) | ~20–35 GB | 도시 타일별 스트리밍 + Releases/CDN 분리 |
 | 글로벌 대규모 (50,000개 + LiDAR) | 전 세계 박물관·국가 LiDAR 포함 | **4 TB – 15 TB** (멀티베이 NAS/오브젝트 스토리지 증설 필요) | ~80–150 GB | 메타데이터·경량 프록시만 GitHub, 대용량 원천은 외부 링크/NAS |

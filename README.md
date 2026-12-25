@@ -52,7 +52,7 @@ When you need real-world 3D models (architecture, heritage, cities, vehicles, fu
 
 ### 4. Visual Asset Gallery & ✨ AI World Builder (`pages.dev` — KO / EN Bilingual)
 
-Open **[https://openworld-assets.pages.dev](https://openworld-assets.pages.dev)** (`KO | EN` auto-detected) to browse all **1400** curated, license-audited assets with studio screenshots, 4-angle turntables, direct GitHub/GLB download links, and the **✨ AI World Builder** (describe any scene in plain Korean/English → matches verified catalog GLBs at $0 cost → isolates missing gap assets → copies a playable Three.js/WebXR assembly prompt + `CREDITS.txt`).
+Open **[https://openworld-assets.pages.dev](https://openworld-assets.pages.dev)** (`KO | EN` auto-detected) to browse all **1756** curated, license-audited assets with studio screenshots, 4-angle turntables, direct GitHub/GLB download links, and the **✨ AI World Builder** (describe any scene in plain Korean/English → matches verified catalog GLBs at $0 cost → isolates missing gap assets → copies a playable Three.js/WebXR assembly prompt + `CREDITS.txt`).
 
 ---
 
@@ -62,11 +62,11 @@ Every published asset is individually verified against its upstream license. Non
 
 | License Bucket | Public Repository | Published Assets | Direct `catalog.json` (for AI Agents) | Policy Summary |
 | :--- | :--- | ---: | :--- | :--- |
-| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **463** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc0/main/catalog.json) | CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset. |
-| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **217** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-public-domain/main/catalog.json) | Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement. |
-| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **179** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by/main/catalog.json) | CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`). |
-| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **485** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-kogl1/main/catalog.json) | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
-| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **56** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by-sa/main/catalog.json) | CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`). |
+| `cc0` | [totokim222111/openworld-assets-cc0](https://github.com/totokim222111/openworld-assets-cc0) | **634** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc0/main/catalog.json) | CC0 1.0 Universal (No Rights Reserved). Commercial use, modification, WebXR/client delivery, and redistribution allowed. Individual provenance is preserved per asset. |
+| `public_domain` | [totokim222111/openworld-assets-public-domain](https://github.com/totokim222111/openworld-assets-public-domain) | **254** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-public-domain/main/catalog.json) | Public Domain / PDM 1.0 / US Federal Public Domain (NASA Media Guidelines). Credit original institution and do not imply institutional endorsement. |
+| `cc_by` | [totokim222111/openworld-assets-cc-by](https://github.com/totokim222111/openworld-assets-cc-by) | **220** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by/main/catalog.json) | CC BY 4.0 / CC BY 3.0 / Compatible Open Government Licenses (Attribution Required). Commercial use, modification, and redistribution permitted WITH mandatory attribution (`CREDITS.txt`). |
+| `kogl1` | [totokim222111/openworld-assets-kogl1](https://github.com/totokim222111/openworld-assets-kogl1) | **567** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-kogl1/main/catalog.json) | 대한민국 공공누리 제1유형 (KOGL Type 1: 출처표시). 출처표시·변형 사실 고지·비보증 준수 조건으로 상업적 이용, 가공, 웹·게임·VR 배포 및 재배포 가능. |
+| `cc_by_sa` | [totokim222111/openworld-assets-cc-by-sa](https://github.com/totokim222111/openworld-assets-cc-by-sa) | **81** | [catalog.json](https://raw.githubusercontent.com/totokim222111/openworld-assets-cc-by-sa/main/catalog.json) | CC BY-SA 4.0 / 3.0 (Attribution-ShareAlike). Derivatives MUST be distributed under the same CC BY-SA license with full attribution (`CREDITS.txt`). |
 
 > **Strict Quarantine Policy (`RED / Non-Commercial / Proprietary EULA / Unknown`)**: Excluded from all public GitHub asset repositories and excluded from commercial AI API search by default.
 
@@ -74,8 +74,8 @@ Every published asset is individually verified against its upstream license. Non
 
 - **Global Data Providers Investigated**: **190** across 21 global regions
 - **Download-Verified Providers**: **159** | **Commercially Usable Providers**: **112**
-- **Total Indexed Individual Assets**: **4,508**
-- **Publicly Published & License-Audited Assets**: **1400** (all 100% studio-render verified)
+- **Total Indexed Individual Assets**: **4,627**
+- **Publicly Published & License-Audited Assets**: **1756** (all 100% studio-render verified)
 - **Optimization Tiers**: `SOURCE` (lossless archive) · `MASTER` · `DESKTOP` (up to 4K) · `WEB` (1K–2K Meshopt GLB) · `VR` (Quest 2 WebXR drawcall-joined GLB) · `COLLISION` (low-poly collider)
 
 ## Platform Components (Self-Host / Local API & MCP)
@@ -90,4 +90,4 @@ Every published asset is individually verified against its upstream license. Non
 
 Platform software code in this repository is licensed under the **MIT License** (`LICENSE`). All individual 3D assets belong to their original creators/institutions and are governed strictly by their individual licenses documented in each sibling repository's `LICENSE.md` and `CREDITS.txt`.
 
-*Updated: 2026-12-25 06:28 UTC*
+*Updated: 2026-12-25 11:40 UTC*

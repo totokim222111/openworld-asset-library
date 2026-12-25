@@ -40,15 +40,20 @@ CURATED_HERO_IDS = [
     "kr_culture_00015477",                               # 8. Jeju Mokgwana Gyullimdang Pavilion
     "kr_culture_00104151",                               # 9. M4A3E8 Sherman Medium Tank
     "kr_dgk_sajikdan_15115297",                          # 10. Sajikdan Royal Altar Main Gate
-    "kr_culture_00104150",                               # 11. Culture Station Seoul 284
-    "ph_model_korean_public_payphone_01",                # 12. Korean Public Payphone (1990s Retro)
-    "kr_culture_00104148",                               # 13. Mika3-161 Steam Locomotive
-    "kr_culture_00104083",                               # 14. Emperor Sunjong's 1918 Imperial Cadillac
-    "khs_gyeongbokgung_gwanghwamun_woldae",              # 15. Gyeongbokgung Gwanghwamun & Woldae
-    "kr_culture_00020962",                               # 16. Suwon Hwaseong Geojunggi Crane
-    "kr_dgk_gyeongbokgung_west_wing_15115254",           # 17. Gyeongbokgung Hamhwadang West Corridor
-    "kr_dgk_jongmyo_yeongnyeongjeon_15114584",           # 18. Jongmyo Yeongnyeongjeon Hall
-    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 19. Marble Bust of Emperor Augustus (CC BY-SA)
+    "ph_model_dutch_ship_large_01",                      # 11. 17th-Century Dutch Galleon Ship (CC0)
+    "kr_dgk_15115310",                                   # 12. Jongchinbu Gyeonggeundang Royal Hall
+    "kr_culture_00104150",                               # 13. Culture Station Seoul 284
+    "ph_model_Television_01",                            # 14. 1980s-90s Retro CRT Television (CC0)
+    "ph_model_korean_public_payphone_01",                # 15. Korean Public Payphone (1990s Retro)
+    "kr_dgk_oryukdo_15107643",                           # 16. Busan Oryukdo Coastal Islands 3D Scan
+    "kr_culture_00104148",                               # 17. Mika3-161 Steam Locomotive
+    "kr_culture_00104083",                               # 18. Emperor Sunjong's 1918 Imperial Cadillac
+    "khs_gyeongbokgung_gwanghwamun_woldae",              # 19. Gyeongbokgung Gwanghwamun & Woldae
+    "kr_culture_00020962",                               # 20. Suwon Hwaseong Geojunggi Crane
+    "ph_model_CashRegister_01",                          # 21. Vintage Mechanical Cash Register (CC0)
+    "kr_dgk_gyeongbokgung_15115286",                     # 22. Gyeongbokgung Taewonjeon Hall
+    "kr_dgk_jongmyo_yeongnyeongjeon_15114584",           # 23. Jongmyo Yeongnyeongjeon Hall
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 24. Marble Bust of Emperor Augustus (CC BY-SA)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 

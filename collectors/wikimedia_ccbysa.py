@@ -32,6 +32,12 @@ SEARCH_QUERIES = [
     ("intitle:.stl (helmet OR armor OR sword OR shield OR cannon)", "heritage", "역사 무구·갑옷"),
     ("intitle:.stl (dinosaur OR ammonite OR trilobite OR vertebrate)", "nature", "고생물 화석"),
     ("intitle:.stl (lighthouse OR windmill OR fountain OR pavilion OR basilica)", "architecture", "역사 랜드마크"),
+    ("intitle:.stl (roman OR greek OR egyptian OR byzantine OR medieval)", "heritage", "고대·중세 유물"),
+    ("intitle:.stl (cathedral OR abbey OR chapel OR cloister OR belltower)", "architecture", "유럽 성당·수도원"),
+    ("intitle:.stl (museum OR artefact OR sculpture OR marble OR bronze)", "heritage", "박물관 조각·청동"),
+    ("intitle:.stl (galleon OR trireme OR frigate OR warship OR submarine)", "vehicle", "역사 군함·선박"),
+    ("intitle:.stl (temple OR shrine OR stupa OR torii OR buddha)", "heritage", "아시아 사원·불상"),
+    ("intitle:.stl (cranium OR femur OR mammoth OR mastodon OR trex)", "nature", "자연사 골격 표본"),
 ]
 
 

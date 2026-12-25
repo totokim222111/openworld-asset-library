@@ -33,14 +33,24 @@ from owal_config import LOCAL_ROOT
 SOURCE_ID = "kr_data_go_kr_3d"
 MANIFEST_PATH = LOCAL_ROOT / "catalog" / "korea_data_go_kr_3d.json"
 
-# S-tier iconic Korean monuments prioritized first
+# S-tier iconic Korean monuments & public infrastructure prioritized first
 PRIORITY_LANDMARKS = [
+    "다보탑", "금관총", "만파식적", "SRT수서역", "탄광산업", "전라병영성", "종친부", "오륙도", "제주마",
+    "덕수궁_석조전_", "덕수궁 중화전", "덕수궁_중명전", "덕수궁_경효전", "덕수궁_광명문", "덕수궁_중화전동행각",
+    "경복궁 태원전", "경복궁 자선당", "경복궁 대전내소주방", "경복궁 대전외소주방", "경복궁 대전생물방", "경복궁 건춘문", "경복궁 함원전",
     "흥인지문", "창의문", "숙정문", "숭례문", "광희문", "혜화문",
     "창덕궁 인정전", "창덕궁", "경복궁 사정전", "경복궁 근정", "경복궁 강녕전", "경복궁 건숙문",
     "경복궁 여강문", "경복궁 숭덕문", "경복궁 삼비문", "경복궁 필성문", "경복궁 연수문",
-    "덕수궁_석조전_", "덕수궁_석조전서관", "덕수궁_정관헌", "덕수궁_준명당", "덕수궁 함녕전", "덕수궁",
+    "덕수궁_석조전서관", "덕수궁_정관헌", "덕수궁_준명당", "덕수궁 함녕전", "덕수궁",
     "창경궁", "종묘", "사직단", "수원화성", "불국사", "석굴암", "경주", "남원", "강진",
 ]
+
+# Strictly skip modern commercial movie costumes, actor names, trophies, and facial biometric data
+SKIP_RIGHTS_WORDS = (
+    "의상", "트로피", "영화상", "영화제", "백상", "청룡", "대종상", "영평상",
+    "핑크리봉", "촬영상", "금용상", "상패", "발화 얼굴", "정우성", "송강호",
+    "이미숙", "장동건", "현빈", "강철비", "스캔들", "만추",
+)
 
 # Simple Korean-to-English landmark slug translator for clean cross-platform filenames & IDs
 KO_EN_MAP = [
@@ -342,8 +352,8 @@ def collect_korea_data_go_kr(
         # Fast-skip already verified or intentionally excluded PKs without re-fetching detail page
         with get_conn() as conn:
             already = conn.execute(
-                "SELECT asset_id FROM assets WHERE asset_id LIKE ? AND download_status IN ('verified', 'excluded_render_quality', 'excluded_duplicate') LIMIT 1",
-                (f"kr_dgk_%_{pk}",),
+                "SELECT asset_id FROM assets WHERE (asset_id = ? OR asset_id LIKE ?) AND download_status IN ('verified', 'excluded_render_quality', 'excluded_duplicate') LIMIT 1",
+                (f"kr_dgk_{pk}", f"kr_dgk_%_{pk}"),
             ).fetchone()
             if already:
                 seen_monuments.add(dkey)
@@ -420,6 +430,9 @@ def collect_korea_data_go_kr(
         if captcha_stopped or downloaded >= target_new:
             continue
         if not detail["is_kogl1"] or not detail["dl_args"]:
+            continue
+        if any(sw in title for sw in SKIP_RIGHTS_WORDS):
+            skipped_license += 1
             continue
         if dkey in seen_monuments:
             skipped_dup += 1

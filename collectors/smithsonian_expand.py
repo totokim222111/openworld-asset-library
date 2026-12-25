@@ -65,6 +65,42 @@ TOPIC_QUERIES = [
     ("rocket glb", "vehicle", "S", "로켓·우주 발사체"),
     ("satellite glb", "vehicle", "S", "인공위성"),
     ("rover glb", "vehicle", "S", "행성 탐사 로버"),
+    ("airplane glb", "vehicle", "S", "역사 항공기"),
+    ("plane glb", "vehicle", "S", "항공기·비행기"),
+    ("car glb", "vehicle", "S", "역사 차량"),
+    ("boat glb", "vehicle", "A", "역사 선박·보트"),
+    ("building glb", "architecture", "S", "역사 건축물"),
+    ("house glb", "architecture", "S", "전통 가옥·건축"),
+    ("column glb", "architecture", "A", "고대 기둥·건축"),
+    ("arch glb", "architecture", "A", "아치·건축 유물"),
+    ("figurine glb", "heritage", "A", "박물관 인물상"),
+    ("figure glb", "heritage", "A", "박물관 조각상"),
+    ("head glb", "heritage", "A", "박물관 두상 조각"),
+    ("horse glb", "nature", "A", "동물·말 표본"),
+    ("lion glb", "heritage", "A", "사자 조각·표본"),
+    ("eagle glb", "nature", "A", "독수리·조류"),
+    ("dragon glb", "heritage", "A", "동아시아 용 유물"),
+    ("elephant glb", "nature", "A", "코끼리·포유류 표본"),
+    ("fish glb", "nature", "A", "어류 표본"),
+    ("porcelain glb", "heritage", "A", "청자·백자 도자기"),
+    ("stoneware glb", "heritage", "A", "석기·도기 유물"),
+    ("pitcher glb", "heritage", "A", "고대 주전자·항아리"),
+    ("cup glb", "heritage", "A", "역사 잔·기물"),
+    ("plate glb", "heritage", "A", "고대 접시·도자기"),
+    ("chest glb", "furniture", "A", "역사 궤짝·가구"),
+    ("table glb", "furniture", "A", "역사 탁자·가구"),
+    ("box glb", "prop", "A", "고대 함·상자"),
+    ("camera glb", "prop", "A", "역사 카메라"),
+    ("globe glb", "prop", "A", "역사 지구의"),
+    ("bell glb", "heritage", "A", "고대 종·범종"),
+    ("drum glb", "heritage", "A", "전통 북·악기"),
+    ("shield glb", "heritage", "A", "방패·고대 무구"),
+    ("bone glb", "nature", "A", "고생물 뼈 화석"),
+    ("tooth glb", "nature", "A", "화석 치아 표본"),
+    ("plant glb", "nature", "A", "식물 표본"),
+    ("wood glb", "heritage", "A", "목조 유물"),
+    ("gold glb", "heritage", "A", "금제 유물"),
+    ("silver glb", "heritage", "A", "은제 유물"),
 ]
 
 
@@ -140,7 +176,7 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
                 head = SESSION.head(url, timeout=15, allow_redirects=True)
                 clen = int(head.headers.get("Content-Length", "0") or 0)
                 ctype = (head.headers.get("Content-Type") or "").lower()
-                if clen > 35_000_000 or (clen > 0 and clen < 25_000):
+                if clen > 55_000_000 or (clen > 0 and clen < 25_000):
                     continue
                 if "html" in ctype:
                     continue

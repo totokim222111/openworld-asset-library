@@ -105,8 +105,8 @@ def index_and_collect_nasa(download_limit: int = 16) -> dict[str, Any]:
         try:
             with get_conn() as conn:
                 row = conn.execute("SELECT * FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-                if row and row["download_status"] == "verified":
-                    downloaded.append({"asset_id": aid, "status": "already_verified"})
+                if row and row["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
+                    downloaded.append({"asset_id": aid, "status": f"skip_{row['download_status']}"})
                     continue
                 rec = dict(row)
             with tempfile.TemporaryDirectory(prefix=f"nasa_{stem}_") as td:
