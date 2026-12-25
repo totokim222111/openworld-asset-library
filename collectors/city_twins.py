@@ -15,6 +15,20 @@ DUTCH_DISTRICTS = [
     ("amsterdam_canal", "Amsterdam Canal Ring 3DBAG LoD2.2 Tile", "네덜란드 암스테르담 운하 지구 3DBAG 실측 타일", "Amsterdam, Netherlands", "121100,487100,121450,487450"),
     ("rotterdam_center", "Rotterdam City Center 3DBAG LoD2.2 Tile", "네덜란드 로테르담 도심 3DBAG 실측 타일", "Rotterdam, Netherlands", "92400,437200,92800,437600"),
     ("utrecht_dom", "Utrecht Dom Quarter 3DBAG LoD2.2 Tile", "네덜란드 위트레흐트 도심 3DBAG 실측 타일", "Utrecht, Netherlands", "136600,455700,137000,456100"),
+    ("den_haag_binnenhof", "The Hague Binnenhof 3DBAG LoD2.2 Tile", "네덜란드 헤이그 비넨호프 3DBAG 실측 타일", "The Hague, Netherlands", "81100,455000,81500,455400"),
+    ("leiden_centrum", "Leiden Historic Center 3DBAG LoD2.2 Tile", "네덜란드 레이던 구도심 3DBAG 실측 타일", "Leiden, Netherlands", "93500,463800,93900,464200"),
+    ("haarlem_grote_markt", "Haarlem Grote Markt 3DBAG LoD2.2 Tile", "네덜란드 하를럼 광장 3DBAG 실측 타일", "Haarlem, Netherlands", "103600,488200,104000,488600"),
+    ("groningen_center", "Groningen City Center 3DBAG LoD2.2 Tile", "네덜란드 흐로닝언 도심 3DBAG 실측 타일", "Groningen, Netherlands", "233600,581900,234000,582300"),
+    ("maastricht_vrijthof", "Maastricht Vrijthof 3DBAG LoD2.2 Tile", "네덜란드 마스트리흐트 광장 3DBAG 실측 타일", "Maastricht, Netherlands", "176100,317500,176500,317900"),
+    ("eindhoven_center", "Eindhoven City Center 3DBAG LoD2.2 Tile", "네덜란드 에인트호번 도심 3DBAG 실측 타일", "Eindhoven, Netherlands", "161100,383000,161500,383400"),
+    ("nijmegen_waalkade", "Nijmegen Waalkade 3DBAG LoD2.2 Tile", "네덜란드 네이메헌 구도심 3DBAG 실측 타일", "Nijmegen, Netherlands", "187400,428500,187800,428900"),
+    ("alkmaar_kaasmarkt", "Alkmaar Cheese Market 3DBAG LoD2.2 Tile", "네덜란드 알크마르 구도심 3DBAG 실측 타일", "Alkmaar, Netherlands", "111800,516100,112200,516500"),
+    ("breda_centrum", "Breda Historic Center 3DBAG LoD2.2 Tile", "네덜란드 브레다 구도심 3DBAG 실측 타일", "Breda, Netherlands", "112500,399900,112900,400300"),
+    ("arnhem_centrum", "Arnhem City Center 3DBAG LoD2.2 Tile", "네덜란드 아른험 도심 3DBAG 실측 타일", "Arnhem, Netherlands", "190600,443400,191000,443800"),
+    ("zwolle_sassenpoort", "Zwolle Historic Center 3DBAG LoD2.2 Tile", "네덜란드 즈볼러 구도심 3DBAG 실측 타일", "Zwolle, Netherlands", "202800,502800,203200,503200"),
+    ("gouda_markt", "Gouda Market Square 3DBAG LoD2.2 Tile", "네덜란드 하우다 광장 3DBAG 실측 타일", "Gouda, Netherlands", "108300,447200,108700,447600"),
+    ("middelburg_abdij", "Middelburg Abbey Quarter 3DBAG LoD2.2 Tile", "네덜란드 미델뷔르흐 수도원 지구 3DBAG 실측 타일", "Middelburg, Netherlands", "31300,391400,31700,391800"),
+    ("amersfoort_koppelpoort", "Amersfoort Old Town 3DBAG LoD2.2 Tile", "네덜란드 아메르스포르트 구도심 3DBAG 실측 타일", "Amersfoort, Netherlands", "154800,463000,155200,463400"),
 ]
 
 

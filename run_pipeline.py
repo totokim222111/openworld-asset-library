@@ -84,7 +84,11 @@ def render_all_missing_previews(use_bpy: bool = True, shard_idx: int = 0, num_sh
     for r in rows:
         aid = r["asset_id"]
         if use_bpy:
-            cands = [r["desktop_path"], r["master_path"], r["web_path"], r["local_path"]]
+            # Prefer lean DESKTOP (<=22 MB) for instant load; for ultra-huge multi-million-poly scans use WEB tier
+            cands = []
+            if r["desktop_path"] and Path(r["desktop_path"]).exists() and Path(r["desktop_path"]).stat().st_size <= 22 * 1024 * 1024:
+                cands.append(r["desktop_path"])
+            cands.extend([r["web_path"], r["desktop_path"], r["master_path"], r["local_path"]])
         else:
             cands = [r["web_path"], r["desktop_path"], r["local_path"]]
         glb = next((c for c in cands if c and Path(c).exists()), "")
@@ -108,7 +112,7 @@ def render_all_missing_previews(use_bpy: bool = True, shard_idx: int = 0, num_sh
     if use_bpy:
         from converters.render_preview_bpy import render_batch_bpy
         batch_fn = render_batch_bpy
-        chunk_sz = 15
+        chunk_sz = 10
         print(f"\n=== RENDERING {len(jobs)} STUDIO PREVIEWS + TURNTABLES (Blender Cycles OPTIX shard {shard_idx+1}/{num_shards}) ===", flush=True)
     else:
         batch_fn = render_batch

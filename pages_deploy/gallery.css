@@ -290,6 +290,10 @@ a { color: inherit; text-decoration: none; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.card-sub span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .card-links {
   margin-top: auto;
   padding-top: 7px;

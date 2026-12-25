@@ -194,40 +194,101 @@ def _pick_best_mesh_in_extracted(files: list[Path]) -> Path | None:
     return None
 
 
+_BPY_CONVERT_CODE = r"""
+import contextlib, io, sys
+from pathlib import Path
+import bpy
+
+mesh_path, out_glb, max_tris = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.obj_import(filepath=str(mesh_path))
+    mesh_objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data]
+    if not mesh_objs:
+        raise SystemExit("Blender imported 0 meshes")
+    total_polys = sum(len(o.data.polygons) for o in mesh_objs)
+    if total_polys > max_tris:
+        ratio = max(0.04, min(0.95, max_tris / float(total_polys)))
+        for o in mesh_objs:
+            if len(o.data.polygons) > 4000:
+                mod = o.modifiers.new(name="OWAL_Decimate", type="DECIMATE")
+                mod.decimate_type = "COLLAPSE"
+                mod.ratio = ratio
+                mod.use_collapse_triangulate = True
+    bpy.ops.export_scene.gltf(
+        filepath=str(out_glb),
+        export_format="GLB",
+        export_apply=True,
+        export_texcoords=True,
+        export_normals=True,
+        export_materials="EXPORT",
+        export_image_format="JPEG",
+        export_jpeg_quality=85,
+    )
+"""
+
+
+def _blender_obj_to_glb(mesh_path: Path, out_glb: Path, max_tris: int = 360_000) -> Path:
+    """Fast C++ Blender 4.4 (`bpy`) OBJ/MTL -> GLB converter in an isolated subprocess (avoids DLL conflicts)."""
+    import subprocess
+    import sys
+
+    proc = subprocess.run(
+        [sys.executable, "-c", _BPY_CONVERT_CODE, str(mesh_path), str(out_glb), str(max_tris)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=300,
+    )
+    if proc.returncode != 0 or not out_glb.exists() or out_glb.stat().st_size < 1000:
+        err_msg = (proc.stderr or proc.stdout or "unknown error").strip()[-240:]
+        raise RuntimeError(f"Blender OBJ->GLB failed on {mesh_path.name}: {err_msg}")
+    return out_glb
+
+
 def _convert_korean_mesh_to_glb(mesh_path: Path, out_glb: Path) -> Path:
-    """Convert Korean heritage FBX/OBJ/STL to clean GLB, applying fast decimation if raw mesh is ultra-dense."""
+    """Convert Korean heritage FBX/OBJ/STL to clean GLB; uses C++ Blender bpy for large OBJs (>25 MB)."""
     ext = mesh_path.suffix.lower()
     if ext in (".glb", ".gltf"):
         return mesh_path
     if ext == ".fbx":
         return fbx_to_glb(mesh_path, out_glb)
-    # OBJ / DAE / STL / PLY via trimesh
-    loaded = trimesh.load(str(mesh_path), force="scene")
-    if isinstance(loaded, trimesh.Scene):
-        total_faces = sum(len(g.faces) for g in loaded.geometry.values() if isinstance(g, trimesh.Trimesh))
-        if total_faces == 0:
-            raise ValueError(f"Empty mesh in {mesh_path.name}")
-        # If untextured ultra-dense scan (>250k faces), simplify cleanly
-        for gname, geom in list(loaded.geometry.items()):
-            if not isinstance(geom, trimesh.Trimesh):
-                continue
-            has_tex = hasattr(geom.visual, "material") and getattr(geom.visual.material, "image", None) is not None
-            if len(geom.faces) > 280_000 and not has_tex:
-                red = min(0.90, 1.0 - (140_000.0 / len(geom.faces)))
-                v_out, f_out = fast_simplification.simplify(
-                    np.asarray(geom.vertices, dtype=np.float32),
-                    np.asarray(geom.faces, dtype=np.int32),
-                    target_reduction=red,
-                )
-                new_m = trimesh.Trimesh(vertices=v_out, faces=f_out, process=True)
-                new_m.visual = trimesh.visual.TextureVisuals(
-                    material=trimesh.visual.material.PBRMaterial(
-                        baseColorFactor=[208, 198, 184, 255], metallicFactor=0.04, roughnessFactor=0.72
+    # Huge ASCII OBJs (>25 MB) are 50x faster and texture-preserving via C++ Blender bpy!
+    if ext == ".obj" and mesh_path.stat().st_size > 25 * 1024 * 1024:
+        return _blender_obj_to_glb(mesh_path, out_glb)
+    # Small OBJ / DAE / STL / PLY via trimesh (fallback to Blender if trimesh fails)
+    try:
+        loaded = trimesh.load(str(mesh_path), force="scene")
+        if isinstance(loaded, trimesh.Scene):
+            total_faces = sum(len(g.faces) for g in loaded.geometry.values() if isinstance(g, trimesh.Trimesh))
+            if total_faces == 0:
+                raise ValueError(f"Empty mesh in {mesh_path.name}")
+            for gname, geom in list(loaded.geometry.items()):
+                if not isinstance(geom, trimesh.Trimesh):
+                    continue
+                has_tex = hasattr(geom.visual, "material") and getattr(geom.visual.material, "image", None) is not None
+                if len(geom.faces) > 280_000 and not has_tex:
+                    red = min(0.90, 1.0 - (140_000.0 / len(geom.faces)))
+                    v_out, f_out = fast_simplification.simplify(
+                        np.asarray(geom.vertices, dtype=np.float32),
+                        np.asarray(geom.faces, dtype=np.int32),
+                        target_reduction=red,
                     )
-                )
-                loaded.geometry[gname] = new_m
-    loaded.export(str(out_glb))
-    return out_glb
+                    new_m = trimesh.Trimesh(vertices=v_out, faces=f_out, process=True)
+                    new_m.visual = trimesh.visual.TextureVisuals(
+                        material=trimesh.visual.material.PBRMaterial(
+                            baseColorFactor=[208, 198, 184, 255], metallicFactor=0.04, roughnessFactor=0.72
+                        )
+                    )
+                    loaded.geometry[gname] = new_m
+        loaded.export(str(out_glb))
+        return out_glb
+    except Exception:
+        if ext == ".obj":
+            return _blender_obj_to_glb(mesh_path, out_glb)
+        raise
 
 
 def collect_korea_data_go_kr(
@@ -278,10 +339,10 @@ def collect_korea_data_go_kr(
         title_hint = it["title"]
         dkey = _dedup_key(title_hint)
 
-        # Fast-skip already verified PKs without re-fetching detail page
+        # Fast-skip already verified or intentionally excluded PKs without re-fetching detail page
         with get_conn() as conn:
             already = conn.execute(
-                "SELECT asset_id FROM assets WHERE asset_id LIKE ? AND download_status = 'verified' LIMIT 1",
+                "SELECT asset_id FROM assets WHERE asset_id LIKE ? AND download_status IN ('verified', 'excluded_render_quality', 'excluded_duplicate') LIMIT 1",
                 (f"kr_dgk_%_{pk}",),
             ).fetchone()
             if already:
@@ -436,7 +497,7 @@ def collect_korea_data_go_kr(
                     if not mesh_p:
                         print(f"[data.go.kr KOGL1] SKIP NO MESH IN ZIP: {title} ({[f.suffix for f in files[:6]]})", flush=True)
                         continue
-                    if mesh_p.suffix.lower() == ".obj" and mesh_p.stat().st_size > 160 * 1024 * 1024:
+                    if mesh_p.suffix.lower() == ".obj" and mesh_p.stat().st_size > 650 * 1024 * 1024:
                         print(f"[data.go.kr KOGL1] SKIP HUGE RAW OBJ ({mesh_p.stat().st_size/1e6:.1f} MB): {title}", flush=True)
                         continue
                     glb_in = _convert_korean_mesh_to_glb(mesh_p, td_p / f"{aid}.glb")

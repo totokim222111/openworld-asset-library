@@ -27,6 +27,11 @@ SEARCH_QUERIES = [
     ("intitle:.stl (monument OR relief OR arch OR column OR sphinx)", "heritage", "문화유산 기념물"),
     ("intitle:.stl (fossil OR skull OR skeleton OR artifact)", "nature", "자연사·고고학 표본"),
     ("intitle:.stl (ship OR aircraft OR locomotive OR bridge)", "vehicle", "교통·구조물"),
+    ("intitle:.stl (fortress OR palace OR mosque OR pagoda OR pyramid)", "architecture", "궁궐·성채·사원"),
+    ("intitle:.stl (vase OR pottery OR amphora OR vessel OR chalice)", "heritage", "고대 도기·유물"),
+    ("intitle:.stl (helmet OR armor OR sword OR shield OR cannon)", "heritage", "역사 무구·갑옷"),
+    ("intitle:.stl (dinosaur OR ammonite OR trilobite OR vertebrate)", "nature", "고생물 화석"),
+    ("intitle:.stl (lighthouse OR windmill OR fountain OR pavilion OR basilica)", "architecture", "역사 랜드마크"),
 ]
 
 
@@ -68,7 +73,7 @@ def collect_wikimedia_ccbysa(target_new: int = 25) -> dict[str, Any]:
         try:
             r = SESSION.get(
                 "https://commons.wikimedia.org/w/api.php",
-                params={"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 35, "format": "json"},
+                params={"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 50, "format": "json"},
                 headers=WM_HEADERS,
                 timeout=25,
             )
@@ -77,7 +82,7 @@ def collect_wikimedia_ccbysa(target_new: int = 25) -> dict[str, Any]:
                 continue
             r2 = SESSION.get(
                 "https://commons.wikimedia.org/w/api.php",
-                params={"action": "query", "titles": "|".join(hits[:25]), "prop": "imageinfo", "iiprop": "url|size|extmetadata", "format": "json"},
+                params={"action": "query", "titles": "|".join(hits[:45]), "prop": "imageinfo", "iiprop": "url|size|extmetadata", "format": "json"},
                 headers=WM_HEADERS,
                 timeout=25,
             )

@@ -78,7 +78,7 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
         if downloaded >= target_new:
             break
         try:
-            r = SESSION.get(SEARCH_API, params={"q": query, "rows": 25, "start": 0}, timeout=25)
+            r = SESSION.get(SEARCH_API, params={"q": query, "rows": 50, "start": 0}, timeout=25)
             if not r.ok:
                 continue
             rows = (r.json() or {}).get("rows") or []
@@ -87,7 +87,7 @@ def collect_smithsonian_expanded(target_new: int = 20) -> dict[str, Any]:
 
         topic_dl = 0
         for row in rows:
-            if topic_dl >= 4 or downloaded >= target_new:
+            if topic_dl >= 8 or downloaded >= target_new:
                 break
             content = row.get("content") or row
             title = (row.get("title") or content.get("title") or "").strip()

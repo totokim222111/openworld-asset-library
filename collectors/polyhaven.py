@@ -204,8 +204,8 @@ def download_polyhaven_models(limit: int = 28) -> list[dict[str, Any]]:
         try:
             with get_conn() as conn:
                 row = conn.execute("SELECT * FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-                if row and row["download_status"] == "verified":
-                    results.append({"asset_id": aid, "status": "already_verified"})
+                if row and row["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
+                    results.append({"asset_id": aid, "status": f"skip_{row['download_status']}"})
                     continue
                 asset_rec = dict(row) if row else None
 
@@ -271,8 +271,8 @@ def download_polyhaven_pbr_materials(limit: int = 8) -> list[dict[str, Any]]:
         try:
             with get_conn() as conn:
                 row = conn.execute("SELECT * FROM assets WHERE asset_id = ?", (aid,)).fetchone()
-                if row and row["download_status"] == "verified":
-                    results.append({"asset_id": aid, "status": "already_verified"})
+                if row and row["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
+                    results.append({"asset_id": aid, "status": f"skip_{row['download_status']}"})
                     continue
                 asset_rec = dict(row) if row else None
             if not asset_rec:

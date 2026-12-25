@@ -96,8 +96,8 @@ def render_single_asset_bpy(
     glb_path: Path,
     preview_out: Path,
     turntable_out: Path | None = None,
-    hero_samples: int = 10,
-    turn_samples: int = 6,
+    hero_samples: int = 8,
+    turn_samples: int = 4,
 ) -> dict[str, Any]:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -106,11 +106,14 @@ def render_single_asset_bpy(
     scene.cycles.use_denoising = True
     if backend == "OPTIX":
         scene.cycles.denoiser = "OPTIX"
-    scene.cycles.max_bounces = 3
+    scene.cycles.max_bounces = 2
     scene.cycles.diffuse_bounces = 1
     scene.cycles.glossy_bounces = 1
     scene.cycles.transmission_bounces = 1
+    scene.cycles.transparent_max_bounces = 4
     scene.cycles.volume_bounces = 0
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.06
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.resolution_percentage = 100
