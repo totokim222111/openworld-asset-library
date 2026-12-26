@@ -44,8 +44,13 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
             # Find 2K-JPG zip download URL from downloadFolders
             dl_url = ""
             file_sz = 0
-            folders = (item.get("downloadFolders") or {}).get("default", {}).get("downloadFiletypeCategories", {})
-            zip_cats = folders.get("zip", {}).get("downloads", [])
+            folders = (item.get("downloadFolders") or {}).get("default", {})
+            if isinstance(folders, dict):
+                folders = folders.get("downloadFiletypeCategories", {})
+            if not isinstance(folders, dict):
+                continue
+            zip_node = folders.get("zip", {})
+            zip_cats = zip_node.get("downloads", []) if isinstance(zip_node, dict) else []
             for d in zip_cats:
                 attr = (d.get("attribute") or "").upper()
                 if attr in ("2K-JPG", "2K-PNG", "1K-JPG", "4K-JPG"):
@@ -99,7 +104,7 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
         if len(picked) >= download_limit:
             break
         pref = rec["asset_id"].split("_")[1][:5]
-        if pref_counts.get(pref, 0) >= 6:
+        if pref_counts.get(pref, 0) >= 18:
             continue
         pref_counts[pref] = pref_counts.get(pref, 0) + 1
         picked.append((rec, dl_url))

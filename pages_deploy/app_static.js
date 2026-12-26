@@ -1095,13 +1095,15 @@ async function boot() {
   bindEvents();
   applyDashboardLang();
 
-  const [stats, assets, sources, queue, creditsText] = await Promise.all([
+  const [stats, verifiedAssets, indexedAssets, sources, queue, creditsText] = await Promise.all([
     fetch('/data/stats.json').then((r) => r.json()),
     fetch('/data/assets.json').then((r) => r.json()),
+    fetch('/data/assets_indexed.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     fetch('/data/sources.json').then((r) => r.json()),
     fetch('/data/queue.json').then((r) => r.json()),
     fetch('/data/credits.txt').then((r) => r.text()),
   ]);
+  const assets = [...verifiedAssets, ...indexedAssets];
 
   state.stats = stats;
   state.assets = assets.map((a) => {

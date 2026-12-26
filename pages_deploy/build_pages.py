@@ -28,63 +28,74 @@ CF_WRAPPER = Path("D:/CodexData/Home/credentials/cloudflare_dpapi.py")
 CF_ACCOUNT_ID = "b1d321ac1cbf215e528bf480467baac2"
 PAGES_PROJECT = "openworld-assets"
 
-# Hand-curated showcase heroes shown on Row 1-8 in default "Featured" sort
+# Hand-curated showcase heroes shown on Row 1-10 in default "Featured" sort
 CURATED_HERO_IDS = [
     "kr_dgk_changdeokgung_injeongjeon_jeongj_15114624",  # 1. Changdeokgung Injeongjeon (UNESCO)
     "khs_13984209342670223083",                          # 2. Gilt-Bronze Pensive Bodhisattva (National Treasure No. 83)
     "si3d_command_module_apollo_11_comman",              # 3. Apollo 11 Command Module (Smithsonian CC0)
     "khs_13984209351760227922",                          # 4. Seated Pure Gold Buddha (National Treasure No. 80)
-    "jp_plateau_tokyo_533945",                           # 5. Tokyo Shinjuku & Shibuya LoD2 3D City
-    "khs_13984857852864015584",                          # 6. Cheomseongdae Observatory (National Treasure No. 31)
-    "khs_13984209338823221061",                          # 7. Phoenix-Head Glass Ewer (National Treasure No. 193)
-    "si3d_1903_wright_flyer_1903_w",                     # 8. 1903 Wright Flyer (Smithsonian CC0)
-    "khs_13930736474473000352",                          # 9. Silla Horseback Rider Vessel (National Treasure No. 91)
-    "khs_13984857858487018739",                          # 10. Seonrimwonji Gilt-Bronze Standing Bodhisattva (Treasure)
-    "khs_13984209345951224956",                          # 11. Gameunsa West Pagoda Inner Reliquary Shrine (Treasure No. 366)
-    "khs_13984857819976004364",                          # 12. Gyeongju Sacheonwangsa Five-Story Wooden Pagoda (KOGL1)
-    "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 13. Space Shuttle Discovery OV-103 (Smithsonian CC0)
-    "khs_13984209343227223422",                          # 14. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
-    "nasa_international_space_station_iss",              # 15. International Space Station ISS (NASA Public Domain)
-    "khs_13984209345328224582",                          # 16. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
-    "khs_13984209371469238520",                          # 17. Silla Dragon-Pommel Sword (Hwandudaedo)
-    "khs_13984209346575225381",                          # 18. Gameunsa West Pagoda Four Heavenly Kings Outer Reliquary (Treasure No. 366)
-    "khs_13999891691364087865",                          # 19. Changdeokgung Yeongyeongdang Hall (Treasure)
-    "khs_13928228084589100102",                          # 20. Taean Mado Shipwreck No. 1 Goryeo Cargo Ship (KOGL1)
-    "kr_culture_00104084",                               # 21. Empress Sunjong's 1919 Imperial Daimler
-    "khs_13984209332231219890",                          # 22. Geumgwanchong Pure Gold Wing Crown Ornament (Silla Capital)
-    "khs_13984209369210237332",                          # 23. Gilt-Bronze Pagoda-Finial Reliquary Urn (Silla Capital)
-    "khs_13930736475148000428",                          # 24. Silla Royal Silver Crown with Gold Spangles (Silla Capital)
-    "khs_13984206809222034503",                          # 25. Joseon Tongsinsa Diplomatic Vessel (KOGL1)
-    "khs_13984207328762060243",                          # 26. Gyeongbokgung Parujeong Octagonal Pavilion (KOGL1)
-    "khs_13984209331044219200",                          # 27. Seobongchong Silla Gold Crown (Treasure No. 339)
-    "khs_13984207342002069923",                          # 28. Gyeongbokgung Sujeongjeon Hall (Treasure No. 1760)
-    "khs_13984206766067011229",                          # 29. Namhansanseong Sueojangdae Command Post (UNESCO)
-    "khs_13928228086146100312",                          # 30. Gyeongbokgung Geunjeongjeon Royal Throne (KOGL1)
-    "khs_13984857850041013909",                          # 31. Hwangnyongsa Monumental Gilt-Bronze Buddha (KOGL1)
-    "khs_13984206776303017264",                          # 32. Damyang Soswaewon Jewoldang Pavilion (Scenic Site)
-    "khs_13984209410806258813",                          # 33. Silla Gold-and-Silver Inlaid Bronze Incense Burner
-    "khs_13930303702249018265",                          # 34. Jeju Sanbangsan Volcanic Lava Dome (Scenic Site)
-    "khs_13928228086813100404",                          # 35. Goryeo Celadon Incense Burner with Lion Lid (KOGL1)
-    "khs_13930304035303019075",                          # 36. Namhae Gacheon Terraced Rice Paddies (Scenic Site No. 15)
-    "khs_13928228086951100422",                          # 37. Mudeungsan Columnar Basalt Joints (Natural Monument)
-    "khs_13984206775828017075",                          # 38. Damyang Soswaewon Gwangpunggak Pavilion (KOGL1)
-    "khs_13984207327164059319",                          # 39. Gyeongbokgung Sinmumun North Gate (KOGL1)
-    "khs_13984207351580077218",                          # 40. Gyeongbokgung Yeongjegyo Royal Stone Bridge (KOGL1)
-    "khs_13999891602064021815",                          # 41. Changgyeonggung Yeongchunheon & Jipbokheon (KOGL1)
-    "khs_13928228084374100073",                          # 42. Suncheon Naganeupseong Thatched Folk House (KOGL1)
-    "khs_13930301722688007194",                          # 43. Cinereous Vulture (Korean Natural Monument)
-    "khs_13930302978807013683",                          # 44. Red-crowned Crane (Korean Natural Monument)
-    "kr_dgk_heunginjimun_15114594",                      # 45. Heunginjimun (Dongdaemun) Fortress Gate
-    "khs_gyeongbokgung_gyeonghoeru",                     # 46. Gyeongbokgung Gyeonghoeru Pavilion
-    "nasa_mars_2020_perseverance_rover",                 # 47. NASA Mars 2020 Perseverance Rover
-    "kr_dgk_gyeongbokgung_pilseongmun_15092147",         # 48. Gyeongbokgung Pilseongmun Archway Gate (KOGL1)
-    "kr_dgk_15157602",                                   # 49. Suwon Hwaseong Haenggung Uhwagan Royal Hall (KOGL1)
-    "ph_model_dutch_ship_large_01",                      # 50. 17th-Century Dutch Galleon Ship (CC0)
-    "kr_culture_00104151",                               # 51. M4A3E8 Sherman Medium Tank
-    "ph_model_Television_01",                            # 52. 1980s-90s Retro CRT Television (CC0)
-    "ph_model_korean_public_payphone_01",                # 53. Korean Public Payphone (1990s Retro)
-    "kr_culture_00104148",                               # 54. Mika3-161 Steam Locomotive
-    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 55. Marble Bust of Emperor Augustus (CC BY-SA)
+    "khs_13984207325458058381",                          # 5. Gyeongbokgung Hyangwonjeong Pavilion (Treasure No. 1761)
+    "khs_13984857891003036892",                          # 6. Silla Gilt-Bronze Dragon-Head Flagpole Finial
+    "khs_13984209407526257034",                          # 7. Silla Gilt-Bronze Miniature Three-Story Pagoda
+    "khs_13984209340936222090",                          # 8. Smile of Silla — Gyeongju Human-Faced Roof-End Tile (Treasure No. 2010)
+    "jp_plateau_tokyo_533945",                           # 9. Tokyo Shinjuku & Shibuya LoD2 3D City
+    "khs_13984857852864015584",                          # 10. Cheomseongdae Observatory (National Treasure No. 31)
+    "khs_13984209338823221061",                          # 11. Phoenix-Head Glass Ewer (National Treasure No. 193)
+    "si3d_1903_wright_flyer_1903_w",                     # 12. 1903 Wright Flyer (Smithsonian CC0)
+    "khs_13930736474473000352",                          # 13. Silla Horseback Rider Vessel (National Treasure No. 91)
+    "khs_13984857858487018739",                          # 14. Seonrimwonji Gilt-Bronze Standing Bodhisattva (Treasure)
+    "khs_13984209345951224956",                          # 15. Gameunsa West Pagoda Inner Reliquary Shrine (Treasure No. 366)
+    "khs_13999891593883015252",                          # 16. Deoksugung Hamnyeongjeon Hall (Treasure No. 820)
+    "khs_13984207400421106865",                          # 17. Gyeongbokgung Royal Banquet Gayageum Zither
+    "khs_13999891666075069077",                          # 18. Changdeokgung Geumcheongyo Royal Stone Bridge (Treasure No. 1762)
+    "khs_13984857819976004364",                          # 19. Gyeongju Sacheonwangsa Five-Story Wooden Pagoda (KOGL1)
+    "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 20. Space Shuttle Discovery OV-103 (Smithsonian CC0)
+    "khs_13984209343227223422",                          # 21. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
+    "nasa_international_space_station_iss",              # 22. International Space Station ISS (NASA Public Domain)
+    "khs_13984209345328224582",                          # 23. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
+    "khs_13984209371469238520",                          # 24. Silla Dragon-Pommel Sword (Hwandudaedo)
+    "khs_13984209346575225381",                          # 25. Gameunsa West Pagoda Four Heavenly Kings Outer Reliquary (Treasure No. 366)
+    "khs_13999891609744027804",                          # 26. Changgyeonggung Gwancheondae Royal Observatory (Treasure No. 851)
+    "khs_13930736474466000351",                          # 27. Silla Royal Gold Incense Burner
+    "khs_13984207351093076980",                          # 28. Gyeongbokgung Heungnyemun Royal Gate
+    "khs_13984207367699087303",                          # 29. Gyeongbokgung Taewonjeon Royal Shrine Hall
+    "khs_13999891691364087865",                          # 30. Changdeokgung Yeongyeongdang Hall (Treasure)
+    "khs_13928228084589100102",                          # 31. Taean Mado Shipwreck No. 1 Goryeo Cargo Ship (KOGL1)
+    "kr_culture_00104084",                               # 32. Empress Sunjong's 1919 Imperial Daimler
+    "khs_13984209332231219890",                          # 33. Geumgwanchong Pure Gold Wing Crown Ornament (Silla Capital)
+    "khs_13984209369210237332",                          # 34. Gilt-Bronze Pagoda-Finial Reliquary Urn (Silla Capital)
+    "khs_13930736475148000428",                          # 35. Silla Royal Silver Crown with Gold Spangles (Silla Capital)
+    "khs_13984206809222034503",                          # 36. Joseon Tongsinsa Diplomatic Vessel (KOGL1)
+    "khs_13984207328762060243",                          # 37. Gyeongbokgung Parujeong Octagonal Pavilion (KOGL1)
+    "khs_13984209331044219200",                          # 38. Seobongchong Silla Gold Crown (Treasure No. 339)
+    "khs_13984207342002069923",                          # 39. Gyeongbokgung Sujeongjeon Hall (Treasure No. 1760)
+    "khs_13984206766067011229",                          # 40. Namhansanseong Sueojangdae Command Post (UNESCO)
+    "khs_13928228086146100312",                          # 41. Gyeongbokgung Geunjeongjeon Royal Throne (KOGL1)
+    "khs_13984857850041013909",                          # 42. Hwangnyongsa Monumental Gilt-Bronze Buddha (KOGL1)
+    "khs_13984206776303017264",                          # 43. Damyang Soswaewon Jewoldang Pavilion (Scenic Site)
+    "khs_13984209410806258813",                          # 44. Silla Gold-and-Silver Inlaid Bronze Incense Burner
+    "khs_13930303702249018265",                          # 45. Jeju Sanbangsan Volcanic Lava Dome (Scenic Site)
+    "khs_13928228086813100404",                          # 46. Goryeo Celadon Incense Burner with Lion Lid (KOGL1)
+    "khs_13930304035303019075",                          # 47. Namhae Gacheon Terraced Rice Paddies (Scenic Site No. 15)
+    "khs_13928228086951100422",                          # 48. Mudeungsan Columnar Basalt Joints (Natural Monument)
+    "khs_13984206775828017075",                          # 49. Damyang Soswaewon Gwangpunggak Pavilion (KOGL1)
+    "khs_13984207327164059319",                          # 50. Gyeongbokgung Sinmumun North Gate (KOGL1)
+    "khs_13984207351580077218",                          # 51. Gyeongbokgung Yeongjegyo Royal Stone Bridge (KOGL1)
+    "khs_13999891602064021815",                          # 52. Changgyeonggung Yeongchunheon & Jipbokheon (KOGL1)
+    "khs_13928228084374100073",                          # 53. Suncheon Naganeupseong Thatched Folk House (KOGL1)
+    "khs_13930301722688007194",                          # 54. Cinereous Vulture (Korean Natural Monument)
+    "khs_13930302978807013683",                          # 55. Red-crowned Crane (Korean Natural Monument)
+    "kr_dgk_heunginjimun_15114594",                      # 56. Heunginjimun (Dongdaemun) Fortress Gate
+    "khs_gyeongbokgung_gyeonghoeru",                     # 57. Gyeongbokgung Gyeonghoeru Pavilion
+    "nasa_mars_2020_perseverance_rover",                 # 58. NASA Mars 2020 Perseverance Rover
+    "kr_dgk_gyeongbokgung_pilseongmun_15092147",         # 59. Gyeongbokgung Pilseongmun Archway Gate (KOGL1)
+    "kr_dgk_15157602",                                   # 60. Suwon Hwaseong Haenggung Uhwagan Royal Hall (KOGL1)
+    "ph_model_dutch_ship_large_01",                      # 61. 17th-Century Dutch Galleon Ship (CC0)
+    "kr_culture_00104151",                               # 62. M4A3E8 Sherman Medium Tank
+    "ph_model_Television_01",                            # 63. 1980s-90s Retro CRT Television (CC0)
+    "ph_model_korean_public_payphone_01",                # 64. Korean Public Payphone (1990s Retro)
+    "kr_culture_00104148",                               # 65. Mika3-161 Steam Locomotive
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 66. Marble Bust of Emperor Augustus (CC BY-SA)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 
@@ -173,6 +184,8 @@ def _build_public_data() -> dict[str, Any]:
             pub_variants = []
             for v in vmap.get(aid, []):
                 tier = v["tier"]
+                if tier in ("MASTER", "DESKTOP") and not (is_pub and tier in ("WEB", "VR", "COLLISION")):
+                    continue
                 sz = int(v.get("file_size") or 0)
                 dl_url = ""
                 if is_pub and tier in ("WEB", "VR", "COLLISION"):
@@ -321,6 +334,7 @@ def _build_public_data() -> dict[str, Any]:
             """
             SELECT github_repo, license_bucket, COUNT(*) AS asset_count FROM assets
             WHERE github_status = 'published'
+              AND download_status = 'verified'
               AND license_bucket IN ('cc0', 'public_domain', 'cc_by', 'kogl1', 'cc_by_sa')
             GROUP BY github_repo ORDER BY asset_count DESC
             """
@@ -468,8 +482,12 @@ def build_pages_dist() -> dict[str, Any]:
             "vr_size": v_vr["file_size"] if v_vr else 0,
         })
 
+    verified_assets = [a for a in data["assets"] if a["download_status"] == "verified"]
+    indexed_assets = [a for a in data["assets"] if a["download_status"] != "verified"]
+
     (pub_dir / "data" / "gallery.json").write_text(json.dumps(gallery_items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (pub_dir / "data" / "assets.json").write_text(json.dumps(data["assets"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (pub_dir / "data" / "assets.json").write_text(json.dumps(verified_assets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (pub_dir / "data" / "assets_indexed.json").write_text(json.dumps(indexed_assets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pub_dir / "data" / "sources.json").write_text(json.dumps(data["sources"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pub_dir / "data" / "stats.json").write_text(json.dumps(data["stats"], ensure_ascii=False, indent=2), encoding="utf-8")
     (pub_dir / "data" / "queue.json").write_text(json.dumps(data["queue"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -20,7 +20,18 @@ PREFERRED_GSO = [
 ]
 
 
-GSO_SKIP_WORDS = ("tampon", "stool_softener", "laxative", "diaper", "sanitary", "kotex", "suppositor", "feminine")
+GSO_SKIP_WORDS = (
+    "tampon", "stool_softener", "laxative", "diaper", "sanitary", "kotex", "suppositor", "feminine",
+    # Commercial entertainment IP / branded characters / blank white cosmetic boxes
+    "marvel", "avengers", "thor", "spider", "iron_man", "captain_america", "hulk", "deadpool",
+    "nintendo", "mario", "luigi", "yoshi", "pokemon", "pikachu", "zelda", "kirby", "amiibo", "3ds",
+    "lego", "transformer", "optimus", "bumblebee", "tmnt", "ninja_turtle", "star_wars", "darth",
+    "superman", "batman", "dc_comics", "justice_league", "disney", "mickey", "minnie", "frozen",
+    "barbie", "persona", "xbox", "playstation", "ubisoft", "tetris", "sonic", "minecraft", "halo",
+    "funko", "hot_wheels", "nerf", "hasbro", "mattel", "playmobil", "peppa", "paw_patrol",
+    "snoopy", "garfield", "hello_kitty", "sanrio", "my_little_pony", "thomas_and_friends",
+    "sesame_street", "perricone", "granimals",
+)
 
 def index_and_collect_gso(pages: int = 4, download_limit: int = 12) -> dict[str, Any]:
     init_db()
