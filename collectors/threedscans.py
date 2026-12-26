@@ -18,12 +18,49 @@ PROVIDER = "Three D Scans (Oliver Laric / Public Museums)"
 SOURCE_ID = "intl_three_d_scans"
 
 
-def discover_threedscans(max_items: int = 40) -> list[dict[str, str]]:
+def discover_threedscans(max_items: int = 200) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    seen: set[str] = set()
+    # 1. Official WordPress REST API returns the full 134+ European museum sculpture catalog
+    for page in range(1, 5):
+        if len(items) >= max_items:
+            break
+        try:
+            r = SESSION.get(
+                f"https://threedscans.com/wp-json/wp/v2/posts?per_page=100&page={page}",
+                timeout=25,
+            )
+            if not r.ok:
+                break
+            posts = r.json()
+            if not isinstance(posts, list) or not posts:
+                break
+            for post in posts:
+                href = post.get("link") or ""
+                if not href or href in seen:
+                    continue
+                parts = [p for p in urllib.parse.urlparse(href).path.split("/") if p]
+                if len(parts) < 2:
+                    continue
+                seen.add(href)
+                raw_title = (post.get("title") or {}).get("rendered") or parts[-1].replace("-", " ").title()
+                title = BeautifulSoup(raw_title, "lxml").get_text(" ", strip=True)
+                items.append({
+                    "url": href,
+                    "museum": parts[0].replace("-", " ").title(),
+                    "slug": parts[-1],
+                    "title": title,
+                })
+                if len(items) >= max_items:
+                    break
+        except Exception:
+            break
+    if items:
+        return items
+
     r = SESSION.get("https://threedscans.com/", timeout=25)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "lxml")
-    items: list[dict[str, str]] = []
-    seen: set[str] = set()
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if not href.startswith("https://threedscans.com/"):
@@ -51,7 +88,7 @@ def find_zip_download(page_url: str) -> str:
 
 def index_and_collect_threedscans(download_limit: int = 8) -> dict[str, Any]:
     init_db()
-    pages = discover_threedscans(max_items=100)
+    pages = discover_threedscans(max_items=max(200, download_limit + 50))
     indexed = 0
     recs: list[dict[str, Any]] = []
 

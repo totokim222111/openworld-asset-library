@@ -28,48 +28,63 @@ CF_WRAPPER = Path("D:/CodexData/Home/credentials/cloudflare_dpapi.py")
 CF_ACCOUNT_ID = "b1d321ac1cbf215e528bf480467baac2"
 PAGES_PROJECT = "openworld-assets"
 
-# Hand-curated showcase heroes shown on Row 1-6 in default "Featured" sort
+# Hand-curated showcase heroes shown on Row 1-8 in default "Featured" sort
 CURATED_HERO_IDS = [
     "kr_dgk_changdeokgung_injeongjeon_jeongj_15114624",  # 1. Changdeokgung Injeongjeon (UNESCO)
     "khs_13984209342670223083",                          # 2. Gilt-Bronze Pensive Bodhisattva (National Treasure No. 83)
     "si3d_command_module_apollo_11_comman",              # 3. Apollo 11 Command Module (Smithsonian CC0)
-    "khs_13984857852864015584",                          # 4. Cheomseongdae Observatory (National Treasure No. 31)
+    "khs_13984209351760227922",                          # 4. Seated Pure Gold Buddha (National Treasure No. 80)
     "jp_plateau_tokyo_533945",                           # 5. Tokyo Shinjuku & Shibuya LoD2 3D City
-    "khs_13984857819976004364",                          # 6. Gyeongju Sacheonwangsa Five-Story Wooden Pagoda (KOGL1)
-    "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 7. Space Shuttle Discovery OV-103 (Smithsonian CC0)
-    "khs_13984209343227223422",                          # 8. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
-    "nasa_international_space_station_iss",              # 9. International Space Station ISS (NASA Public Domain)
-    "khs_13928228084589100102",                          # 10. Taean Mado Shipwreck No. 1 Goryeo Cargo Ship (KOGL1)
-    "kr_culture_00104084",                               # 11. Empress Sunjong's 1919 Imperial Daimler
-    "khs_13984206809222034503",                          # 12. Joseon Tongsinsa Diplomatic Vessel (KOGL1)
-    "khs_13984207328762060243",                          # 13. Gyeongbokgung Parujeong Octagonal Pavilion (KOGL1)
-    "khs_13984209331044219200",                          # 14. Seobongchong Silla Gold Crown (Treasure No. 339)
-    "khs_13984207342002069923",                          # 15. Gyeongbokgung Sujeongjeon Hall (Treasure No. 1760)
-    "khs_13984206766067011229",                          # 16. Namhansanseong Sueojangdae Command Post (UNESCO)
-    "khs_13928228086146100312",                          # 17. Gyeongbokgung Geunjeongjeon Royal Throne (KOGL1)
-    "khs_13984857850041013909",                          # 18. Hwangnyongsa Monumental Gilt-Bronze Buddha (KOGL1)
-    "khs_13930303702249018265",                          # 19. Jeju Sanbangsan Volcanic Lava Dome (Scenic Site)
-    "khs_13928228086813100404",                          # 20. Goryeo Celadon Incense Burner with Lion Lid (KOGL1)
-    "khs_13930304035303019075",                          # 21. Namhae Gacheon Terraced Rice Paddies (Scenic Site No. 15)
-    "khs_13928228086951100422",                          # 22. Mudeungsan Columnar Basalt Joints (Natural Monument)
-    "khs_13984206775828017075",                          # 23. Damyang Soswaewon Gwangpunggak Pavilion (KOGL1)
-    "khs_13984207327164059319",                          # 24. Gyeongbokgung Sinmumun North Gate (KOGL1)
-    "khs_13984207351580077218",                          # 25. Gyeongbokgung Yeongjegyo Royal Stone Bridge (KOGL1)
-    "khs_13999891602064021815",                          # 26. Changgyeonggung Yeongchunheon & Jipbokheon (KOGL1)
-    "khs_13928228084374100073",                          # 27. Suncheon Naganeupseong Thatched Folk House (KOGL1)
-    "khs_13930301722688007194",                          # 28. Cinereous Vulture (Korean Natural Monument)
-    "khs_13930302978807013683",                          # 29. Red-crowned Crane (Korean Natural Monument)
-    "kr_dgk_heunginjimun_15114594",                      # 30. Heunginjimun (Dongdaemun) Fortress Gate
-    "khs_gyeongbokgung_gyeonghoeru",                     # 31. Gyeongbokgung Gyeonghoeru Pavilion
-    "nasa_mars_2020_perseverance_rover",                 # 32. NASA Mars 2020 Perseverance Rover
-    "kr_dgk_gyeongbokgung_pilseongmun_15092147",         # 33. Gyeongbokgung Pilseongmun Archway Gate (KOGL1)
-    "kr_dgk_15157602",                                   # 34. Suwon Hwaseong Haenggung Uhwagan Royal Hall (KOGL1)
-    "ph_model_dutch_ship_large_01",                      # 35. 17th-Century Dutch Galleon Ship (CC0)
-    "kr_culture_00104151",                               # 36. M4A3E8 Sherman Medium Tank
-    "ph_model_Television_01",                            # 37. 1980s-90s Retro CRT Television (CC0)
-    "ph_model_korean_public_payphone_01",                # 38. Korean Public Payphone (1990s Retro)
-    "kr_culture_00104148",                               # 39. Mika3-161 Steam Locomotive
-    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 40. Marble Bust of Emperor Augustus (CC BY-SA)
+    "khs_13984857852864015584",                          # 6. Cheomseongdae Observatory (National Treasure No. 31)
+    "khs_13984209338823221061",                          # 7. Phoenix-Head Glass Ewer (National Treasure No. 193)
+    "si3d_1903_wright_flyer_1903_w",                     # 8. 1903 Wright Flyer (Smithsonian CC0)
+    "khs_13930736474473000352",                          # 9. Silla Horseback Rider Vessel (National Treasure No. 91)
+    "khs_13984857858487018739",                          # 10. Seonrimwonji Gilt-Bronze Standing Bodhisattva (Treasure)
+    "khs_13984209345951224956",                          # 11. Gameunsa West Pagoda Inner Reliquary Shrine (Treasure No. 366)
+    "khs_13984857819976004364",                          # 12. Gyeongju Sacheonwangsa Five-Story Wooden Pagoda (KOGL1)
+    "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 13. Space Shuttle Discovery OV-103 (Smithsonian CC0)
+    "khs_13984209343227223422",                          # 14. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
+    "nasa_international_space_station_iss",              # 15. International Space Station ISS (NASA Public Domain)
+    "khs_13984209345328224582",                          # 16. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
+    "khs_13984209371469238520",                          # 17. Silla Dragon-Pommel Sword (Hwandudaedo)
+    "khs_13984209346575225381",                          # 18. Gameunsa West Pagoda Four Heavenly Kings Outer Reliquary (Treasure No. 366)
+    "khs_13999891691364087865",                          # 19. Changdeokgung Yeongyeongdang Hall (Treasure)
+    "khs_13928228084589100102",                          # 20. Taean Mado Shipwreck No. 1 Goryeo Cargo Ship (KOGL1)
+    "kr_culture_00104084",                               # 21. Empress Sunjong's 1919 Imperial Daimler
+    "khs_13984209332231219890",                          # 22. Geumgwanchong Pure Gold Wing Crown Ornament (Silla Capital)
+    "khs_13984209369210237332",                          # 23. Gilt-Bronze Pagoda-Finial Reliquary Urn (Silla Capital)
+    "khs_13930736475148000428",                          # 24. Silla Royal Silver Crown with Gold Spangles (Silla Capital)
+    "khs_13984206809222034503",                          # 25. Joseon Tongsinsa Diplomatic Vessel (KOGL1)
+    "khs_13984207328762060243",                          # 26. Gyeongbokgung Parujeong Octagonal Pavilion (KOGL1)
+    "khs_13984209331044219200",                          # 27. Seobongchong Silla Gold Crown (Treasure No. 339)
+    "khs_13984207342002069923",                          # 28. Gyeongbokgung Sujeongjeon Hall (Treasure No. 1760)
+    "khs_13984206766067011229",                          # 29. Namhansanseong Sueojangdae Command Post (UNESCO)
+    "khs_13928228086146100312",                          # 30. Gyeongbokgung Geunjeongjeon Royal Throne (KOGL1)
+    "khs_13984857850041013909",                          # 31. Hwangnyongsa Monumental Gilt-Bronze Buddha (KOGL1)
+    "khs_13984206776303017264",                          # 32. Damyang Soswaewon Jewoldang Pavilion (Scenic Site)
+    "khs_13984209410806258813",                          # 33. Silla Gold-and-Silver Inlaid Bronze Incense Burner
+    "khs_13930303702249018265",                          # 34. Jeju Sanbangsan Volcanic Lava Dome (Scenic Site)
+    "khs_13928228086813100404",                          # 35. Goryeo Celadon Incense Burner with Lion Lid (KOGL1)
+    "khs_13930304035303019075",                          # 36. Namhae Gacheon Terraced Rice Paddies (Scenic Site No. 15)
+    "khs_13928228086951100422",                          # 37. Mudeungsan Columnar Basalt Joints (Natural Monument)
+    "khs_13984206775828017075",                          # 38. Damyang Soswaewon Gwangpunggak Pavilion (KOGL1)
+    "khs_13984207327164059319",                          # 39. Gyeongbokgung Sinmumun North Gate (KOGL1)
+    "khs_13984207351580077218",                          # 40. Gyeongbokgung Yeongjegyo Royal Stone Bridge (KOGL1)
+    "khs_13999891602064021815",                          # 41. Changgyeonggung Yeongchunheon & Jipbokheon (KOGL1)
+    "khs_13928228084374100073",                          # 42. Suncheon Naganeupseong Thatched Folk House (KOGL1)
+    "khs_13930301722688007194",                          # 43. Cinereous Vulture (Korean Natural Monument)
+    "khs_13930302978807013683",                          # 44. Red-crowned Crane (Korean Natural Monument)
+    "kr_dgk_heunginjimun_15114594",                      # 45. Heunginjimun (Dongdaemun) Fortress Gate
+    "khs_gyeongbokgung_gyeonghoeru",                     # 46. Gyeongbokgung Gyeonghoeru Pavilion
+    "nasa_mars_2020_perseverance_rover",                 # 47. NASA Mars 2020 Perseverance Rover
+    "kr_dgk_gyeongbokgung_pilseongmun_15092147",         # 48. Gyeongbokgung Pilseongmun Archway Gate (KOGL1)
+    "kr_dgk_15157602",                                   # 49. Suwon Hwaseong Haenggung Uhwagan Royal Hall (KOGL1)
+    "ph_model_dutch_ship_large_01",                      # 50. 17th-Century Dutch Galleon Ship (CC0)
+    "kr_culture_00104151",                               # 51. M4A3E8 Sherman Medium Tank
+    "ph_model_Television_01",                            # 52. 1980s-90s Retro CRT Television (CC0)
+    "ph_model_korean_public_payphone_01",                # 53. Korean Public Payphone (1990s Retro)
+    "kr_culture_00104148",                               # 54. Mika3-161 Steam Locomotive
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 55. Marble Bust of Emperor Augustus (CC BY-SA)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 

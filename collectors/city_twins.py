@@ -41,6 +41,27 @@ DUTCH_DISTRICTS = [
     ("hoorn_harbor", "Hoorn Historic Port 3DBAG LoD2.2 Tile", "네덜란드 호른 역사 항구 3DBAG 실측 타일", "Hoorn, Netherlands", "132500,516700,132900,517100"),
     ("harlingen_port", "Harlingen Historic Port 3DBAG LoD2.2 Tile", "네덜란드 하를링언 역사 항구 3DBAG 실측 타일", "Harlingen, Netherlands", "156700,576300,157100,576700"),
     ("enschede_center", "Enschede City Center 3DBAG LoD2.2 Tile", "네덜란드 엔스헤데 도심 3DBAG 실측 타일", "Enschede, Netherlands", "257600,471100,258000,471500"),
+    # Wave 9 Expansion: 20 Historic Star Fortresses, Canals & European Old Towns (CC BY 4.0)
+    ("naarden_vesting", "Naarden Star Fortress 3DBAG LoD2.2 Tile", "네덜란드 나르던 성곽도시(별요새) 3DBAG 실측 타일", "Naarden, Netherlands", "139600,478400,140100,478900"),
+    ("brielle_vesting", "Brielle Historic Star Fortress 3DBAG LoD2.2 Tile", "네덜란드 브릴러 요새도시 3DBAG 실측 타일", "Brielle, Netherlands", "70400,435200,70900,435700"),
+    ("willemstad_vesting", "Willemstad Star Fortress 3DBAG LoD2.2 Tile", "네덜란드 빌럼스타트 별요새 3DBAG 실측 타일", "Willemstad, Netherlands", "89800,411700,90300,412200"),
+    ("heusd_vesting", "Heusden Fortified Town 3DBAG LoD2.2 Tile", "네덜란드 회스던 중세 성곽도시 3DBAG 실측 타일", "Heusden, Netherlands", "137500,415900,138000,416400"),
+    ("amsterdam_jordaan", "Amsterdam Jordaan Quarter 3DBAG LoD2.2 Tile", "네덜란드 암스테르담 요르단 지구 3DBAG 실측 타일", "Amsterdam, Netherlands", "120300,487300,120700,487700"),
+    ("amsterdam_zuidas", "Amsterdam Zuidas Financial District 3DBAG LoD2.2 Tile", "네덜란드 암스테르담 자위다스 고층지구 3DBAG 실측 타일", "Amsterdam, Netherlands", "119900,483100,120400,483600"),
+    ("rotterdam_delfshaven", "Rotterdam Historic Delfshaven 3DBAG LoD2.2 Tile", "네덜란드 로테르담 델프스하번 구항구 3DBAG 실측 타일", "Rotterdam, Netherlands", "89800,435800,90200,436200"),
+    ("utrecht_oudegracht", "Utrecht Oudegracht Canal 3DBAG LoD2.2 Tile", "네덜란드 위트레흐트 아우더흐라흐트 운하 3DBAG 실측 타일", "Utrecht, Netherlands", "136300,455400,136700,455800"),
+    ("denhaag_scheveningen", "The Hague Scheveningen Pier District 3DBAG LoD2.2 Tile", "네덜란드 헤이그 스헤베닝언 해변지구 3DBAG 실측 타일", "The Hague, Netherlands", "78700,458700,79100,459100"),
+    ("delft_tucampus", "TU Delft Campus Architecture 3DBAG LoD2.2 Tile", "네덜란드 델프트 공대 캠퍼스 3DBAG 실측 타일", "Delft, Netherlands", "85100,445900,85600,446400"),
+    ("enkhuizen_port", "Enkhuizen Historic Harbor 3DBAG LoD2.2 Tile", "네덜란드 엥크하위전 역사 항구 3DBAG 실측 타일", "Enkhuizen, Netherlands", "148200,523600,148700,524100"),
+    ("edam_oldtown", "Edam Historic Cheese Town 3DBAG LoD2.2 Tile", "네덜란드 에담 전통 구도심 3DBAG 실측 타일", "Edam, Netherlands", "131900,502700,132300,503100"),
+    ("volendam_harbor", "Volendam Traditional Fishing Harbor 3DBAG LoD2.2 Tile", "네덜란드 볼렌담 전통 어촌항구 3DBAG 실측 타일", "Volendam, Netherlands", "133800,500600,134200,501000"),
+    ("zaandam_zaanseschans", "Zaanse Schans Windmill Village 3DBAG LoD2.2 Tile", "네덜란드 잔세스칸스 풍차마을 3DBAG 실측 타일", "Zaandam, Netherlands", "116100,498200,116600,498700"),
+    ("maastricht_wyck", "Maastricht Wyck Riverside Quarter 3DBAG LoD2.2 Tile", "네덜란드 마스트리흐트 베이크 강변지구 3DBAG 실측 타일", "Maastricht, Netherlands", "176800,317500,177200,317900"),
+    ("roermond_munster", "Roermond Munster Square 3DBAG LoD2.2 Tile", "네덜란드 루르몬트 구도심 3DBAG 실측 타일", "Roermond, Netherlands", "196800,355900,197200,356300"),
+    ("venlo_centrum", "Venlo Historic Center 3DBAG LoD2.2 Tile", "네덜란드 펜로 구도심 3DBAG 실측 타일", "Venlo, Netherlands", "209100,375400,209500,375800"),
+    ("tilburg_centrum", "Tilburg City Center 3DBAG LoD2.2 Tile", "네덜란드 틸뷔르흐 도심 3DBAG 실측 타일", "Tilburg, Netherlands", "134300,396300,134700,396700"),
+    ("vlissingen_port", "Vlissingen Maritime Port 3DBAG LoD2.2 Tile", "네덜란드 블리싱언 항구도시 3DBAG 실측 타일", "Vlissingen, Netherlands", "29400,385000,29900,385500"),
+    ("elburg_grid", "Elburg Medieval Grid Fortress Town 3DBAG LoD2.2 Tile", "네덜란드 엘뷔르흐 중세 격자성곽도시 3DBAG 실측 타일", "Elburg, Netherlands", "185200,495500,185600,495900"),
 ]
 
 

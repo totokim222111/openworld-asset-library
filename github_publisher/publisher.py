@@ -204,7 +204,7 @@ def _fmt_bytes(n: int) -> str:
     return f"{n} B"
 
 
-def _sanitize_asset_record_for_public(asset: dict[str, Any], variants: list[dict[str, Any]], repo_name: str, rel_folder: str, release_urls: dict[str, str]) -> dict[str, Any]:
+def _sanitize_asset_record_for_public(asset: dict[str, Any], variants: list[dict[str, Any]], repo_name: str, rel_folder: str, release_urls: dict[str, str], asset_dir: Path | None = None) -> dict[str, Any]:
     """Build clean public metadata JSON with ZERO local disk or NAS private paths."""
     pub_variants = {}
     for v in variants:
@@ -221,9 +221,13 @@ def _sanitize_asset_record_for_public(asset: dict[str, Any], variants: list[dict
         }
         if tier in release_urls:
             entry["download_url"] = release_urls[tier]
-        elif tier in ("WEB", "VR", "COLLISION") and v.get("local_path"):
-            fname = Path(v["local_path"]).name
-            if Path(v["local_path"]).exists() and Path(v["local_path"]).stat().st_size <= GIT_MAX_BYTES:
+        elif tier in ("WEB", "VR", "COLLISION") and (v.get("local_path") or v.get("nas_path")):
+            fname = Path(v.get("local_path") or v.get("nas_path")).name
+            repo_f = (asset_dir / fname) if asset_dir else None
+            if repo_f and repo_f.exists() and repo_f.stat().st_size <= GIT_MAX_BYTES:
+                entry["repo_file"] = f"{rel_folder}/{fname}"
+                entry["download_url"] = f"https://raw.githubusercontent.com/{GH_OWNER}/{repo_name}/main/{rel_folder}/{fname}"
+            elif v.get("local_path") and Path(v["local_path"]).exists() and Path(v["local_path"]).stat().st_size <= GIT_MAX_BYTES:
                 entry["repo_file"] = f"{rel_folder}/{fname}"
                 entry["download_url"] = f"https://raw.githubusercontent.com/{GH_OWNER}/{repo_name}/main/{rel_folder}/{fname}"
         pub_variants[tier] = entry
@@ -354,16 +358,20 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
             vrows = conn.execute("SELECT * FROM asset_variants WHERE asset_id = ?", (aid,)).fetchall()
             variants = [dict(v) for v in vrows]
 
-            # Copy previews (local or NAS fallback)
+            # Copy previews (skip redundant copy if already identical size in repo)
             for pfield, dst_name in (("thumbnail_path", "preview.png"), ("turntable_path", "turntable.png")):
+                dst_p = asset_dir / dst_name
                 pstr = asset.get(pfield) or ""
                 p_src = Path(pstr) if pstr else None
                 if not (p_src and p_src.exists()):
+                    if dst_p.exists() and dst_p.stat().st_size > 512:
+                        continue
                     from owal_config import NAS_ROOT
                     nas_p = NAS_ROOT / "previews" / aid / dst_name
                     p_src = nas_p if nas_p.exists() else None
                 if p_src and p_src.exists():
-                    shutil.copy2(p_src, asset_dir / dst_name)
+                    if not (dst_p.exists() and dst_p.stat().st_size == p_src.stat().st_size):
+                        shutil.copy2(p_src, dst_p)
 
             # Copy lightweight optimized GLBs into Git (<= 10 MB); defer >10 MB Releases until main branch is pushed
             release_urls: dict[str, str] = {}
@@ -372,21 +380,30 @@ def publish_bucket(bucket: str) -> dict[str, Any]:
                 tier = v["tier"]
                 if tier not in ("WEB", "VR", "COLLISION", "DESKTOP"):
                     continue
+                fname = Path(v.get("local_path") or v.get("nas_path") or f"{aid}_{tier.lower()}.glb").name
+                dst_f = asset_dir / fname
+                db_sz = int(v.get("file_size") or 0)
+                if tier in ("WEB", "VR", "COLLISION") and dst_f.exists() and dst_f.stat().st_size <= GIT_MAX_BYTES:
+                    if db_sz == 0 or dst_f.stat().st_size == db_sz:
+                        continue
                 cand_local = Path(v["local_path"]) if v.get("local_path") else None
                 cand_nas = Path(v["nas_path"]) if v.get("nas_path") else None
                 src_p = cand_local if (cand_local and cand_local.exists()) else (cand_nas if (cand_nas and cand_nas.exists()) else None)
                 if not src_p:
+                    if tier in ("WEB", "VR") and db_sz > GIT_MAX_BYTES:
+                        release_urls[tier] = f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{release_tag}/{fname}"
                     continue
                 sz = src_p.stat().st_size
                 if tier in ("WEB", "VR", "COLLISION") and sz <= GIT_MAX_BYTES:
-                    shutil.copy2(src_p, asset_dir / src_p.name)
+                    if not (dst_f.exists() and dst_f.stat().st_size == sz):
+                        shutil.copy2(src_p, dst_f)
                 elif tier in ("WEB", "VR") and sz > GIT_MAX_BYTES:
                     pending_releases.append((aid, tier, src_p, rel_folder, release_tag))
                     release_urls[tier] = f"https://github.com/{GH_OWNER}/{repo_name}/releases/download/{release_tag}/{src_p.name}"
 
             # Write LICENSE.md & metadata.json
             (asset_dir / "LICENSE.md").write_text(generate_asset_license_md(asset), encoding="utf-8")
-            pub_rec = _sanitize_asset_record_for_public(asset, variants, repo_name, rel_folder, release_urls)
+            pub_rec = _sanitize_asset_record_for_public(asset, variants, repo_name, rel_folder, release_urls, asset_dir=asset_dir)
             (asset_dir / "metadata.json").write_text(json.dumps(pub_rec, ensure_ascii=False, indent=2), encoding="utf-8")
             catalog_items.append(pub_rec)
             asset_records_mem.append((asset, variants, rel_folder, release_urls))
