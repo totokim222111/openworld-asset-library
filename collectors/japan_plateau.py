@@ -363,5 +363,101 @@ def collect_japan_plateau_major_cities(tiles_per_city: int = 3, max_zip_mb: int 
     return {"major_cities_downloaded": downloaded, "items": details}
 
 
+def collect_sapporo_expansion(target_new: int = 65) -> dict[str, Any]:
+    """Extract up to `target_new` rich LoD2 textured urban blocks from Sapporo's official 1,330-OBJ PLATEAU archive."""
+    init_db()
+    slug, city_en, city_ko, zip_url, pkg_url = MAJOR_JAPAN_CITIES[3]  # Sapporo (751 MB ZIP, 1,330 OBJs!)
+    downloaded = 0
+    with tempfile.TemporaryDirectory(prefix="plateau_sapporo_exp_") as td:
+        td_p = Path(td)
+        print(f"[PLATEAU Sapporo+] Downloading 751 MB official archive to temp...", flush=True)
+        zp = download_file(zip_url, td_p / "sapporo.zip")
+        ex = safe_extract_zip(zp, td_p / "ex")
+        search_files = [Path(p) for p in ex["files"]]
+        for iz in [p for p in search_files if p.suffix.lower() == ".zip" and "lod2" in p.name.lower() and "no_texture" not in p.name.lower()]:
+            iex = safe_extract_zip(iz, td_p / f"in_{iz.stem}")
+            search_files.extend(Path(p) for p in iex["files"])
+
+        objs = [
+            p for p in search_files
+            if p.suffix.lower() == ".obj"
+            and "lod2" in str(p).lower()
+            and "no_texture" not in str(p).lower()
+            and 250_000 <= p.stat().st_size <= 28_000_000
+        ]
+        objs.sort(key=lambda p: p.stat().st_size, reverse=True)
+        print(f"[PLATEAU Sapporo+] Found {len(objs)} textured LoD2 OBJs", flush=True)
+
+        seen_stems: set[str] = set()
+        for obj_p in objs:
+            if downloaded >= target_new:
+                break
+            stem = obj_p.stem[:20]
+            mesh_key = "".join(ch for ch in stem if ch.isalnum() or ch == "_").lower()
+            if mesh_key in seen_stems:
+                continue
+            aid = f"jp_plateau_sapporo_{mesh_key}"[:52]
+            with get_conn() as conn:
+                cur = conn.execute("SELECT download_status FROM assets WHERE asset_id = ?", (aid,)).fetchone()
+                if cur and cur["download_status"] in ("verified", "excluded_render_quality", "excluded_duplicate"):
+                    seen_stems.add(mesh_key)
+                    continue
+            rec = register_indexed_asset(
+                asset_id=aid,
+                name=f"Sapporo PLATEAU 3D City Tile — {stem} (LoD2)",
+                name_ko=f"일본 국토교통성 PLATEAU 3D 도시 타일 — 삿포로 {stem} (LoD2)",
+                description=f"Official Japan MLIT Project PLATEAU textured LoD2 3D city block (Sapporo, mesh {stem}, CC BY 4.0).",
+                description_ko=f"일본 국토교통성 Project PLATEAU 공식 실측 LoD2 텍스처 3D 도시 타일 (삿포로 {stem}, CC BY 4.0).",
+                category="city_tile",
+                subcategory="japanese_city",
+                asset_tier="S",
+                country="JP",
+                region="Asia",
+                location="Sapporo, Hokkaido, Japan",
+                provider=PROVIDER,
+                source_id=SOURCE_ID,
+                author="Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU)",
+                source_url=pkg_url,
+                download_url=zip_url,
+                raw_license="CC BY 4.0",
+                license_url="https://www.mlit.go.jp/plateau/site-policy/",
+                fmt="OBJ/GLB",
+                has_texture=True,
+                has_pbr=True,
+                real_world_scale=True,
+                quality_score=93.0,
+                game_ready_score=88.0,
+                tags=["japan", "sapporo", "hokkaido", "plateau", "mlit", "city", "digital-twin", "lod2", "cc-by", "일본", "삿포로", "도시", "건축"],
+            )
+            try:
+                glb_out = td_p / f"{aid}.glb"
+                has_tex, faces = _normalize_plateau_obj_to_glb(obj_p, glb_out)
+                if faces < 1500 or not glb_out.exists():
+                    continue
+                rec["has_texture"] = has_tex
+                res = finalize_downloaded_asset(rec, glb_out, "japan_plateau", archive_source_path=obj_p)
+                if res.get("status") == "verified":
+                    seen_stems.add(mesh_key)
+                    downloaded += 1
+                    with get_conn() as conn:
+                        conn.execute(
+                            """
+                            INSERT OR REPLACE INTO city_tiles
+                            (tile_id, asset_id, city, country, provider, lod, format, tile_url, nas_path, file_size, license, verified_at)
+                            VALUES (?, ?, 'Sapporo', 'JP', 'Japan MLIT PLATEAU', 'LoD2', 'OBJ/GLB', ?, ?, ?, 'CC BY 4.0', ?)
+                            """,
+                            (aid, aid, zip_url, res.get("web_glb", ""), res.get("web_bytes", 0), now_iso()),
+                        )
+                    print(f"[PLATEAU Sapporo+ CC-BY] OK ({downloaded}/{target_new}) {aid}: tris={res.get('tris')} web={res.get('web_bytes')}B", flush=True)
+            except RuntimeError as e:
+                if "NAS_QUOTA_GUARD" in str(e):
+                    print(f"[PLATEAU Sapporo+] HALTED BY NAS GUARD: {e}", flush=True)
+                    break
+                print(f"[PLATEAU Sapporo+] ERR {aid}: {str(e)[:90]}", flush=True)
+            except Exception as exc:
+                print(f"[PLATEAU Sapporo+] SKIP {aid}: {str(exc)[:90]}", flush=True)
+    return {"sapporo_expansion_downloaded": downloaded}
+
+
 if __name__ == "__main__":
     print(json.dumps(collect_japan_plateau_tokyo(max_tiles=12), ensure_ascii=False, indent=2))

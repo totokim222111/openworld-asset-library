@@ -170,6 +170,20 @@ def finalize_downloaded_asset(
     archive_source_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run full optimization pipeline, check SHA-256 dedup, update DB asset + all variants."""
+    import shutil as _shutil
+    from owal_config import NAS_ROOT as _NAS_ROOT
+
+    try:
+        _nas_free_gb = _shutil.disk_usage(_NAS_ROOT).free / (1024 ** 3)
+        if _nas_free_gb < 7.5:
+            raise RuntimeError(
+                f"NAS_QUOTA_GUARD: Only {_nas_free_gb:.2f} GB free on {_NAS_ROOT} (< 7.50 GB safety floor). Halting write."
+            )
+    except RuntimeError:
+        raise
+    except Exception:
+        pass
+
     aid = asset_record["asset_id"]
     src_path = archive_source_path or input_path
     checksum = sha256_file(src_path)

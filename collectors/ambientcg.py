@@ -20,7 +20,7 @@ TARGET_TAGS = [
 ]
 
 
-def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10) -> dict[str, Any]:
+def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10, compact_mode: bool = False) -> dict[str, Any]:
     init_db()
     r = SESSION.get(
         f"https://ambientcg.com/api/v2/full_json?type=Material&limit={index_limit}&include=downloadData,tagData",
@@ -41,7 +41,7 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
             aid = f"acg_{slugify(aid_raw)}"
             tags = [t.lower() for t in (item.get("tags") or [])]
             cat_str = item.get("category") or "Material"
-            # Find 2K-JPG zip download URL from downloadFolders
+            # Find compact (1K-JPG) or standard (2K-JPG) zip download URL from downloadFolders
             dl_url = ""
             file_sz = 0
             folders = (item.get("downloadFolders") or {}).get("default", {})
@@ -51,13 +51,14 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
                 continue
             zip_node = folders.get("zip", {})
             zip_cats = zip_node.get("downloads", []) if isinstance(zip_node, dict) else []
-            for d in zip_cats:
-                attr = (d.get("attribute") or "").upper()
-                if attr in ("2K-JPG", "2K-PNG", "1K-JPG", "4K-JPG"):
+            pref_order = ("1K-JPG", "1K-PNG", "2K-JPG", "2K-PNG") if compact_mode else ("2K-JPG", "2K-PNG", "1K-JPG", "4K-JPG")
+            by_attr = {(d.get("attribute") or "").upper(): d for d in zip_cats}
+            for pattr in pref_order:
+                if pattr in by_attr:
+                    d = by_attr[pattr]
                     dl_url = d.get("fullDownloadPath") or ""
                     file_sz = int(d.get("size") or 0)
-                    if attr == "2K-JPG":
-                        break
+                    break
             if not dl_url and zip_cats:
                 dl_url = zip_cats[0].get("fullDownloadPath") or ""
                 file_sz = int(zip_cats[0].get("size") or 0)
@@ -100,11 +101,12 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
     # Pick diverse materials across all PBR families
     picked: list[tuple[dict[str, Any], str]] = []
     pref_counts: dict[str, int] = {}
+    pref_cap = 260 if compact_mode else 95
     for _, rec, dl_url in download_candidates:
         if len(picked) >= download_limit:
             break
         pref = rec["asset_id"].split("_")[1][:5]
-        if pref_counts.get(pref, 0) >= 95:
+        if pref_counts.get(pref, 0) >= pref_cap:
             continue
         pref_counts[pref] = pref_counts.get(pref, 0) + 1
         picked.append((rec, dl_url))
@@ -134,6 +136,11 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
                 if res.get("status") == "verified":
                     downloaded += 1
                 print(f"[ambientCG] OK {aid}")
+        except RuntimeError as exc:
+            if "NAS_QUOTA_GUARD" in str(exc):
+                print(f"[ambientCG] HALTED BY NAS GUARD: {exc}", flush=True)
+                return {"indexed": indexed, "downloaded": downloaded, "halted_nas_guard": True}
+            print(f"[ambientCG] ERR {aid}: {exc}")
         except Exception as exc:
             print(f"[ambientCG] ERR {aid}: {exc}")
 

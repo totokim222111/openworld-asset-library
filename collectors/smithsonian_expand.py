@@ -338,13 +338,14 @@ def collect_smithsonian_deep_catalog(
                 seen_titles.add(r[0])
 
     # Stride across the full 28,735 catalog using diverse slice offsets for rich category diversity
-    # (avoids pulling 400 specimens from one single genus block!)
+    # First sweep 300-stride from start_offset, then interleave +100 and +200 passes across the full archive
     offsets: list[int] = []
-    for base in range(start_offset, max_offset, 1200):
+    for base in range(start_offset, max_offset, 300):
         offsets.append(base)
-        offsets.append(base + 300)
-        offsets.append(base + 600)
-        offsets.append(base + 900)
+    for base in range(100, max_offset, 300):
+        offsets.append(base)
+    for base in range(200, max_offset, 300):
+        offsets.append(base)
 
     consec_err = 0
     for off in offsets:
@@ -472,6 +473,11 @@ def collect_smithsonian_deep_catalog(
                         downloaded += 1
                         print(f"[Smithsonian Deep CC0] OK ({downloaded}/{target_new}) {aid}: tris={res.get('tris')} web={res.get('web_bytes')}B", flush=True)
                 time.sleep(0.2)
+            except RuntimeError as exc:
+                if "NAS_QUOTA_GUARD" in str(exc):
+                    print(f"[Smithsonian Deep] HALTED BY NAS GUARD: {exc}", flush=True)
+                    return {"indexed": indexed, "new_downloaded": downloaded, "halted_nas_guard": True}
+                print(f"[Smithsonian Deep] SKIP {aid}: {str(exc)[:85]}", flush=True)
             except Exception as exc:
                 print(f"[Smithsonian Deep] SKIP {aid}: {str(exc)[:85]}", flush=True)
                 time.sleep(0.5)

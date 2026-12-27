@@ -103,6 +103,8 @@ CURATED_HERO_IDS = [
     "wiki_open_danaid_nmsk_1854_auguste_rodin_nat",      # 71. Danaid by Auguste Rodin (Nationalmuseum Stockholm CC BY)
     "nasa_double_asteroid_redirection_test_dart",        # 72. NASA DART Asteroid Impact Spacecraft (Public Domain)
     "nasa_space_launch_system_sls_block_1",              # 73. NASA SLS Block 1 Moon Rocket (Public Domain)
+    "ph_hdri_canary_wharf",                              # 74. London Canary Wharf 360° HDRI Environment (Poly Haven CC0)
+    "ph_hdri_venice_sunset",                             # 75. Venice Sunset 360° HDRI Environment (Poly Haven CC0)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 
@@ -533,7 +535,7 @@ def build_pages_dist() -> dict[str, Any]:
     indexed_assets = [a for a in data["assets"] if a["download_status"] != "verified"]
 
     data_dir = pub_dir / "data"
-    gallery_shards = _write_sharded_json(data_dir, "gallery", gallery_items, max_bytes=16_000_000)
+    gallery_shards = _write_sharded_json(data_dir, "gallery", gallery_items, max_bytes=21_000_000)
     verified_shards = _write_sharded_json(data_dir, "assets", verified_assets, max_bytes=11_000_000)
     indexed_shards = _write_sharded_json(data_dir, "assets_indexed", indexed_assets, max_bytes=11_000_000)
     (data_dir / "assets_manifest.json").write_text(
