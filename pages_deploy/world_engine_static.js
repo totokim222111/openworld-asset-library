@@ -229,8 +229,15 @@ export class DemoWorldEngine {
   }
 
   async fetchVerifiedCatalog() {
-    const r = await fetch('/data/assets.json');
-    const all = await r.json();
+    let all = [];
+    const manifest = await fetch('/data/assets_manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (manifest && Array.isArray(manifest.verified) && manifest.verified.length) {
+      const parts = await Promise.all(manifest.verified.map((u) => fetch(u).then((r) => r.json())));
+      all = parts.flat();
+    } else {
+      const r = await fetch('/data/assets.json');
+      all = await r.json();
+    }
     const verified = all.filter((a) => a.download_status === 'verified' && a.github_status === 'published');
     for (const a of verified) this.catalogMap.set(a.asset_id, a);
     return verified;

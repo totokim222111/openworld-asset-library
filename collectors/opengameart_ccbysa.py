@@ -23,9 +23,13 @@ SOURCE_ID = "intl_opengameart_3d"
 SEARCH_URLS = [
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC",
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC&page=1",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC&page=2",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=17982&sort_by=count&sort_order=DESC&page=3",
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC",
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=1",
     "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=2",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=3",
+    "https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=10&field_art_licenses_tid%5B%5D=3&sort_by=count&sort_order=DESC&page=4",
 ]
 
 
@@ -88,7 +92,7 @@ def parse_oga_page(url: str) -> dict[str, Any] | None:
 
 def index_and_collect_oga_ccbysa(download_limit: int = 8) -> dict[str, Any]:
     init_db()
-    pages = discover_oga_ccbysa(limit=72)
+    pages = discover_oga_ccbysa(limit=150)
     indexed = 0
     downloaded = 0
 

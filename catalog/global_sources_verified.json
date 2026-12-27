@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T16:14:16Z",
-  "total_sources": 190,
+  "generated_at": "2026-12-27T08:46:28Z",
+  "total_sources": 191,
   "sources": [
     {
       "source_id": "eg_factum_foundation_egypt",
@@ -3349,6 +3349,33 @@
       "estimated_asset_count": 0,
       "notes": "Official Wikimedia Commons MediaWiki API for CC BY-SA 3D heritage scans.",
       "verified_at": "2026-12-21 15:03:23"
+    },
+    {
+      "source_id": "intl_wikimedia_open_3d",
+      "name": "Wikimedia Commons Open 3D Archive",
+      "name_local": "Wikimedia Commons Open 3D Archive",
+      "region": "Global",
+      "country": "INTL",
+      "category": "Cultural Heritage / Museum 3D Scans",
+      "official_url": "https://commons.wikimedia.org/wiki/Category:3D_models",
+      "download_or_api_url": "https://commons.wikimedia.org/w/api.php",
+      "formats": "[\"STL\"]",
+      "license_claimed": "CC0 / Public Domain / CC BY 4.0",
+      "license_grade": "GREEN",
+      "license_bucket": "cc_by",
+      "commercial_verified": 1,
+      "download_verified": 1,
+      "http_status": 200,
+      "requires_login": 0,
+      "requires_api_key": 0,
+      "has_api": 1,
+      "auto_collect_allowed": 1,
+      "rate_limit_notes": "",
+      "sample_download_url": "",
+      "sample_file_size": 0,
+      "estimated_asset_count": 0,
+      "notes": "Official Wikimedia Commons MediaWiki API for CC0 / Public Domain / CC BY 3D museum & heritage scans.",
+      "verified_at": "2026-12-27 05:46:00"
     },
     {
       "source_id": "intl_ambientcg",

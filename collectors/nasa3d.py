@@ -121,5 +121,93 @@ def index_and_collect_nasa(download_limit: int = 16) -> dict[str, Any]:
     return {"indexed": indexed, "downloaded": len([d for d in downloaded if d.get("status") in ("verified", "already_verified")])}
 
 
+def collect_nasa_stl_assets(target_new: int = 140) -> dict[str, Any]:
+    """Download & convert high-detail official NASA Public Domain spacecraft, rover & planetary terrain STLs."""
+    import fast_simplification
+    import numpy as np
+    import trimesh
+
+    init_db()
+    with get_conn() as conn:
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM assets
+                WHERE source_id = 'nasa_3d_resources'
+                  AND download_status = 'indexed'
+                  AND format = 'STL'
+                  AND file_size BETWEEN 250000 AND 26000000
+                ORDER BY
+                  CASE WHEN lower(name) LIKE '%sls%' OR lower(name) LIKE '%apollo%' OR lower(name) LIKE '%curiosity%'
+                            OR lower(name) LIKE '%dart%' OR lower(name) LIKE '%mars%' OR lower(name) LIKE '%moon%'
+                            OR lower(name) LIKE '%crater%' OR lower(name) LIKE '%valles%' OR lower(name) LIKE '%vesta%'
+                            OR lower(name) LIKE '%pillars%' OR lower(name) LIKE '%voyager%' OR lower(name) LIKE '%shuttle%'
+                       THEN 0 ELSE 1 END,
+                  file_size DESC
+                """
+            ).fetchall()
+        ]
+
+    downloaded = 0
+    for rec in rows:
+        if downloaded >= target_new:
+            break
+        aid = rec["asset_id"]
+        nl = (rec.get("name") or "").lower()
+        # Skip tiny abstract state cutouts or wheel-only parts unless real terrain/spacecraft
+        if any(skip in nl for skip in ("wisconsin", "plate_", "print_bed", "stand_only")):
+            continue
+        try:
+            with tempfile.TemporaryDirectory(prefix=f"{aid}_") as td:
+                td_p = Path(td)
+                stl_p = download_file(rec["download_url"], td_p / f"{aid}.stl")
+                mesh = trimesh.load(str(stl_p), force="mesh")
+                if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) < 1500:
+                    continue
+                mesh.merge_vertices()
+                if len(mesh.faces) > 100_000:
+                    target_red = max(0.1, 1.0 - (80_000.0 / len(mesh.faces)))
+                    v_out, f_out = fast_simplification.simplify(
+                        np.asarray(mesh.vertices, dtype=np.float32),
+                        np.asarray(mesh.faces, dtype=np.int32),
+                        target_reduction=min(0.92, target_red),
+                    )
+                    mesh = trimesh.Trimesh(vertices=v_out, faces=f_out, process=True)
+                ext = mesh.extents
+                if max(ext) > 0:
+                    mesh.apply_scale(2.2 / float(max(ext)))
+                mesh.apply_translation([-mesh.centroid[0], -mesh.bounds[0][1], -mesh.centroid[2]])
+
+                # Scientifically grounded PBR material by subject
+                if any(k in nl for k in ("mars", "gale", "jezero", "valles", "tharsis", "victoria", "pahrump", "spirit", "olympus")):
+                    rgba, metal, rough = [184, 118, 86, 255], 0.04, 0.88
+                elif any(k in nl for k in ("moon", "lunar", "vesta", "asteroid", "bennu", "eros", "ceres", "crater", "ryugu", "itokawa", "phobos")):
+                    rgba, metal, rough = [164, 162, 158, 255], 0.05, 0.86
+                elif any(k in nl for k in ("pillars", "nebula", "supernova", "tycho", "cas a", "crab", "hurricane")):
+                    rgba, metal, rough = [176, 154, 134, 255], 0.12, 0.70
+                else:
+                    rgba, metal, rough = [196, 202, 210, 255], 0.42, 0.44
+
+                mesh.visual = trimesh.visual.TextureVisuals(
+                    material=trimesh.visual.material.PBRMaterial(
+                        baseColorFactor=rgba,
+                        metallicFactor=metal,
+                        roughnessFactor=rough,
+                    )
+                )
+                glb_out = td_p / f"{aid}.glb"
+                mesh.export(str(glb_out))
+                rec["has_pbr"] = True
+                res = finalize_downloaded_asset(rec, glb_out, "nasa_3d_stl", archive_source_path=stl_p)
+                if res.get("status") == "verified":
+                    downloaded += 1
+                    print(f"[NASA STL PD] OK ({downloaded}/{target_new}) {aid}: tris={res.get('tris')} web={res.get('web_bytes')}B", flush=True)
+        except Exception as exc:
+            print(f"[NASA STL] SKIP {aid}: {str(exc)[:90]}", flush=True)
+
+    return {"nasa_stl_downloaded": downloaded}
+
+
 if __name__ == "__main__":
     print(index_and_collect_nasa(16))

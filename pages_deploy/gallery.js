@@ -810,8 +810,14 @@ async function init() {
 
   applyLanguageUI();
 
-  const res = await fetch('/data/gallery.json');
-  allAssets = await res.json();
+  const manifest = await fetch('/data/assets_manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (manifest && Array.isArray(manifest.gallery) && manifest.gallery.length) {
+    const parts = await Promise.all(manifest.gallery.map((u) => fetch(u).then((r) => r.json())));
+    allAssets = parts.flat();
+  } else {
+    const res = await fetch('/data/gallery.json');
+    allAssets = await res.json();
+  }
   populateSelects();
 
   // Sync active tab with ?license=

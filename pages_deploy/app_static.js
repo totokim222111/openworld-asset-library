@@ -1095,10 +1095,19 @@ async function boot() {
   bindEvents();
   applyDashboardLang();
 
+  async function loadSharded(urls, fallbackUrl) {
+    if (Array.isArray(urls) && urls.length) {
+      const parts = await Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : []))));
+      return parts.flat();
+    }
+    return fetch(fallbackUrl).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  }
+
+  const manifest = await fetch('/data/assets_manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [stats, verifiedAssets, indexedAssets, sources, queue, creditsText] = await Promise.all([
     fetch('/data/stats.json').then((r) => r.json()),
-    fetch('/data/assets.json').then((r) => r.json()),
-    fetch('/data/assets_indexed.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    loadSharded(manifest?.verified, '/data/assets.json'),
+    loadSharded(manifest?.indexed, '/data/assets_indexed.json'),
     fetch('/data/sources.json').then((r) => r.json()),
     fetch('/data/queue.json').then((r) => r.json()),
     fetch('/data/credits.txt').then((r) => r.text()),

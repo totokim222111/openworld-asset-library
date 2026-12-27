@@ -93,18 +93,18 @@ def index_and_collect_ambientcg(index_limit: int = 220, download_limit: int = 10
             indexed += 1
             if dl_url:
                 score = sum(1 for tk in TARGET_TAGS if tk in aid_raw.lower() or tk in tags)
-                if score > 0 and file_sz <= 35_000_000:
+                if file_sz <= 30_000_000:
                     download_candidates.append((score, rec, dl_url))
 
     download_candidates.sort(key=lambda x: x[0], reverse=True)
-    # Pick diverse materials (up to 2 per prefix so 20+ diverse PBR sets download cleanly)
+    # Pick diverse materials across all PBR families
     picked: list[tuple[dict[str, Any], str]] = []
     pref_counts: dict[str, int] = {}
     for _, rec, dl_url in download_candidates:
         if len(picked) >= download_limit:
             break
         pref = rec["asset_id"].split("_")[1][:5]
-        if pref_counts.get(pref, 0) >= 18:
+        if pref_counts.get(pref, 0) >= 95:
             continue
         pref_counts[pref] = pref_counts.get(pref, 0) + 1
         picked.append((rec, dl_url))

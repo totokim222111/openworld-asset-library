@@ -51,8 +51,11 @@ CURATED_HERO_IDS = [
     "khs_13984857819976004364",                          # 19. Gyeongju Sacheonwangsa Five-Story Wooden Pagoda (KOGL1)
     "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 20. Space Shuttle Discovery OV-103 (Smithsonian CC0)
     "khs_13984209343227223422",                          # 21. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
-    "nasa_international_space_station_iss",              # 22. International Space Station ISS (NASA Public Domain)
-    "khs_13984209345328224582",                          # 23. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
+    "jp_plateau_sapporo_64414278_bldg_6680",             # 22. Sapporo Odori Park & TV Tower 3D City (PLATEAU LoD2 CC BY)
+    "jp_plateau_yokohama_533915_bldg_6677",              # 23. Yokohama Minato Mirai & Landmark Tower 3D City (PLATEAU LoD2 CC BY)
+    "nasa_international_space_station_iss",              # 24. International Space Station ISS (NASA Public Domain)
+    "si3d_carnegie_mansion_carnegie_mansion__carneg",    # 25. Andrew Carnegie Mansion (Smithsonian Cooper Hewitt CC0)
+    "khs_13984209345328224582",                          # 26. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
     "khs_13984209371469238520",                          # 24. Silla Dragon-Pommel Sword (Hwandudaedo)
     "khs_13984209346575225381",                          # 25. Gameunsa West Pagoda Four Heavenly Kings Outer Reliquary (Treasure No. 366)
     "khs_13999891609744027804",                          # 26. Changgyeonggung Gwancheondae Royal Observatory (Treasure No. 851)
@@ -94,8 +97,12 @@ CURATED_HERO_IDS = [
     "kr_culture_00104151",                               # 62. M4A3E8 Sherman Medium Tank
     "ph_model_Television_01",                            # 63. 1980s-90s Retro CRT Television (CC0)
     "ph_model_korean_public_payphone_01",                # 64. Korean Public Payphone (1990s Retro)
-    "kr_culture_00104148",                               # 65. Mika3-161 Steam Locomotive
-    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 66. Marble Bust of Emperor Augustus (CC BY-SA)
+    "kr_culture_00104148",                               # 68. Mika3-161 Steam Locomotive
+    "wiki_sa_bust_of_augustus_mahg_009164_high_po",      # 69. Marble Bust of Emperor Augustus (CC BY-SA)
+    "jp_plateau_osaka_523503_bldg_6674",                 # 70. Osaka Urban Core 3D City Tile (PLATEAU LoD2 CC BY)
+    "wiki_open_danaid_nmsk_1854_auguste_rodin_nat",      # 71. Danaid by Auguste Rodin (Nationalmuseum Stockholm CC BY)
+    "nasa_double_asteroid_redirection_test_dart",        # 72. NASA DART Asteroid Impact Spacecraft (Public Domain)
+    "nasa_space_launch_system_sls_block_1",              # 73. NASA SLS Block 1 Moon Rocket (Public Domain)
 ]
 CURATED_HERO_RANK = {aid: idx for idx, aid in enumerate(CURATED_HERO_IDS, start=1)}
 
@@ -391,8 +398,14 @@ def _build_public_data() -> dict[str, Any]:
 
 def _scrub_dist_check(dist_dir: Path) -> None:
     bad_hits: list[str] = []
+    oversized: list[str] = []
+    max_cf_bytes = 24 * 1024 * 1024  # Strictly under Cloudflare Pages 25 MiB cap
     for p in dist_dir.rglob("*"):
-        if not p.is_file() or p.suffix.lower() not in (".html", ".js", ".css", ".json", ".txt", ".md"):
+        if not p.is_file():
+            continue
+        if p.stat().st_size > max_cf_bytes:
+            oversized.append(f"{p.relative_to(dist_dir)} ({p.stat().st_size / (1024*1024):.2f} MiB)")
+        if p.suffix.lower() not in (".html", ".js", ".css", ".json", ".txt", ".md"):
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
         for pat in SENSITIVE_PATTERNS:
@@ -400,6 +413,40 @@ def _scrub_dist_check(dist_dir: Path) -> None:
                 bad_hits.append(f"{p.relative_to(dist_dir)} matched {pat}")
     if bad_hits:
         raise RuntimeError(f"SECURITY SCRUB FAILED before Pages deploy: {bad_hits[:8]}")
+    if oversized:
+        raise RuntimeError(f"CLOUDFLARE 25 MiB LIMIT GUARD FAILED: {oversized}")
+
+
+def _write_sharded_json(data_dir: Path, base_name: str, items: list[dict[str, Any]], max_bytes: int = 11_000_000) -> list[str]:
+    """Write JSON as a single file if <= max_bytes, else split cleanly into <= max_bytes shards."""
+    whole = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if len(whole) <= max_bytes:
+        out = data_dir / f"{base_name}.json"
+        out.write_bytes(whole)
+        return [f"/data/{base_name}.json"]
+
+    urls: list[str] = []
+    chunk: list[dict[str, Any]] = []
+    chunk_bytes = 2  # []
+    idx = 0
+    for item in items:
+        enc = json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        add_len = len(enc) + (1 if chunk else 0)
+        if chunk and chunk_bytes + add_len > max_bytes:
+            fname = f"{base_name}_p{idx}.json"
+            (data_dir / fname).write_text(json.dumps(chunk, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            urls.append(f"/data/{fname}")
+            idx += 1
+            chunk = [item]
+            chunk_bytes = 2 + len(enc)
+        else:
+            chunk.append(item)
+            chunk_bytes += add_len
+    if chunk or not urls:
+        fname = f"{base_name}_p{idx}.json"
+        (data_dir / fname).write_text(json.dumps(chunk, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        urls.append(f"/data/{fname}")
+    return urls
 
 
 def build_pages_dist() -> dict[str, Any]:
@@ -485,12 +532,26 @@ def build_pages_dist() -> dict[str, Any]:
     verified_assets = [a for a in data["assets"] if a["download_status"] == "verified"]
     indexed_assets = [a for a in data["assets"] if a["download_status"] != "verified"]
 
-    (pub_dir / "data" / "gallery.json").write_text(json.dumps(gallery_items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (pub_dir / "data" / "assets.json").write_text(json.dumps(verified_assets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (pub_dir / "data" / "assets_indexed.json").write_text(json.dumps(indexed_assets, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (pub_dir / "data" / "sources.json").write_text(json.dumps(data["sources"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (pub_dir / "data" / "stats.json").write_text(json.dumps(data["stats"], ensure_ascii=False, indent=2), encoding="utf-8")
-    (pub_dir / "data" / "queue.json").write_text(json.dumps(data["queue"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    data_dir = pub_dir / "data"
+    gallery_shards = _write_sharded_json(data_dir, "gallery", gallery_items, max_bytes=16_000_000)
+    verified_shards = _write_sharded_json(data_dir, "assets", verified_assets, max_bytes=11_000_000)
+    indexed_shards = _write_sharded_json(data_dir, "assets_indexed", indexed_assets, max_bytes=11_000_000)
+    (data_dir / "assets_manifest.json").write_text(
+        json.dumps(
+            {
+                "generated_at": data["stats"]["generated_at"],
+                "gallery": gallery_shards,
+                "verified": verified_shards,
+                "indexed": indexed_shards,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (data_dir / "sources.json").write_text(json.dumps(data["sources"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dir / "stats.json").write_text(json.dumps(data["stats"], ensure_ascii=False, indent=2), encoding="utf-8")
+    (data_dir / "queue.json").write_text(json.dumps(data["queue"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     credits_src = LOCAL_ROOT / "licenses" / "CREDITS.txt"
     credits_txt = credits_src.read_text(encoding="utf-8") if credits_src.exists() else ""
