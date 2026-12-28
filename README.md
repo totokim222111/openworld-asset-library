@@ -90,4 +90,4 @@ Every published asset is individually verified against its upstream license. Non
 
 Platform software code in this repository is licensed under the **MIT License** (`LICENSE`). All individual 3D assets belong to their original creators/institutions and are governed strictly by their individual licenses documented in each sibling repository's `LICENSE.md` and `CREDITS.txt`.
 
-*Updated: 2026-12-28 09:06 UTC*
+*Updated: 2026-12-28 09:28 UTC*

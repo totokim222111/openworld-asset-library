@@ -1,5 +1,5 @@
 # OpenWorld Asset Library — Master CREDITS.txt
-# Generated: 2026-12-28T08:11:41Z
+# Generated: 2026-12-28T09:27:13Z
 # Verified Downloaded Assets: 15081
 ========================================================================================
 
@@ -63850,7 +63850,7 @@ Extraction + Tweaks (smoothing): PantheraLeo1359531  (Wikimedia Commons 3D Archi
   URL      : https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020
   Credit   : 'Tokyo PLATEAU 3D City Tile — Minato / Odaiba / Tokyo Bayfront (533936)' by Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU) (Japan MLIT Project PLATEAU (国土交通省), https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020) is licensed under CC BY 4.0 (https://www.mlit.go.jp/plateau/site-policy/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
 
-[kr_dgk_15144078] Korea Heritage 15144078 (15144078) (국립공원공단_국립공원 시설물 3D 모델링 데이터)
+[kr_dgk_15144078] Korea National Park Service Facility 3D Model (국립공원공단 국립공원 시설물 3D 모델)
   Provider : 국립공원공단 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15144078/fileData.do
   Credit   : 본 저작물은 '국립공원공단 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage 15144078 (15144078)'(국립공원공단)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15144078/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -64015,7 +64015,7 @@ Extraction + Tweaks (smoothing): PantheraLeo1359531  (Wikimedia Commons 3D Archi
   URL      : https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2020
   Credit   : 'Osaka PLATEAU 3D City Tile — 513573_tran_6674 (LoD1)' by Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU) (Japan MLIT Project PLATEAU (国土交通省), https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2020) is licensed under CC BY 4.0 (https://www.mlit.go.jp/plateau/site-policy/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
 
-[kr_dgk_15111214] Korea Heritage 15111214 (15111214) (인천광역시_인천지하철1호선 역사 내 시설물(POI) 3D 심볼 데이터)
+[kr_dgk_15111214] Incheon Subway Line 1 Station Interior & POI 3D Model (인천지하철 1호선 역사 내 시설물 3D 모델)
   Provider : 인천광역시 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15111214/fileData.do
   Credit   : 본 저작물은 '인천광역시 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage 15111214 (15111214)'(인천광역시)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15111214/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -64035,7 +64035,7 @@ Extraction + Tweaks (smoothing): PantheraLeo1359531  (Wikimedia Commons 3D Archi
   URL      : https://www.data.go.kr/data/15115265/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage Gyeongbokgung 15115265 (15115265)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15115265/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
 
-[kr_dgk_15150537] Korea Heritage 15150537 (15150537) (국가유산청_경주 불국사 다보탑 3D 모델링)
+[kr_dgk_15150537] Gyeongju Bulguksa Dabotap Pagoda (National Treasure No. 20) (경주 불국사 다보탑 (국보 제20호))
   Provider : 국가유산청 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15150537/fileData.do
   Credit   : 본 저작물은 '국가유산청 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage 15150537 (15150537)'(국가유산청)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15150537/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
@@ -75345,7 +75345,7 @@ Extraction + Tweaks (smoothing): PantheraLeo1359531  (Wikimedia Commons 3D Archi
   URL      : https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020
   Credit   : 'Tokyo PLATEAU 3D City Tile — Ota / Kamata / Haneda Area (533925)' by Ministry of Land, Infrastructure, Transport and Tourism (MLIT Japan — Project PLATEAU) (Japan MLIT Project PLATEAU (国土交通省), https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-obj4-2020) is licensed under CC BY 4.0 (https://www.mlit.go.jp/plateau/site-policy/). Changes: Converted to glTF/GLB and optimized for Desktop/Web/VR tiers.
 
-[kr_dgk_15111166] Korea Heritage 15111166 (15111166) (인천광역시_도로시설물 라이다 기반 세부 모델링)
+[kr_dgk_15111166] Incheon Grand Bridge LiDAR 3D Infrastructure Scan (인천광역시 도로시설물 라이다 3D 실측 (인천대교))
   Provider : 인천광역시 / 공공데이터포털 (data.go.kr) | License: 공공누리 제1유형 (KOGL Type 1: 출처표시) (kogl1)
   URL      : https://www.data.go.kr/data/15111166/fileData.do
   Credit   : 본 저작물은 '인천광역시 / 공공데이터포털 (data.go.kr)'에서 작성하여 공공누리 제1유형으로 개방한 'Korea Heritage 15111166 (15111166)'(인천광역시)을(를) 이용하였으며, 원본은 https://www.data.go.kr/data/15111166/fileData.do 에서 무료로 다운받으실 수 있습니다. (Converted to glTF/GLB and optimized for Desktop/Web/VR tiers. 원 제공기관의 후원 또는 보증을 의미하지 않습니다.)
