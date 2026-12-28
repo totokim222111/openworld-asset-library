@@ -131,18 +131,21 @@ def render_single_asset_bpy(
         scene.cycles.use_denoising = True
         scene.cycles.denoiser = "OPENIMAGEDENOISE"
     else:
-        # Pure multi-core CPU Cycles: 16/8 samples without slow CPU neural OIDN is 8x faster and crisp
+        # Pure multi-core CPU Cycles without slow CPU neural OIDN (env-tunable for parallel shards)
         scene.cycles.use_denoising = False
-        hero_samples = max(hero_samples, 16)
-        turn_samples = max(turn_samples, 8)
-    scene.cycles.max_bounces = 2
+        cpu_h = int(os.environ.get("OWAL_CPU_HERO_SAMPLES") or 16)
+        cpu_t = int(os.environ.get("OWAL_CPU_TURN_SAMPLES") or 8)
+        hero_samples = max(hero_samples, cpu_h) if os.environ.get("OWAL_CPU_HERO_SAMPLES") is None else cpu_h
+        turn_samples = max(turn_samples, cpu_t) if os.environ.get("OWAL_CPU_TURN_SAMPLES") is None else cpu_t
+    mb = int(os.environ.get("OWAL_CYCLES_MAX_BOUNCES") or 2)
+    scene.cycles.max_bounces = mb
     scene.cycles.diffuse_bounces = 1
     scene.cycles.glossy_bounces = 1
-    scene.cycles.transmission_bounces = 1
+    scene.cycles.transmission_bounces = 1 if mb >= 2 else 0
     scene.cycles.transparent_max_bounces = 4
     scene.cycles.volume_bounces = 0
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.06
+    scene.cycles.adaptive_threshold = 0.08 if backend == "CPU" else 0.06
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.resolution_percentage = 100
@@ -214,10 +217,13 @@ def render_single_asset_bpy(
         scene.collection.objects.link(cam)
         scene.camera = cam
 
+        is_flat_wide = size.z < 0.12 * max(size.x, size.y, 1e-4)
+
         def aim_and_render(az_deg: float, el_deg: float, w: int, h: int, samples: int, dst: Path) -> None:
-            dist = radius * 2.75
+            dist = radius * (2.2 if is_flat_wide else 2.75)
+            eff_el = max(el_deg, 34.0) if is_flat_wide else el_deg
             az = math.radians(az_deg - 90.0)
-            el = math.radians(el_deg)
+            el = math.radians(eff_el)
             cam.location = center + Vector((
                 dist * math.cos(el) * math.cos(az),
                 dist * math.cos(el) * math.sin(az),

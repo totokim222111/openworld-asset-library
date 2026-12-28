@@ -31,9 +31,10 @@ PAGES_PROJECT = "openworld-assets"
 # Hand-curated showcase heroes shown on Row 1-10 in default "Featured" sort
 CURATED_HERO_IDS = [
     "kr_dgk_changdeokgung_injeongjeon_jeongj_15114624",  # 1. Changdeokgung Injeongjeon (UNESCO)
-    "khs_13984209342670223083",                          # 2. Gilt-Bronze Pensive Bodhisattva (National Treasure No. 83)
-    "si3d_command_module_apollo_11_comman",              # 3. Apollo 11 Command Module (Smithsonian CC0)
-    "khs_13984209351760227922",                          # 4. Seated Pure Gold Buddha (National Treasure No. 80)
+    "kr_dgk_15150537",                                   # 2. Gyeongju Bulguksa Dabotap Pagoda (National Treasure No. 20)
+    "khs_13984209342670223083",                          # 3. Gilt-Bronze Pensive Bodhisattva (National Treasure No. 83)
+    "si3d_command_module_apollo_11_comman",              # 4. Apollo 11 Command Module (Smithsonian CC0)
+    "khs_13984209351760227922",                          # 5. Seated Pure Gold Buddha (National Treasure No. 80)
     "khs_13984207325458058381",                          # 5. Gyeongbokgung Hyangwonjeong Pavilion (Treasure No. 1761)
     "khs_13984857891003036892",                          # 6. Silla Gilt-Bronze Dragon-Head Flagpole Finial
     "khs_13984209407526257034",                          # 7. Silla Gilt-Bronze Miniature Three-Story Pagoda
@@ -52,7 +53,10 @@ CURATED_HERO_IDS = [
     "si3d_orbiter_space_shuttle_ov_103_disco_orbite",    # 20. Space Shuttle Discovery OV-103 (Smithsonian CC0)
     "khs_13984209343227223422",                          # 21. Sacred Bell of Great King Seongdeok (National Treasure No. 29)
     "jp_plateau_sapporo_64414278_bldg_6680",             # 22. Sapporo Odori Park & TV Tower 3D City (PLATEAU LoD2 CC BY)
-    "jp_plateau_yokohama_533915_bldg_6677",              # 23. Yokohama Minato Mirai & Landmark Tower 3D City (PLATEAU LoD2 CC BY)
+    "jp_plateau_kyoto_data207",                          # 23. Kyoto Historic Downtown LoD2 3D City (PLATEAU 3D Tiles CC BY)
+    "jp_plateau_naha_data329",                           # 24. Okinawa Naha Yui Rail & Downtown 3D City (PLATEAU 3D Tiles LoD2 CC BY)
+    "jp_plateau_sendai_data134",                         # 25. Sendai Station LoD2 3D City (PLATEAU 3D Tiles CC BY)
+    "jp_plateau_yokohama_533915_bldg_6677",              # 26. Yokohama Minato Mirai & Landmark Tower 3D City (PLATEAU LoD2 CC BY)
     "nasa_international_space_station_iss",              # 24. International Space Station ISS (NASA Public Domain)
     "si3d_carnegie_mansion_carnegie_mansion__carneg",    # 25. Andrew Carnegie Mansion (Smithsonian Cooper Hewitt CC0)
     "khs_13984209345328224582",                          # 26. Long-Necked Jar with Clay Figurines (National Treasure No. 195)
@@ -473,7 +477,7 @@ def build_pages_dist() -> dict[str, Any]:
     html = html.replace('href="/api/credits"', 'href="/data/credits.txt"')
     html = html.replace(
         '<a href="/docs" target="_blank" rel="noopener" class="btn-outline btn-sm">REST API 문서</a>',
-        f'<button type="button" class="btn-outline btn-sm" id="btn-lang-toggle" aria-label="Language">EN / KO</button>\n          <a href="/" class="btn-outline btn-sm" data-i18n="nav_gallery">스샷 갤러리</a>\n          <a href="/data/gallery.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub</a>',
+        f'<button type="button" class="btn-outline btn-sm" id="btn-lang-toggle" aria-label="Language">EN / KO</button>\n          <a href="/" class="btn-outline btn-sm" data-i18n="nav_gallery">스샷 갤러리</a>\n          <a href="/data/assets_manifest.json" target="_blank" rel="noopener" class="btn-outline btn-sm">JSON</a>\n          <a href="https://github.com/{GH_OWNER}/openworld-asset-library" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub</a>',
     )
     html = html.replace("<h3>로컬 및 NAS 저장 위치</h3>", "<h3>GitHub 공개 저장소 및 원출처</h3>")
     html = html.replace("다운로드 대기열", "GitHub 저장소 열기")

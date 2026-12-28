@@ -177,14 +177,14 @@ def _pick_best_mesh_in_extracted(files: list[Path]) -> Path | None:
     by_ext: dict[str, list[Path]] = {}
     for f in files:
         ext = f.suffix.lower()
-        if ext in (".glb", ".gltf", ".fbx", ".obj", ".dae", ".ply", ".stl"):
+        if ext in (".glb", ".gltf", ".fbx", ".obj", ".dae", ".3ds", ".ply", ".stl"):
             by_ext.setdefault(ext, []).append(f)
 
     for ext in (".glb", ".gltf"):
         if by_ext.get(ext):
             return max(by_ext[ext], key=lambda p: p.stat().st_size)
 
-    for ext in (".fbx", ".obj", ".dae"):
+    for ext in (".fbx", ".obj", ".dae", ".3ds"):
         cands = by_ext.get(ext)
         if not cands:
             continue
@@ -213,7 +213,10 @@ mesh_path, out_glb, max_tris = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.arg
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.wm.obj_import(filepath=str(mesh_path))
+    if mesh_path.suffix.lower() == ".3ds":
+        bpy.ops.import_scene.autodesk_3ds(filepath=str(mesh_path))
+    else:
+        bpy.ops.wm.obj_import(filepath=str(mesh_path))
     mesh_objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data]
     if not mesh_objs:
         raise SystemExit("Blender imported 0 meshes")
@@ -250,7 +253,7 @@ def _blender_obj_to_glb(mesh_path: Path, out_glb: Path, max_tris: int = 360_000)
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=300,
+        timeout=600,
     )
     if proc.returncode != 0 or not out_glb.exists() or out_glb.stat().st_size < 1000:
         err_msg = (proc.stderr or proc.stdout or "unknown error").strip()[-240:]
@@ -258,13 +261,95 @@ def _blender_obj_to_glb(mesh_path: Path, out_glb: Path, max_tris: int = 360_000)
     return out_glb
 
 
+def _parse_3ds_to_glb(path_3ds: Path, out_glb: Path) -> Path:
+    """Pure-Python binary Autodesk .3ds chunk reader (0x4D4D/0x3D3D/0x4000/0x4100) -> normalized GLB."""
+    import struct
+
+    data = path_3ds.read_bytes()
+    n = len(data)
+    scene = trimesh.Scene()
+    mesh_idx = 0
+
+    def walk(pos: int, end: int, cur_name: str = "mesh"):
+        nonlocal mesh_idx
+        verts = None
+        faces = None
+        uvs = None
+        while pos + 6 <= end:
+            cid, clen = struct.unpack_from("<HI", data, pos)
+            if clen < 6 or pos + clen > end:
+                break
+            cend = pos + clen
+            body = pos + 6
+            if cid in (0x4D4D, 0x3D3D, 0x4100):
+                walk(body, cend, cur_name)
+            elif cid == 0x4000:
+                z = data.find(b"\x00", body, cend)
+                if z > body:
+                    nm = data[body:z].decode("cp949", errors="ignore").strip() or f"obj_{mesh_idx}"
+                    walk(z + 1, cend, nm)
+            elif cid == 0x4110 and body + 2 <= cend:
+                cnt = struct.unpack_from("<H", data, body)[0]
+                if body + 2 + cnt * 12 <= cend:
+                    verts = np.frombuffer(data, dtype="<f4", count=cnt * 3, offset=body + 2).reshape(cnt, 3).astype(np.float64)
+            elif cid == 0x4120 and body + 2 <= cend:
+                cnt = struct.unpack_from("<H", data, body)[0]
+                if body + 2 + cnt * 8 <= cend:
+                    raw_f = np.frombuffer(data, dtype="<u2", count=cnt * 4, offset=body + 2).reshape(cnt, 4)
+                    faces = raw_f[:, :3].astype(np.int64)
+            elif cid == 0x4140 and body + 2 <= cend:
+                cnt = struct.unpack_from("<H", data, body)[0]
+                if body + 2 + cnt * 8 <= cend:
+                    uvs = np.frombuffer(data, dtype="<f4", count=cnt * 2, offset=body + 2).reshape(cnt, 2).astype(np.float64)
+            pos = cend
+
+        if verts is not None and faces is not None and len(verts) > 0 and len(faces) > 0:
+            # 3DS is Z-up -> glTF Y-up
+            v_yup = np.column_stack([verts[:, 0], verts[:, 2], -verts[:, 1]])
+            valid = (faces >= 0).all(axis=1) & (faces < len(v_yup)).all(axis=1)
+            f_ok = faces[valid]
+            if len(f_ok) > 0:
+                m = trimesh.Trimesh(vertices=v_yup, faces=f_ok, process=False)
+                # Attach matching JPG texture if present in sibling folder
+                mat_img = None
+                if uvs is not None and len(uvs) == len(v_yup):
+                    jpgs = [p for p in path_3ds.parent.glob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png")]
+                    if jpgs:
+                        from PIL import Image
+                        try:
+                            mat_img = Image.open(jpgs[0]).convert("RGB")
+                            mat_img.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+                        except Exception:
+                            mat_img = None
+                if mat_img is not None and uvs is not None:
+                    m.visual = trimesh.visual.TextureVisuals(
+                        uv=uvs,
+                        material=trimesh.visual.material.PBRMaterial(baseColorTexture=mat_img, metallicFactor=0.08, roughnessFactor=0.68),
+                    )
+                else:
+                    m.visual = trimesh.visual.TextureVisuals(
+                        material=trimesh.visual.material.PBRMaterial(baseColorFactor=[196, 202, 210, 255], metallicFactor=0.18, roughnessFactor=0.62),
+                    )
+                scene.add_geometry(m, geom_name=f"{cur_name}_{mesh_idx}")
+                mesh_idx += 1
+
+    walk(0, n)
+    if mesh_idx == 0:
+        raise RuntimeError(f"3DS parser extracted 0 meshes from {path_3ds.name}")
+    out_glb.parent.mkdir(parents=True, exist_ok=True)
+    scene.export(str(out_glb))
+    return out_glb
+
+
 def _convert_korean_mesh_to_glb(mesh_path: Path, out_glb: Path) -> Path:
-    """Convert Korean heritage FBX/OBJ/STL to clean GLB; uses C++ Blender bpy for large OBJs (>25 MB)."""
+    """Convert Korean heritage FBX/OBJ/3DS/STL to clean GLB; uses C++ Blender bpy for large OBJs (>25 MB)."""
     ext = mesh_path.suffix.lower()
     if ext in (".glb", ".gltf"):
         return mesh_path
     if ext == ".fbx":
         return fbx_to_glb(mesh_path, out_glb)
+    if ext == ".3ds":
+        return _parse_3ds_to_glb(mesh_path, out_glb)
     # Huge ASCII OBJs (>25 MB) are 50x faster and texture-preserving via C++ Blender bpy!
     if ext == ".obj" and mesh_path.stat().st_size > 25 * 1024 * 1024:
         return _blender_obj_to_glb(mesh_path, out_glb)
@@ -510,7 +595,7 @@ def collect_korea_data_go_kr(
                     if not mesh_p:
                         print(f"[data.go.kr KOGL1] SKIP NO MESH IN ZIP: {title} ({[f.suffix for f in files[:6]]})", flush=True)
                         continue
-                    if mesh_p.suffix.lower() == ".obj" and mesh_p.stat().st_size > 650 * 1024 * 1024:
+                    if mesh_p.suffix.lower() == ".obj" and mesh_p.stat().st_size > 1800 * 1024 * 1024:
                         print(f"[data.go.kr KOGL1] SKIP HUGE RAW OBJ ({mesh_p.stat().st_size/1e6:.1f} MB): {title}", flush=True)
                         continue
                     glb_in = _convert_korean_mesh_to_glb(mesh_p, td_p / f"{aid}.glb")
